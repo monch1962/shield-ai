@@ -78,8 +78,16 @@ PILLAR_ORDER = ["MS", "IAM", "DS", "TP", "MIR", "GRM", "EE"]
 CONTROLS = {}
 
 def reg(cid, title, pillar, description, objective,
-        maturity, questions, artifacts, mappings=None, tags=None):
-    """Register a control definition."""
+        maturity, questions, artifacts, mappings=None, tags=None, oscal_ids=None):
+    """Register a control definition.
+
+    oscal_ids: optional list of {framework, ism_id, note} dicts linking this
+    SHIELD-AI control to specific ISM/OSCAL control ids it substantiates. This
+    is the machine-readable cross-walk to the ISM OSCAL spine. It starts empty
+    and is filled control-by-control (it is human judgement, not derived
+    automatically); the OSCAL overlay exporter reads it to emit the
+    generated `au_mapping`-compatible Rego.
+    """
     cid = cid.upper()
     CONTROLS[cid] = {
         "id": cid,
@@ -97,6 +105,7 @@ def reg(cid, title, pillar, description, objective,
         "artifacts": artifacts,
         "regulatory_mappings": mappings or {},
         "tags": tags or [],
+        "oscal_ids": oscal_ids or [],
     }
 
 # ============================================

@@ -1,0 +1,851 @@
+[
+  {
+    "id": "DS-01",
+    "title": "Data Classification and Labelling",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd, home-affairs"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism, pspf"
+      }
+    ]
+  },
+  {
+    "id": "DS-02",
+    "title": "Inference Data Protection",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd, home-affairs"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism, pspf"
+      }
+    ]
+  },
+  {
+    "id": "DS-03",
+    "title": "Memory Sanitisation",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "DS-04",
+    "title": "Data Minimisation",
+    "props": []
+  },
+  {
+    "id": "DS-05",
+    "title": "Training Data Governance",
+    "props": []
+  },
+  {
+    "id": "DS-06",
+    "title": "Output Validation",
+    "props": []
+  },
+  {
+    "id": "DS-07",
+    "title": "Agent-Originated Artifact Publication Control",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "DS-08",
+    "title": "Destination and Emergent-Channel Egress Inventory",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "EE-01",
+    "title": "Execution Environment Boundary Enforcement",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight, ism"
+      }
+    ]
+  },
+  {
+    "id": "EE-02",
+    "title": "Infrastructure API Access Control",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "EE-03",
+    "title": "Resource Usage Limiting",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight, ism"
+      }
+    ]
+  },
+  {
+    "id": "EE-04",
+    "title": "Evaluation Sandbox Integrity",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "EE-05",
+    "title": "Host-Trusted Configuration File Injection Prevention",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight, ism"
+      }
+    ]
+  },
+  {
+    "id": "EE-06",
+    "title": "Fail-Closed Sandbox Operation",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "EE-07",
+    "title": "Agent Control-Plane Configuration Integrity",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "EE-08",
+    "title": "Evaluation-Harness Isolation and Integrity",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "GRM-01",
+    "title": "AI Governance Body",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "apra, home-affairs"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "apra-cps234, pspf"
+      }
+    ]
+  },
+  {
+    "id": "GRM-02",
+    "title": "AI Risk Register",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "apra, cisc"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "apra-cps234, soci-cirmp"
+      }
+    ]
+  },
+  {
+    "id": "GRM-03",
+    "title": "Ethical Use Policy",
+    "props": []
+  },
+  {
+    "id": "GRM-04",
+    "title": "Third-Party AI Risk Management",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "GRM-05",
+    "title": "Regulatory Mapping and Compliance Reporting",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "apra, asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "apra-cps234, ism"
+      }
+    ]
+  },
+  {
+    "id": "GRM-06",
+    "title": "Board and Executive Reporting",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "apra"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "apra-cps234"
+      }
+    ]
+  },
+  {
+    "id": "IAM-01",
+    "title": "Agent Identity Management",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight, ism"
+      }
+    ]
+  },
+  {
+    "id": "IAM-02",
+    "title": "Scope-Bound Delegation",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd, cisc"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight, soci-cirmp"
+      }
+    ]
+  },
+  {
+    "id": "IAM-03",
+    "title": "Human Oversight Controls",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "apra"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "apra-cps234"
+      }
+    ]
+  },
+  {
+    "id": "IAM-04",
+    "title": "Credential Isolation",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight, ism"
+      }
+    ]
+  },
+  {
+    "id": "IAM-05",
+    "title": "Just-in-Time (JIT) Access",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight, ism"
+      }
+    ]
+  },
+  {
+    "id": "IAM-06",
+    "title": "Cross-Session Boundary Enforcement",
+    "props": []
+  },
+  {
+    "id": "IAM-07",
+    "title": "Transitive Delegation Chain Enforcement",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "IAM-08",
+    "title": "Credential Scope Narrowing",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight, ism"
+      }
+    ]
+  },
+  {
+    "id": "IAM-09",
+    "title": "Multi-Tenant Agent Platform Isolation",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "IAM-10",
+    "title": "Taint-Tracked Least-Privilege Subagent Scoping",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "MIR-01",
+    "title": "Agent Activity Logging",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "apra, asd, cisc"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "apra-cps234, ism, soci-cirmp"
+      }
+    ]
+  },
+  {
+    "id": "MIR-02",
+    "title": "Behavioural Anomaly Detection",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "MIR-03",
+    "title": "Prompt Audit Log",
+    "props": []
+  },
+  {
+    "id": "MIR-04",
+    "title": "Incident Response Playbooks",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "apra, cisc"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "apra-cps234, soci-cirmp"
+      }
+    ]
+  },
+  {
+    "id": "MIR-05",
+    "title": "Mandatory Reporting Integration",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "apra, cisc"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "apra-cps234, soci-cirmp"
+      }
+    ]
+  },
+  {
+    "id": "MIR-06",
+    "title": "Forensic Readiness",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd, cisc"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism, soci-cirmp"
+      }
+    ]
+  },
+  {
+    "id": "MS-01",
+    "title": "Model Weight Protection",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd, home-affairs"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism, pspf"
+      }
+    ]
+  },
+  {
+    "id": "MS-02",
+    "title": "Training Data Integrity",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "MS-03",
+    "title": "Supply Chain Security",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd, cisc"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism, soci-cirmp"
+      }
+    ]
+  },
+  {
+    "id": "MS-04",
+    "title": "Adversarial Robustness",
+    "props": []
+  },
+  {
+    "id": "MS-05",
+    "title": "Model Behaviour Validation",
+    "props": []
+  },
+  {
+    "id": "MS-06",
+    "title": "Model Inventory and Lineage Tracking",
+    "props": []
+  },
+  {
+    "id": "MS-07",
+    "title": "Deployment Context Obfuscation",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "MS-08",
+    "title": "MCP Security Controls",
+    "props": []
+  },
+  {
+    "id": "MS-09",
+    "title": "Perception-Fidelity Enforcement for Human-in-the-Loop Approvals",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "MS-10",
+    "title": "Agent Memory-Store Integrity",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "MS-11",
+    "title": "Operational Data-Stream Integrity",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "MS-12",
+    "title": "MCP Discovery-Metadata and Shared-Cache Integrity",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "MS-13",
+    "title": "Transcript and Conversation Authenticity",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "MS-14",
+    "title": "Self-Replication Barrier",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "MS-15",
+    "title": "Cross-Tenant Agent Memory and State Isolation",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight, ism"
+      }
+    ]
+  },
+  {
+    "id": "TP-01",
+    "title": "Tool Inventory and Registry",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd, cisc"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism, soci-cirmp"
+      }
+    ]
+  },
+  {
+    "id": "TP-02",
+    "title": "Tool Access Control",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight"
+      }
+    ]
+  },
+  {
+    "id": "TP-03",
+    "title": "API Gateway Security",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight, ism"
+      }
+    ]
+  },
+  {
+    "id": "TP-04",
+    "title": "Tool Output Validation",
+    "props": []
+  },
+  {
+    "id": "TP-05",
+    "title": "Pipeline Integrity",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight, ism"
+      }
+    ]
+  },
+  {
+    "id": "TP-06",
+    "title": "Dependency Scanning",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "essential-eight, ism"
+      }
+    ]
+  },
+  {
+    "id": "TP-07",
+    "title": "Cross-Tool Dependency Analysis",
+    "props": []
+  },
+  {
+    "id": "TP-08",
+    "title": "API Gateway Infrastructure-Isolation Mode",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "TP-09",
+    "title": "Explicit Tool Registration",
+    "props": []
+  },
+  {
+    "id": "TP-10",
+    "title": "Agent Platform Inbound Control-Plane Protection",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "TP-11",
+    "title": "Agent Browser and Content-Rendering Isolation",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "TP-12",
+    "title": "Tool-Call Provenance and Dispatch Verification",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "TP-13",
+    "title": "Agent Dependency-Install Provenance Verification",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "TP-14",
+    "title": "Skill/Plugin Payload Integrity and Instruction-Channel Isolation",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "TP-15",
+    "title": "In-Process Code-Execution Sandbox Sufficiency",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  },
+  {
+    "id": "TP-16",
+    "title": "Tool-Connection and Launch-Path Integrity",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
+      }
+    ]
+  }
+]

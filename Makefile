@@ -16,6 +16,7 @@ help:
 	@echo "SHIELD-AI local gates"
 	@echo "  make check         regenerate schema/Rego, then run all gates (lint-spacing, verify, catalog, OPA tests)"
 	@echo "  make rego-schema   regenerate control schema JSON + Rego stubs (non-destructive: preserves implemented controls)"
+	@echo "  make oscal-overlay re-export the SHIELD-AI -> ISM/OSCAL reference overlay (data/shield_ai_au_*.{rego,json}) + gate it"
 	@echo "  make lint-spacing  pandoc list-merge scan (repo-wide)"
 	@echo "  make verify        artifact verification (footers, counts, schema drift, PDF markers, deck manifests)"
 	@echo "  make catalog       exploit catalog integrity gate (G-ID to entry 1:1, link resolution)"
@@ -29,12 +30,16 @@ help:
 	@echo "  make test          OPA policy tests (policies/tests + demo/tests)"
 	@echo "  make build         full artifact pipeline (tools/update_all.sh)"
 
-check: reference-views explorer-graph explorer-html rego-schema lint-spacing verify catalog gap-format dna feed-misfits latency framework-format test test-gates
+check: reference-views explorer-graph explorer-html rego-schema oscal-overlay lint-spacing verify catalog gap-format dna feed-misfits latency framework-format test test-gates
 	@echo ""
 	@echo "All gates passed."
 
 rego-schema:
 	$(PY) tools/generate_control_schema.py --rego
+
+oscal-overlay:
+	$(PY) tools/export_oscal_overlay.py
+	$(PY) tools/test_export_oscal_overlay.py
 
 lint-spacing:
 	$(PY) $(SKILL_SCRIPTS)/list_spacing_scan.py .

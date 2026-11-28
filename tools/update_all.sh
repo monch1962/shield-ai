@@ -8,6 +8,7 @@
 #
 # What it covers:
 #   1. Control schema JSON + Rego stubs   (tools/generate_control_schema.py)
+#   1b. OSCAL overlay export               (tools/export_oscal_overlay.py)
 #   2. Architecture + threat diagrams     (tools/generate_diagrams.py)
 #   3. Implementation diagrams            (tools/generate_impl_diagrams.py)
 #   3b. Reference views                   (tools/generate_reference_views.py)
@@ -60,6 +61,12 @@ print(f"  schema={len(schema)} rego={rego} (expect 69)")
 if len(schema) != 69 or rego != 69:
     raise SystemExit(1)
 EOF
+
+# --- 1b. OSCAL overlay export (thin SHIELD-AI -> ISM/OSCAL spine reference
+#         overlay; read the schema fresh every cycle so evolving controls are
+#         always reflected, then gate the generated Rego) -------------------
+"$PY" tools/export_oscal_overlay.py || FAILED+=("oscal-overlay-export")
+"$PY" tools/test_export_oscal_overlay.py || FAILED+=("oscal-overlay-tests")
 
 # --- 2. Architecture + threat diagrams ---
 step "2/10  Architecture diagrams"
