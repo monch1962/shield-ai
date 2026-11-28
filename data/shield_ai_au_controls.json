@@ -10,6 +10,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism, pspf"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0009, ism-1636"
       }
     ]
   },
@@ -207,6 +211,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "apra-cps234, pspf"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-principle-gov-01, ism-principle-gov-08"
       }
     ]
   },
@@ -221,6 +229,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "apra-cps234, soci-cirmp"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0726, ism-principle-gov-09"
       }
     ]
   },
@@ -254,6 +266,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "apra-cps234, ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0027, ism-1634"
       }
     ]
   },
@@ -413,6 +429,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "apra-cps234, ism, soci-cirmp"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1405, ism-principle-det-01"
       }
     ]
   },
@@ -427,6 +447,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-principle-det-04"
       }
     ]
   },
@@ -446,6 +470,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "apra-cps234, soci-cirmp"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0043, ism-0576"
       }
     ]
   },
@@ -460,6 +488,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "apra-cps234, soci-cirmp"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-principle-res-02"
       }
     ]
   },
@@ -474,6 +506,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism, soci-cirmp"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0138"
       }
     ]
   },

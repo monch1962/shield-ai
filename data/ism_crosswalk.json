@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "description": "Analyst-maintained SHIELD-AI control -> ISM OSCAL control cross-walk.",
+    "basis": "Each SHIELD-AI control states which ISM controls it CONTRIBUTES TO / OVERLAPS. This is NOT a satisfaction claim (an ISM control covers more than AI); it records the ISM controls whose requirement an assessed agentic-AI finding helps substantiate. Reviewed 29 Nov 2026 against the ASD ISM OSCAL catalogue (ism-oscal/main).",
+    "status": "PENDING_REVIEW",
+    "contact": "SHIELD-AI analysis owner",
+    "next_review": "quarterly, aligned to the ISM release cadence"
+  },
+  "crosswalk": [
+    {
+      "control": "MIR-01",
+      "ism_ids": ["ism-1405", "ism-principle-det-01"],
+      "notes": "Agent activity logging contributes to centralised event logging."
+    },
+    {
+      "control": "MIR-02",
+      "ism_ids": ["ism-principle-det-04"],
+      "notes": "Behavioural anomaly detection overlaps baselined high-risk access activity monitoring."
+    },
+    {
+      "control": "MIR-04",
+      "ism_ids": ["ism-0043", "ism-0576"],
+      "notes": "AI-specific IR playbooks extend the ISM incident response plan requirement."
+    },
+    {
+      "control": "MIR-05",
+      "ism_ids": ["ism-principle-res-02"],
+      "notes": "Mandatory internal/regulator reporting integrates the ISM incident reporting and escalation."
+    },
+    {
+      "control": "MIR-06",
+      "ism_ids": ["ism-0138"],
+      "notes": "AI forensic readiness maintains the integrity of investigation evidence."
+    },
+    {
+      "control": "DS-01",
+      "ism_ids": ["ism-0009", "ism-1636"],
+      "notes": "AI data classification contributes to selecting controls appropriate to the data's sensitivity."
+    },
+    {
+      "control": "GRM-01",
+      "ism_ids": ["ism-principle-gov-01", "ism-principle-gov-08"],
+      "notes": "AI governance body overlaps board accountability, incl. accountable-for-AI cyber security."
+    },
+    {
+      "control": "GRM-02",
+      "ism_ids": ["ism-principle-gov-09", "ism-0726"],
+      "notes": "AI risk register overlaps security risk management responsibilities and CISO coordination."
+    },
+    {
+      "control": "GRM-05",
+      "ism_ids": ["ism-0027", "ism-1634"],
+      "notes": "Regulatory mapping / compliance reporting overlaps system registration and control selection duty."
+    }
+  ]
+}

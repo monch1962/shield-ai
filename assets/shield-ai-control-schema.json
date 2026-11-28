@@ -171,7 +171,18 @@
         "ISM",
         "PRIVACY"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0009",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1636",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Data Security"
     },
     "DS-02": {
@@ -772,7 +783,18 @@
         "PSPF",
         "PRIVACY"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-gov-01",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-gov-08",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Governance and Risk Management"
     },
     "GRM-02": {
@@ -812,7 +834,18 @@
         "SOCI",
         "CPS234"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-gov-09",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0726",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Governance and Risk Management"
     },
     "GRM-03": {
@@ -932,7 +965,18 @@
         "NIST",
         "ISM"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0027",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1634",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Governance and Risk Management"
     },
     "GRM-06": {
@@ -1394,7 +1438,18 @@
         "CPS234",
         "ISM"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1405",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-det-01",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Monitoring, Logging, and Incident Response"
     },
     "MIR-02": {
@@ -1431,7 +1486,13 @@
         "NIST",
         "ISM"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-det-04",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Monitoring, Logging, and Incident Response"
     },
     "MIR-03": {
@@ -1509,7 +1570,18 @@
         "SOCI",
         "CPS234"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0043",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0576",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Monitoring, Logging, and Incident Response"
     },
     "MIR-05": {
@@ -1548,7 +1620,13 @@
         "CPS234",
         "PRIVACY"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-res-02",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Monitoring, Logging, and Incident Response"
     },
     "MIR-06": {
@@ -1587,7 +1665,13 @@
         "ISM",
         "SOCI"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0138",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Monitoring, Logging, and Incident Response"
     },
     "MS-01": {

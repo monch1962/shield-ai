@@ -67,6 +67,7 @@ EOF
 #         always reflected, then gate the generated Rego) -------------------
 "$PY" tools/export_oscal_overlay.py || FAILED+=("oscal-overlay-export")
 "$PY" tools/test_export_oscal_overlay.py || FAILED+=("oscal-overlay-tests")
+"$PY" tools/test_oscal_diff_impact.py || FAILED+=("oscal-diff-impact")
 
 # --- 2. Architecture + threat diagrams ---
 step "2/10  Architecture diagrams"

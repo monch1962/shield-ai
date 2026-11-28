@@ -2131,7 +2131,33 @@ def build_schema():
     for cid, ctrl in schema["controls"].items():
         ctrl["pillar_name"] = PILLARS[ctrl["pillar"]]
 
+    # Inject analyst-verified ISM/OSCAL cross-walk (a human-reviewed, versioned
+    # artifact maintained in data/ism_crosswalk.json). Each cross-walk row lists
+    # the ISM controls the SHIELD-AI control CONTRIBUTES TO / OVERLAPS -- never
+    # a satisfaction claim. Absence of the file is not an error: the cross-walk
+    # is optional and evolves independently of the (also evolving) control set.
+    _apply_crosswalk(schema)
+
     return schema
+
+
+def _apply_crosswalk(schema):
+    """Fill each control's oscal_ids from data/ism_crosswalk.json if present."""
+    import json as _json
+    import os as _os
+    cw_path = _os.path.join(REPO_ROOT, "data", "ism_crosswalk.json")
+    if not _os.path.exists(cw_path):
+        return
+    with open(cw_path, encoding="utf-8") as _f:
+        cw = _json.load(_f)
+    by_control = {}
+    for row in cw.get("crosswalk", []):
+        by_control.setdefault(row.get("control"), []).extend(row.get("ism_ids", []))
+    for cid, ctrl in schema["controls"].items():
+        ids = by_control.get(cid)
+        if ids:
+            ctrl["oscal_ids"] = [{"framework": "ISM", "ism_id": i,
+                                  "note": "contributes-to (cross-walk)"} for i in ids]
 
 
 def generate_json(output_path=None):

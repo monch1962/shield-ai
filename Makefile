@@ -40,6 +40,7 @@ rego-schema:
 oscal-overlay:
 	$(PY) tools/export_oscal_overlay.py
 	$(PY) tools/test_export_oscal_overlay.py
+	$(PY) tools/test_oscal_diff_impact.py
 
 lint-spacing:
 	$(PY) $(SKILL_SCRIPTS)/list_spacing_scan.py .
