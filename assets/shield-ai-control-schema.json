@@ -221,7 +221,18 @@
         "ISM",
         "PSPF"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-pro-08",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1984",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Data Security"
     },
     "DS-03": {
@@ -262,7 +273,23 @@
         "PRIVACY",
         "ISM"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0313",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1600",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1642",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Data Security"
     },
     "DS-04": {
@@ -301,7 +328,18 @@
         "NIST",
         "EU"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2021",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2123",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Data Security"
     },
     "DS-05": {
@@ -340,7 +378,23 @@
         "EU",
         "NIST"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2087",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2088",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2114",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Data Security"
     },
     "DS-06": {
@@ -379,7 +433,23 @@
         "PRIVACY",
         "NIST"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1924",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2057",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2118",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Data Security"
     },
     "DS-07": {
@@ -418,7 +488,23 @@
         "supply-chain",
         "egress"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2158",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2112",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0661",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Data Security"
     },
     "DS-08": {
@@ -459,7 +545,23 @@
         "destination-allowlist",
         "rendered-content"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2158",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2112",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2157",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Data Security"
     },
     "EE-01": {
@@ -494,7 +596,23 @@
         "sandbox",
         "isolation"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1490",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1656",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0843",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Execution Environment"
     },
     "EE-02": {
@@ -530,7 +648,23 @@
         "infrastructure-apis",
         "control-plane"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1863",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2160",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1774",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Execution Environment"
     },
     "EE-03": {
@@ -565,7 +699,18 @@
         "resource-limits",
         "denial-of-service"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2091",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2021",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Execution Environment"
     },
     "EE-04": {
@@ -599,7 +744,18 @@
         "evaluation",
         "test-isolation"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1607",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1460",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Execution Environment"
     },
     "EE-05": {
@@ -634,7 +790,18 @@
         "file-injection",
         "host-trusted-paths"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1584",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1491",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Execution Environment"
     },
     "EE-06": {
@@ -669,7 +836,18 @@
         "fail-closed",
         "sandbox-attestation"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-det-03",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2057",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Execution Environment"
     },
     "EE-07": {
@@ -705,7 +883,18 @@
         "control-plane",
         "config-poisoning"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-pro-17",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2161",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Execution Environment"
     },
     "EE-08": {
@@ -744,7 +933,23 @@
         "isolation",
         "contamination"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1419",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0400",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1607",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Execution Environment"
     },
     "GRM-01": {
@@ -786,12 +991,12 @@
       "oscal_ids": [
         {
           "framework": "ISM",
-          "ism_id": "ism-principle-gov-01",
+          "ism_id": "ism-principle-gov-08",
           "note": "contributes-to (cross-walk)"
         },
         {
           "framework": "ISM",
-          "ism_id": "ism-principle-gov-08",
+          "ism_id": "ism-principle-gov-01",
           "note": "contributes-to (cross-walk)"
         }
       ],
@@ -835,6 +1040,11 @@
         "CPS234"
       ],
       "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2074",
+          "note": "contributes-to (cross-walk)"
+        },
         {
           "framework": "ISM",
           "ism_id": "ism-principle-gov-09",
@@ -884,7 +1094,18 @@
         "NIST",
         "PRIVACY"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2074",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-gov-05",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Governance and Risk Management"
     },
     "GRM-04": {
@@ -925,7 +1146,28 @@
         "ISM",
         "EU"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1452",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1567",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1568",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-pro-16",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Governance and Risk Management"
     },
     "GRM-05": {
@@ -966,6 +1208,11 @@
         "ISM"
       ],
       "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2074",
+          "note": "contributes-to (cross-walk)"
+        },
         {
           "framework": "ISM",
           "ism_id": "ism-0027",
@@ -1013,7 +1260,23 @@
         "CPS234",
         "NIST"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2000",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0718",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-gov-07",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Governance and Risk Management"
     },
     "IAM-01": {
@@ -1054,7 +1317,23 @@
         "E8",
         "NIST"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2133",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2134",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-pro-13",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Identity and Access"
     },
     "IAM-02": {
@@ -1096,7 +1375,18 @@
         "E8",
         "SOCI"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2092",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-det-04",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Identity and Access"
     },
     "IAM-03": {
@@ -1135,7 +1425,23 @@
         "NIST",
         "CPS234"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2113",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-gov-08",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-det-04",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Identity and Access"
     },
     "IAM-04": {
@@ -1174,7 +1480,18 @@
         "NIST",
         "E8"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-pro-13",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-det-04",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Identity and Access"
     },
     "IAM-05": {
@@ -1213,7 +1530,23 @@
         "E8",
         "ISM"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1649",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1508",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1507",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Identity and Access"
     },
     "IAM-06": {
@@ -1250,7 +1583,18 @@
         "OWASP",
         "NIST"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-det-04",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1566",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Identity and Access"
     },
     "IAM-07": {
@@ -1286,7 +1630,23 @@
         "delegation",
         "token-chaining"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1835",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1935",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1843",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Identity and Access"
     },
     "IAM-08": {
@@ -1322,7 +1682,23 @@
         "credentials",
         "least-privilege"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1508",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1507",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1565",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Identity and Access"
     },
     "IAM-09": {
@@ -1359,7 +1735,23 @@
         "multi-tenant",
         "idor"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-pro-19",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-pro-20",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1182",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Identity and Access"
     },
     "IAM-10": {
@@ -1398,7 +1790,23 @@
         "external-input",
         "subagent-scope"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2092",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1508",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-det-04",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Identity and Access"
     },
     "MIR-01": {
@@ -1448,6 +1856,11 @@
           "framework": "ISM",
           "ism_id": "ism-principle-det-01",
           "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1983",
+          "note": "contributes-to (cross-walk)"
         }
       ],
       "pillar_name": "Monitoring, Logging, and Incident Response"
@@ -1487,6 +1900,16 @@
         "ISM"
       ],
       "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2114",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-det-02",
+          "note": "contributes-to (cross-walk)"
+        },
         {
           "framework": "ISM",
           "ism_id": "ism-principle-det-04",
@@ -1531,7 +1954,23 @@
         "NIST",
         "EU"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1405",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2123",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1989",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Monitoring, Logging, and Incident Response"
     },
     "MIR-04": {
@@ -1580,6 +2019,11 @@
           "framework": "ISM",
           "ism_id": "ism-0576",
           "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-res-01",
+          "note": "contributes-to (cross-walk)"
         }
       ],
       "pillar_name": "Monitoring, Logging, and Incident Response"
@@ -1624,6 +2068,16 @@
         {
           "framework": "ISM",
           "ism_id": "ism-principle-res-02",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0123",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-res-05",
           "note": "contributes-to (cross-walk)"
         }
       ],
@@ -1670,6 +2124,11 @@
           "framework": "ISM",
           "ism_id": "ism-0138",
           "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1790",
+          "note": "contributes-to (cross-walk)"
         }
       ],
       "pillar_name": "Monitoring, Logging, and Incident Response"
@@ -1712,7 +2171,18 @@
         "ISM",
         "PSPF"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-pro-08",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1059",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "MS-02": {
@@ -1753,7 +2223,23 @@
         "OWASP",
         "NIST"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2087",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2088",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0072",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "MS-03": {
@@ -1796,7 +2282,28 @@
         "OWASP",
         "NIST"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1452",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1568",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1567",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-pro-16",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "MS-04": {
@@ -1839,7 +2346,23 @@
         "EU",
         "MITRE"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1924",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2114",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-det-02",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "MS-05": {
@@ -1881,7 +2404,23 @@
         "NIST",
         "EU"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2114",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2134",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-det-03",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "MS-06": {
@@ -1921,7 +2460,23 @@
         "NIST",
         "EU"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2134",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2135",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1737",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "MS-07": {
@@ -1994,7 +2549,18 @@
         "mcp",
         "protocol-security"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1235",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2115",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "MS-09": {
@@ -2031,7 +2597,18 @@
         "hidden-content",
         "hitl"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2113",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-gov-08",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "MS-10": {
@@ -2069,7 +2646,18 @@
         "poisoning",
         "retrieval"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2088",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1607",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "MS-11": {
@@ -2107,7 +2695,18 @@
         "log-poisoning",
         "data-stream-integrity"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2072",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1607",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "MS-12": {
@@ -2147,7 +2746,18 @@
         "cache-poisoning",
         "discovery-metadata"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2115",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1235",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "MS-13": {
@@ -2187,7 +2797,18 @@
         "authenticity",
         "tamper-evidence"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2123",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0138",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "MS-14": {
@@ -2269,7 +2890,23 @@
         "memleak",
         "idor"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2092",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2093",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-pro-19",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Model Security"
     },
     "TP-01": {
@@ -2308,7 +2945,23 @@
         "NIST",
         "SOCI"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2054",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1730",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1643",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-02": {
@@ -2347,7 +3000,23 @@
         "NIST",
         "E8"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2092",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2093",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2157",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-03": {
@@ -2385,7 +3054,23 @@
         "ISM",
         "E8"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1774",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2160",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0546",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-04": {
@@ -2423,7 +3108,23 @@
         "OWASP",
         "NIST"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2118",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1924",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2057",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-05": {
@@ -2462,7 +3163,23 @@
         "NIST",
         "E8"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2120",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2033",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0912",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-06": {
@@ -2501,7 +3218,23 @@
         "ISM",
         "E8"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2054",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1730",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1452",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-07": {
@@ -2535,7 +3268,23 @@
         "escape-chains",
         "transitive-risk"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2054",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2055",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1452",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-08": {
@@ -2570,7 +3319,23 @@
         "control-plane",
         "gateway-allowlist"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-pro-19",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1460",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1604",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-09": {
@@ -2606,7 +3371,23 @@
         "tool-registry",
         "implicit-exposure"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1235",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1490",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1584",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-10": {
@@ -2645,7 +3426,23 @@
         "gateway",
         "cswsh"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1774",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2160",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-pro-17",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-11": {
@@ -2684,7 +3481,23 @@
         "content-isolation",
         "zero-click"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2158",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1412",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1486",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-12": {
@@ -2723,7 +3536,23 @@
         "provenance",
         "inspection-execution-gap"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2157",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0138",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-principle-det-04",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-13": {
@@ -2762,7 +3591,23 @@
         "llms.txt",
         "provenance"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2055",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2056",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2027",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-14": {
@@ -2803,7 +3648,23 @@
         "instruction-channel",
         "clawhavoc"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1235",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2027",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2115",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-15": {
@@ -2845,7 +3706,23 @@
         "praisonai",
         "crewai"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1607",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2115",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-1235",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     },
     "TP-16": {
@@ -2886,7 +3763,23 @@
         "opencode",
         "launch-integrity"
       ],
-      "oscal_ids": [],
+      "oscal_ids": [
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2157",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-2027",
+          "note": "contributes-to (cross-walk)"
+        },
+        {
+          "framework": "ISM",
+          "ism_id": "ism-0138",
+          "note": "contributes-to (cross-walk)"
+        }
+      ],
       "pillar_name": "Tool and Pipeline Security"
     }
   }

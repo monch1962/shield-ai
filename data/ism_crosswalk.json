@@ -1,56 +1,743 @@
 {
   "meta": {
-    "description": "Analyst-maintained SHIELD-AI control -> ISM OSCAL control cross-walk.",
-    "basis": "Each SHIELD-AI control states which ISM controls it CONTRIBUTES TO / OVERLAPS. This is NOT a satisfaction claim (an ISM control covers more than AI); it records the ISM controls whose requirement an assessed agentic-AI finding helps substantiate. Reviewed 29 Nov 2026 against the ASD ISM OSCAL catalogue (ism-oscal/main).",
+    "description": "Analyst-maintained SHIELD-AI control -> ISM OSCAL control cross-walk (all controls).",
+    "basis": "CONTRIBUTES-TO / OVERLAPS, never satisfaction. Every cited ism_id validated against the ASD ISM OSCAL catalogue (ism-oscal/main). AI-specific ISM controls preferred where they exist. Reviewed 29 Nov 2026.",
     "status": "PENDING_REVIEW",
     "contact": "SHIELD-AI analysis owner",
     "next_review": "quarterly, aligned to the ISM release cadence"
   },
   "crosswalk": [
     {
-      "control": "MIR-01",
-      "ism_ids": ["ism-1405", "ism-principle-det-01"],
-      "notes": "Agent activity logging contributes to centralised event logging."
-    },
-    {
-      "control": "MIR-02",
-      "ism_ids": ["ism-principle-det-04"],
-      "notes": "Behavioural anomaly detection overlaps baselined high-risk access activity monitoring."
-    },
-    {
-      "control": "MIR-04",
-      "ism_ids": ["ism-0043", "ism-0576"],
-      "notes": "AI-specific IR playbooks extend the ISM incident response plan requirement."
-    },
-    {
-      "control": "MIR-05",
-      "ism_ids": ["ism-principle-res-02"],
-      "notes": "Mandatory internal/regulator reporting integrates the ISM incident reporting and escalation."
-    },
-    {
-      "control": "MIR-06",
-      "ism_ids": ["ism-0138"],
-      "notes": "AI forensic readiness maintains the integrity of investigation evidence."
-    },
-    {
       "control": "DS-01",
-      "ism_ids": ["ism-0009", "ism-1636"],
-      "notes": "AI data classification contributes to selecting controls appropriate to the data's sensitivity."
+      "ism_ids": [
+        "ism-0009",
+        "ism-1636"
+      ],
+      "notes": "Data classification/labelling contributes to selecting controls by sensitivity.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "DS-02",
+      "ism_ids": [
+        "ism-principle-pro-08",
+        "ism-1984"
+      ],
+      "notes": "Inference data protection overlaps encryption-at-rest/in-transit with ASD-approved cryptography.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "DS-03",
+      "ism_ids": [
+        "ism-0313",
+        "ism-1600",
+        "ism-1642"
+      ],
+      "notes": "Memory sanitisation overlaps IT-equipment sanitisation processes and media-sanitisation-before-reuse.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "DS-04",
+      "ism_ids": [
+        "ism-2021",
+        "ism-2123"
+      ],
+      "notes": "Data minimisation overlaps ISM data-minimisation practices and secure deletion of chat prompts/outputs.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "DS-05",
+      "ism_ids": [
+        "ism-2087",
+        "ism-2088",
+        "ism-2114"
+      ],
+      "notes": "Training data governance overlaps ISM training-data source/integrity/validation + AI behaviour baselining.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "DS-06",
+      "ism_ids": [
+        "ism-1924",
+        "ism-2057",
+        "ism-2118"
+      ],
+      "notes": "Output validation overlaps genAI adversarial-prompt mitigation + documented input-validation + AI output-safe guard.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "DS-07",
+      "ism_ids": [
+        "ism-2158",
+        "ism-2112",
+        "ism-0661"
+      ],
+      "notes": "Agent-originated artifact publication overlaps ISM AI external-content-as-untrusted + classified-data external-access disable + accountable transfers.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "DS-08",
+      "ism_ids": [
+        "ism-2158",
+        "ism-2112",
+        "ism-2157"
+      ],
+      "notes": "Destination/egress inventory overlaps ISM AI external-content untrusted + classified external-access disable + agentic-AI tool access.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "EE-01",
+      "ism_ids": [
+        "ism-1490",
+        "ism-1656",
+        "ism-0843"
+      ],
+      "notes": "Boundary enforcement / untrusted execution overlaps application control on servers/workstations.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "EE-02",
+      "ism_ids": [
+        "ism-1863",
+        "ism-2160",
+        "ism-1774"
+      ],
+      "notes": "Infrastructure API access control overlaps restriction of networked management interfaces to a dedicated, segregated management network.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "EE-03",
+      "ism_ids": [
+        "ism-2091",
+        "ism-2021"
+      ],
+      "notes": "Resource usage limiting overlaps ISM resource-limits-for-AI-models and data-minimisation resource guard.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "EE-04",
+      "ism_ids": [
+        "ism-1607",
+        "ism-1460"
+      ],
+      "notes": "Evaluation sandbox integrity overlaps software-isolation integrity monitoring and hardening.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "EE-05",
+      "ism_ids": [
+        "ism-1584",
+        "ism-1491"
+      ],
+      "notes": "Host-trusted config injection prevention overlaps preventing unprivileged bypass/script execution.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "EE-06",
+      "ism_ids": [
+        "ism-principle-det-03",
+        "ism-2057"
+      ],
+      "notes": "Fail-closed sandbox operation supports incident identification and validated input handling.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "EE-07",
+      "ism_ids": [
+        "ism-principle-pro-17",
+        "ism-2161"
+      ],
+      "notes": "Agent control-plane config integrity overlaps secure baseline configuration and config/firmware integrity verification.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "EE-08",
+      "ism_ids": [
+        "ism-1419",
+        "ism-0400",
+        "ism-1607"
+      ],
+      "notes": "Evaluation-harness isolation aligns with dev-environments-only and environment segregation.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
     },
     {
       "control": "GRM-01",
-      "ism_ids": ["ism-principle-gov-01", "ism-principle-gov-08"],
-      "notes": "AI governance body overlaps board accountability, incl. accountable-for-AI cyber security."
+      "ism_ids": [
+        "ism-principle-gov-08",
+        "ism-principle-gov-01"
+      ],
+      "notes": "AI governance body overlaps ISM AI board accountability + board accountability.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
     },
     {
       "control": "GRM-02",
-      "ism_ids": ["ism-principle-gov-09", "ism-0726"],
-      "notes": "AI risk register overlaps security risk management responsibilities and CISO coordination."
+      "ism_ids": [
+        "ism-2074",
+        "ism-principle-gov-09",
+        "ism-0726"
+      ],
+      "notes": "AI risk register overlaps ISM general-purpose-AI usage policy + security risk responsibilities + CISO risk coordination.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "GRM-03",
+      "ism_ids": [
+        "ism-2074",
+        "ism-principle-gov-05"
+      ],
+      "notes": "Ethical use policy aligns with ISM general-purpose-AI usage policy + residual risk acceptance.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "GRM-04",
+      "ism_ids": [
+        "ism-1452",
+        "ism-1567",
+        "ism-1568",
+        "ism-principle-pro-16"
+      ],
+      "notes": "Third-party AI risk management overlaps supply chain risk assessment + high-risk supplier exclusion + trustworthy sourcing.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
     },
     {
       "control": "GRM-05",
-      "ism_ids": ["ism-0027", "ism-1634"],
-      "notes": "Regulatory mapping / compliance reporting overlaps system registration and control selection duty."
+      "ism_ids": [
+        "ism-2074",
+        "ism-0027",
+        "ism-1634"
+      ],
+      "notes": "Regulatory mapping/compliance reporting overlaps AI usage policy + authorisation-to-operate + control selection.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "GRM-06",
+      "ism_ids": [
+        "ism-2000",
+        "ism-0718",
+        "ism-principle-gov-07"
+      ],
+      "notes": "Board/executive reporting overlaps ISM board cyber-security briefings + CISO board reporting + continual review.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "IAM-01",
+      "ism_ids": [
+        "ism-2133",
+        "ism-2134",
+        "ism-principle-pro-13"
+      ],
+      "notes": "Agent identity management overlaps ISM AI-agent-unique-identity + AI-agent register + robust identity/credential mgmt.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "IAM-02",
+      "ism_ids": [
+        "ism-2092",
+        "ism-principle-det-04"
+      ],
+      "notes": "Scope-bound delegation overlaps AI fine-grained permissions and baselined access.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "IAM-03",
+      "ism_ids": [
+        "ism-2113",
+        "ism-principle-gov-08",
+        "ism-principle-det-04"
+      ],
+      "notes": "Human oversight overlaps ISM AI human-approval-before-high-impact + AI accountability + access monitoring.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "IAM-04",
+      "ism_ids": [
+        "ism-principle-pro-13",
+        "ism-principle-det-04"
+      ],
+      "notes": "Credential isolation overlaps robust identity/credential management and access baselining.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "IAM-05",
+      "ism_ids": [
+        "ism-1649",
+        "ism-1508",
+        "ism-1507"
+      ],
+      "notes": "JIT access overlaps ISM just-in-time-administration and privileged-access restriction/validation.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "IAM-06",
+      "ism_ids": [
+        "ism-principle-det-04",
+        "ism-1566"
+      ],
+      "notes": "Cross-session boundary enforcement overlaps baselining and central logging of access.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "IAM-07",
+      "ism_ids": [
+        "ism-1835",
+        "ism-1935",
+        "ism-1843"
+      ],
+      "notes": "Transitive delegation chain enforcement overlaps ISM no-delegated-privileged-accounts + no-unconstrained-delegation.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "IAM-08",
+      "ism_ids": [
+        "ism-1508",
+        "ism-1507",
+        "ism-1565"
+      ],
+      "notes": "Credential scope narrowing aligns with privileged-access minimisation and validation.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "IAM-09",
+      "ism_ids": [
+        "ism-principle-pro-19",
+        "ism-principle-pro-20",
+        "ism-1182"
+      ],
+      "notes": "Multi-tenant platform isolation overlaps OT isolation + network access control limitation of traffic.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "IAM-10",
+      "ism_ids": [
+        "ism-2092",
+        "ism-1508",
+        "ism-principle-det-04"
+      ],
+      "notes": "Taint-tracked least-privilege subagent scoping overlaps AI fine-grained permissions + least-privilege restriction.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MIR-01",
+      "ism_ids": [
+        "ism-1405",
+        "ism-principle-det-01",
+        "ism-1983"
+      ],
+      "notes": "Agent activity logging overlaps centralised event logging + logging events asap.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MIR-02",
+      "ism_ids": [
+        "ism-2114",
+        "ism-principle-det-02",
+        "ism-principle-det-04"
+      ],
+      "notes": "Behavioural anomaly detection overlaps ISM AI behaviour baselining + anomalous-event detection + access baselining.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MIR-03",
+      "ism_ids": [
+        "ism-1405",
+        "ism-2123",
+        "ism-1989"
+      ],
+      "notes": "Prompt audit log overlaps centralised event logging + secure retention of AI chat records.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MIR-04",
+      "ism_ids": [
+        "ism-0043",
+        "ism-0576",
+        "ism-principle-res-01"
+      ],
+      "notes": "AI-specific IR playbooks extend ISM incident response plan + IR policy + DR/IR plans.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MIR-05",
+      "ism_ids": [
+        "ism-principle-res-02",
+        "ism-0123",
+        "ism-principle-res-05"
+      ],
+      "notes": "Mandatory reporting integrates ISM incident reporting to CISO/delegates + defined IR roles.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MIR-06",
+      "ism_ids": [
+        "ism-0138",
+        "ism-1790"
+      ],
+      "notes": "AI forensic readiness preserves investigation evidence integrity + secure system delivery.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-01",
+      "ism_ids": [
+        "ism-principle-pro-08",
+        "ism-1059"
+      ],
+      "notes": "Model weight protection overlaps encryption-at-rest using ASD-approved cryptography.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-02",
+      "ism_ids": [
+        "ism-2087",
+        "ism-2088",
+        "ism-0072"
+      ],
+      "notes": "Training data integrity overlaps ISM training-data source/integrity verification and data CIA requirements.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-03",
+      "ism_ids": [
+        "ism-1452",
+        "ism-1568",
+        "ism-1567",
+        "ism-principle-pro-16"
+      ],
+      "notes": "Supply chain security maps to ISM supply chain risk assessment + trustworthy-sourcing controls.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-04",
+      "ism_ids": [
+        "ism-1924",
+        "ism-2114",
+        "ism-principle-det-02"
+      ],
+      "notes": "Adversarial robustness overlaps ISM generative-AI prompt-adversarial mitigation and AI behaviour baselining.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-05",
+      "ism_ids": [
+        "ism-2114",
+        "ism-2134",
+        "ism-principle-det-03"
+      ],
+      "notes": "Model behaviour validation overlaps AI behaviour baseline monitoring and AI agent register.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-06",
+      "ism_ids": [
+        "ism-2134",
+        "ism-2135",
+        "ism-1737"
+      ],
+      "notes": "Model inventory/lineage overlaps ISM AI-agent register and managed-service register.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-07",
+      "ism_ids": [],
+      "notes": "Deployment context obfuscation is defence-in-depth; no direct ISM control.",
+      "no_direct_ism_anchor": true,
+      "basis": "agentic-AI-specific; no single direct ISM control"
+    },
+    {
+      "control": "MS-08",
+      "ism_ids": [
+        "ism-1235",
+        "ism-2115"
+      ],
+      "notes": "MCP security controls overlap ISM restriction of allowed extensions for user/server applications.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-09",
+      "ism_ids": [
+        "ism-2113",
+        "ism-principle-gov-08"
+      ],
+      "notes": "Perception-fidelity for human-in-the-loop approvals aligns with ISM AI human-approval-before-high-impact and AI accountability.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-10",
+      "ism_ids": [
+        "ism-2088",
+        "ism-1607"
+      ],
+      "notes": "Agent memory-store integrity overlaps AI data-reliability-verification and integrity monitoring.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-11",
+      "ism_ids": [
+        "ism-2072",
+        "ism-1607"
+      ],
+      "notes": "Operational data-stream integrity overlaps AI data integrity verification.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-12",
+      "ism_ids": [
+        "ism-2115",
+        "ism-1235"
+      ],
+      "notes": "MCP discovery-metadata integrity overlaps restriction of server/user application extensions.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-13",
+      "ism_ids": [
+        "ism-2123",
+        "ism-0138"
+      ],
+      "notes": "Transcript/conversation authenticity overlaps secure deletion of chat prompts/outputs and evidence-integrity preservation.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "MS-14",
+      "ism_ids": [],
+      "notes": "Self-replication barrier is agentic-specific; no direct ISM control.",
+      "no_direct_ism_anchor": true,
+      "basis": "agentic-AI-specific; no single direct ISM control"
+    },
+    {
+      "control": "MS-15",
+      "ism_ids": [
+        "ism-2092",
+        "ism-2093",
+        "ism-principle-pro-19"
+      ],
+      "notes": "Cross-tenant AI memory/state isolation overlaps AI fine-grained permissions/RBAC and OT isolation.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-01",
+      "ism_ids": [
+        "ism-2054",
+        "ism-1730",
+        "ism-1643"
+      ],
+      "notes": "Tool inventory/registry overlaps SBOM usage + software register (versions/patch history).",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-02",
+      "ism_ids": [
+        "ism-2092",
+        "ism-2093",
+        "ism-2157"
+      ],
+      "notes": "Tool access control overlaps AI fine-grained permissions/RBAC + agentic-tool access controls.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-03",
+      "ism_ids": [
+        "ism-1774",
+        "ism-2160",
+        "ism-0546"
+      ],
+      "notes": "API gateway security overlaps secure-path gateway management + dedicated management network + gateway firewall.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-04",
+      "ism_ids": [
+        "ism-2118",
+        "ism-1924",
+        "ism-2057"
+      ],
+      "notes": "Tool output validation overlaps AI safe-model-output + genAI adversarial-prompt mitigation + input validation.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-05",
+      "ism_ids": [
+        "ism-2120",
+        "ism-2033",
+        "ism-0912"
+      ],
+      "notes": "Pipeline integrity overlaps ISM secure-software-development-policy + SDLC security requirements + change/config mgmt.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-06",
+      "ism_ids": [
+        "ism-2054",
+        "ism-1730",
+        "ism-1452"
+      ],
+      "notes": "Dependency scanning overlaps SBOM usage + supply chain risk assessment.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-07",
+      "ism_ids": [
+        "ism-2054",
+        "ism-2055",
+        "ism-1452"
+      ],
+      "notes": "Cross-tool dependency analysis overlaps SBOM + build-provenance usage + supply chain assessment.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-08",
+      "ism_ids": [
+        "ism-principle-pro-19",
+        "ism-1460",
+        "ism-1604"
+      ],
+      "notes": "API gateway infrastructure-isolation overlaps OT isolation + software-isolation hardening.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-09",
+      "ism_ids": [
+        "ism-1235",
+        "ism-1490",
+        "ism-1584"
+      ],
+      "notes": "Explicit tool registration overlaps org-approved extension set + application control + no unprivileged bypass.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-10",
+      "ism_ids": [
+        "ism-1774",
+        "ism-2160",
+        "ism-principle-pro-17"
+      ],
+      "notes": "Inbound control-plane protection overlaps secure-path gateway mgmt + dedicated mgmt network + secure baseline config.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-11",
+      "ism_ids": [
+        "ism-2158",
+        "ism-1412",
+        "ism-1486"
+      ],
+      "notes": "Agent browser/content-rendering isolation overlaps AI external-content-as-untrusted + browser hardening + no-Java.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-12",
+      "ism_ids": [
+        "ism-2157",
+        "ism-0138",
+        "ism-principle-det-04"
+      ],
+      "notes": "Tool-call provenance overlaps agentic-tool access + evidence integrity + access baselining.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-13",
+      "ism_ids": [
+        "ism-2055",
+        "ism-2056",
+        "ism-2027"
+      ],
+      "notes": "Dependency-install provenance overlaps build-provenance use/produce + software artefact signature verification.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-14",
+      "ism_ids": [
+        "ism-1235",
+        "ism-2027",
+        "ism-2115"
+      ],
+      "notes": "Skill/plugin payload integrity overlaps org-approved extension set + artefact verification + server app extension restriction.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-15",
+      "ism_ids": [
+        "ism-1607",
+        "ism-2115",
+        "ism-1235"
+      ],
+      "notes": "In-process code-execution sandbox overlaps software-isolation integrity + application/extension restrictions.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
+    },
+    {
+      "control": "TP-16",
+      "ism_ids": [
+        "ism-2157",
+        "ism-2027",
+        "ism-0138"
+      ],
+      "notes": "Tool-connection/launch-path integrity overlaps agentic-tool access + artefact signature + evidence integrity.",
+      "no_direct_ism_anchor": false,
+      "basis": "contributes-to / overlaps (analyst review)"
     }
   ]
 }

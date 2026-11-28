@@ -28,6 +28,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism, pspf"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1984, ism-principle-pro-08"
       }
     ]
   },
@@ -42,23 +46,42 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0313, ism-1600, ism-1642"
       }
     ]
   },
   {
     "id": "DS-04",
     "title": "Data Minimisation",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2021, ism-2123"
+      }
+    ]
   },
   {
     "id": "DS-05",
     "title": "Training Data Governance",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2087, ism-2088, ism-2114"
+      }
+    ]
   },
   {
     "id": "DS-06",
     "title": "Output Validation",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1924, ism-2057, ism-2118"
+      }
+    ]
   },
   {
     "id": "DS-07",
@@ -71,6 +94,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0661, ism-2112, ism-2158"
       }
     ]
   },
@@ -85,6 +112,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2112, ism-2157, ism-2158"
       }
     ]
   },
@@ -99,6 +130,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight, ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0843, ism-1490, ism-1656"
       }
     ]
   },
@@ -113,6 +148,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1774, ism-1863, ism-2160"
       }
     ]
   },
@@ -127,6 +166,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight, ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2021, ism-2091"
       }
     ]
   },
@@ -141,6 +184,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1460, ism-1607"
       }
     ]
   },
@@ -155,6 +202,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight, ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1491, ism-1584"
       }
     ]
   },
@@ -169,6 +220,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2057, ism-principle-det-03"
       }
     ]
   },
@@ -183,6 +238,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2161, ism-principle-pro-17"
       }
     ]
   },
@@ -197,6 +256,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0400, ism-1419, ism-1607"
       }
     ]
   },
@@ -232,14 +295,19 @@
       },
       {
         "name": "shield:ism-ids",
-        "value": "ism-0726, ism-principle-gov-09"
+        "value": "ism-0726, ism-2074, ism-principle-gov-09"
       }
     ]
   },
   {
     "id": "GRM-03",
     "title": "Ethical Use Policy",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2074, ism-principle-gov-05"
+      }
+    ]
   },
   {
     "id": "GRM-04",
@@ -252,6 +320,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1452, ism-1567, ism-1568, ism-principle-pro-16"
       }
     ]
   },
@@ -269,7 +341,7 @@
       },
       {
         "name": "shield:ism-ids",
-        "value": "ism-0027, ism-1634"
+        "value": "ism-0027, ism-1634, ism-2074"
       }
     ]
   },
@@ -284,6 +356,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "apra-cps234"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0718, ism-2000, ism-principle-gov-07"
       }
     ]
   },
@@ -298,6 +374,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight, ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2133, ism-2134, ism-principle-pro-13"
       }
     ]
   },
@@ -312,6 +392,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight, soci-cirmp"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2092, ism-principle-det-04"
       }
     ]
   },
@@ -326,6 +410,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "apra-cps234"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2113, ism-principle-det-04, ism-principle-gov-08"
       }
     ]
   },
@@ -340,6 +428,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight, ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-principle-det-04, ism-principle-pro-13"
       }
     ]
   },
@@ -354,13 +446,22 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight, ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1507, ism-1508, ism-1649"
       }
     ]
   },
   {
     "id": "IAM-06",
     "title": "Cross-Session Boundary Enforcement",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1566, ism-principle-det-04"
+      }
+    ]
   },
   {
     "id": "IAM-07",
@@ -373,6 +474,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1835, ism-1843, ism-1935"
       }
     ]
   },
@@ -387,6 +492,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight, ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1507, ism-1508, ism-1565"
       }
     ]
   },
@@ -401,6 +510,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1182, ism-principle-pro-19, ism-principle-pro-20"
       }
     ]
   },
@@ -415,6 +528,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1508, ism-2092, ism-principle-det-04"
       }
     ]
   },
@@ -432,7 +549,7 @@
       },
       {
         "name": "shield:ism-ids",
-        "value": "ism-1405, ism-principle-det-01"
+        "value": "ism-1405, ism-1983, ism-principle-det-01"
       }
     ]
   },
@@ -450,14 +567,19 @@
       },
       {
         "name": "shield:ism-ids",
-        "value": "ism-principle-det-04"
+        "value": "ism-2114, ism-principle-det-02, ism-principle-det-04"
       }
     ]
   },
   {
     "id": "MIR-03",
     "title": "Prompt Audit Log",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1405, ism-1989, ism-2123"
+      }
+    ]
   },
   {
     "id": "MIR-04",
@@ -473,7 +595,7 @@
       },
       {
         "name": "shield:ism-ids",
-        "value": "ism-0043, ism-0576"
+        "value": "ism-0043, ism-0576, ism-principle-res-01"
       }
     ]
   },
@@ -491,7 +613,7 @@
       },
       {
         "name": "shield:ism-ids",
-        "value": "ism-principle-res-02"
+        "value": "ism-0123, ism-principle-res-02, ism-principle-res-05"
       }
     ]
   },
@@ -509,7 +631,7 @@
       },
       {
         "name": "shield:ism-ids",
-        "value": "ism-0138"
+        "value": "ism-0138, ism-1790"
       }
     ]
   },
@@ -524,6 +646,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism, pspf"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1059, ism-principle-pro-08"
       }
     ]
   },
@@ -538,6 +664,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0072, ism-2087, ism-2088"
       }
     ]
   },
@@ -552,23 +682,42 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism, soci-cirmp"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1452, ism-1567, ism-1568, ism-principle-pro-16"
       }
     ]
   },
   {
     "id": "MS-04",
     "title": "Adversarial Robustness",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1924, ism-2114, ism-principle-det-02"
+      }
+    ]
   },
   {
     "id": "MS-05",
     "title": "Model Behaviour Validation",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2114, ism-2134, ism-principle-det-03"
+      }
+    ]
   },
   {
     "id": "MS-06",
     "title": "Model Inventory and Lineage Tracking",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1737, ism-2134, ism-2135"
+      }
+    ]
   },
   {
     "id": "MS-07",
@@ -587,7 +736,12 @@
   {
     "id": "MS-08",
     "title": "MCP Security Controls",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1235, ism-2115"
+      }
+    ]
   },
   {
     "id": "MS-09",
@@ -600,6 +754,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2113, ism-principle-gov-08"
       }
     ]
   },
@@ -614,6 +772,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1607, ism-2088"
       }
     ]
   },
@@ -628,6 +790,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1607, ism-2072"
       }
     ]
   },
@@ -642,6 +808,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1235, ism-2115"
       }
     ]
   },
@@ -656,6 +826,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0138, ism-2123"
       }
     ]
   },
@@ -684,6 +858,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight, ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2092, ism-2093, ism-principle-pro-19"
       }
     ]
   },
@@ -698,6 +876,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism, soci-cirmp"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1643, ism-1730, ism-2054"
       }
     ]
   },
@@ -712,6 +894,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2092, ism-2093, ism-2157"
       }
     ]
   },
@@ -726,13 +912,22 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight, ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0546, ism-1774, ism-2160"
       }
     ]
   },
   {
     "id": "TP-04",
     "title": "Tool Output Validation",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1924, ism-2057, ism-2118"
+      }
+    ]
   },
   {
     "id": "TP-05",
@@ -745,6 +940,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight, ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0912, ism-2033, ism-2120"
       }
     ]
   },
@@ -759,13 +958,22 @@
       {
         "name": "au:mapped-frameworks",
         "value": "essential-eight, ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1452, ism-1730, ism-2054"
       }
     ]
   },
   {
     "id": "TP-07",
     "title": "Cross-Tool Dependency Analysis",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1452, ism-2054, ism-2055"
+      }
+    ]
   },
   {
     "id": "TP-08",
@@ -778,13 +986,22 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1460, ism-1604, ism-principle-pro-19"
       }
     ]
   },
   {
     "id": "TP-09",
     "title": "Explicit Tool Registration",
-    "props": []
+    "props": [
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1235, ism-1490, ism-1584"
+      }
+    ]
   },
   {
     "id": "TP-10",
@@ -797,6 +1014,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1774, ism-2160, ism-principle-pro-17"
       }
     ]
   },
@@ -811,6 +1032,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1412, ism-1486, ism-2158"
       }
     ]
   },
@@ -825,6 +1050,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0138, ism-2157, ism-principle-det-04"
       }
     ]
   },
@@ -839,6 +1068,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-2027, ism-2055, ism-2056"
       }
     ]
   },
@@ -853,6 +1086,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1235, ism-2027, ism-2115"
       }
     ]
   },
@@ -867,6 +1104,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-1235, ism-1607, ism-2115"
       }
     ]
   },
@@ -881,6 +1122,10 @@
       {
         "name": "au:mapped-frameworks",
         "value": "ism"
+      },
+      {
+        "name": "shield:ism-ids",
+        "value": "ism-0138, ism-2027, ism-2157"
       }
     ]
   }
