@@ -4,7 +4,8 @@
     "basis": "CONTRIBUTES-TO / OVERLAPS, never satisfaction. Every cited ism_id validated against the ASD ISM OSCAL catalogue (ism-oscal/main). AI-specific ISM controls preferred where they exist. Reviewed 29 Nov 2026.",
     "status": "PENDING_REVIEW",
     "contact": "SHIELD-AI analysis owner",
-    "next_review": "quarterly, aligned to the ISM release cadence"
+    "next_review": "quarterly, aligned to the ISM release cadence",
+    "last_reviewed_ism_release": "v2026.09.4"
   },
   "crosswalk": [
     {

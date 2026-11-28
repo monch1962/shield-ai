@@ -54,6 +54,32 @@ def test_no_false_positive_on_unrelated_change():
     assert "changed" not in imp or "GRM-01" not in imp["changed"]
 
 
+def test_null_diff_lists_no_crash():
+    """oscal-cli diff --format json emits null (not []) for empty change sets
+    when the reviewed release equals the latest; the reporter must not crash."""
+    d = {"added": None, "removed": None, "changed": None,
+         "added_count": 0, "removed_count": 0, "changed_count": 0, "total": 0}
+    imp = di.impact(d, CROSSWALK)
+    assert all(v == [] for v in imp.values())
+    rendered = di.render(d, CROSSWALK)
+    assert "affected by this ISM release diff: 0" in rendered
+
+
+def test_reviewed_release_roundtrip():
+    spot = os.path.join(tempfile.mkdtemp(), "cw.json")
+    with open(spot, "w") as f:
+        json.dump({"meta": {"last_reviewed_ism_release": "v2026.06.18"},
+                   "crosswalk": []}, f)
+    assert di.load_reviewed_release(spot) == "v2026.06.18"
+    di.set_reviewed("v2026.09.4", spot)
+    assert di.load_reviewed_release(spot) == "v2026.09.4"
+    # meta is preserved, crosswalk untouched
+    with open(spot) as f:
+        doc = json.load(f)
+    assert doc["crosswalk"] == []
+    assert doc["meta"]["last_reviewed_ism_release"] == "v2026.09.4"
+
+
 def test_strict_gate_exits_nonzero():
     d = tempfile.mkdtemp()
     diff_path = os.path.join(d, "diff.json")
