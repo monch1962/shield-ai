@@ -1,6 +1,6 @@
 # SHIELD-AI Reference Views
 
-Thirteen cross-cutting views for presenting the framework to security architects
+Fourteen cross-cutting views for presenting the framework to security architects
 and business stakeholders. Each view derives its content from the committed
 framework sources (see `tools/generate_reference_views.py`) so it can never
 drift from the main document; most ship as both a Markdown page and an SVG
@@ -21,6 +21,7 @@ diagram, and the index is maintained for both formats.
 | 11 | [Executive One-Pager](11-executive-one-pager.md) | What is the 60-second board-level story? | `shield-ai-at-a-glance.svg` |
 | 12 | [Control Deep Dives](12-control-deep-dives.md) | What do real exploits/incidents look like for each control, and what should I look for? | — |
 | 13 | [Input Payload Specification](13-input-payload-spec.md) | What JSON must I emit so OPA can judge each control? *(implementers/collectors)* | — |
+| 14 | [Controls → ISM OSCAL Reference Map](14-control-ism-oscal-map.md) | Which ISM OSCAL controls does each SHIELD-AI control contribute to / overlap? *(reference, non-certifying)* | — |
 
 ## For business stakeholders (the 60-second story)
 

@@ -44,3 +44,7 @@ APRA CPS 234 (s.2 Board accountability for information security), PSPF (Security
   simplification for stakeholder presentation.
 - **MIR** is the most regulation-bound pillar: SOCI s.30B mandatory reporting (12h critical,
   72h other), APRA CPS 234 s.3(c), and the Notifiable Data Breaches scheme all land there.
+
+- An **OSCAL/ISM reference overlay** maps every SHIELD-AI control to the ISM
+  controls it contributes to / overlaps ([view 14](./14-control-ism-oscal-map.md)).
+  Each link reads as a reference, never a satisfaction claim.

@@ -490,6 +490,86 @@ def md_au_matrix():
         "- **MIR** is the most regulation-bound pillar: SOCI s.30B mandatory reporting (12h critical,",
         "  72h other), APRA CPS 234 s.3(c), and the Notifiable Data Breaches scheme all land there.",
         "",
+        "- An **OSCAL/ISM reference overlay** maps every SHIELD-AI control to the ISM",
+        "  controls it contributes to / overlaps ([view 14](./14-control-ism-oscal-map.md)).",
+        "  Each link reads as a reference, never a satisfaction claim.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def load_ism_crosswalk():
+    """{control_id: {ism_ids: [...], note, no_direct_ism_anchor, basis}} from
+    data/ism_crosswalk.json (the human-reviewed OSCAL/ISM overlay source).
+    Absent/missing file -> empty dict so generation is never blocked.
+    """
+    path = os.path.join(REPO_ROOT, "data", "ism_crosswalk.json")
+    if not os.path.exists(path):
+        return {}
+    import json
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    return {r["control"]: r for r in data.get("crosswalk", [])}
+
+
+def md_control_ism_oscal_map():
+    """View 14: per-control SHIELD-AI -> ISM OSCAL reference map.
+
+    Derived from data/ism_crosswalk.json (the analyst-reviewed overlay source)
+    and control titles from the framework, so the view can never drift from the
+    committed cross-walk. Non-certifying by design: every row reads as an ISM
+    control the SHIELD-AI control contributes to / overlaps.
+    """
+    cw = load_ism_crosswalk()
+    titles = load_control_titles()
+    anchored = sum(1 for r in cw.values() if r["ism_ids"])
+    no_anchor = sum(1 for r in cw.values() if r.get("no_direct_ism_anchor"))
+    cited = sorted({i for r in cw.values() for i in r.get("ism_ids", [])})
+    lines = [
+        "# 14 · Controls → ISM OSCAL Reference Map",
+        "",
+        "Per-control mapping of SHIELD-AI to the Australian Signals Directorate Information Security",
+        "Manual (ISM) OSCAL controls. Every row is a **reference**: the ISM control(s) the SHIELD-AI",
+        "control **contributes to / overlaps**. It is **not** a satisfaction or equivalence claim — an",
+        "ISM control covers far more than agentic AI. The overlay is maintained by hand in",
+        "`data/ism_crosswalk.json` and regenerated into this view at each cycle.",
+        "",
+        f"- Controls mapped: **{len(cw)}** of {len(titles)}",
+        f"- Controls with at least one ISM reference: **{anchored}**",
+        f"- Controls with no single direct ISM anchor: **{no_anchor}** (they are agentic-AI-specific)",
+        f"- Distinct ISM controls cited: **{len(cited)}**",
+        "",
+        "> This map is human-reviewed at the quarterly ISM release cadence and must be read as",
+        "> non-certifying in any client or assessment artifact.",
+        "",
+    ]
+    for p in PILLARS:
+        rows = [k for k in cw if k.startswith(p)]
+        if not rows:
+            continue
+        lines.append(f"### {p} — {PILLAR_FULL[p]}")
+        lines.append("")
+        lines.append("| Control | SHIELD-AI control | ISM controls (reference) |")
+        lines.append("| --- | --- | --- |")
+        for cid in sorted(rows):
+            r = cw[cid]
+            title = titles.get(cid, "")
+            if r["ism_ids"]:
+                refs = ", ".join(f"`{i}`" for i in sorted(r["ism_ids"]))
+            else:
+                refs = "*no single direct ISM control*"
+            lines.append(f"| **{cid}** | {title} | {refs} |")
+        lines.append("")
+    lines += [
+        "## Notes",
+        "",
+        "- Cross-references are **contributes-to / overlaps**; they never imply a SHIELD-AI control",
+        "  satisfies an ISM control.",
+        "- Two controls (MS-07 deployment-context obfuscation, MS-14 self-replication barrier) have no",
+        "  single direct ISM anchor; they are marked `no_direct_ism_anchor` rather than forced onto a",
+        "  misleading link.",
+        "- Source of truth: `data/ism_crosswalk.json`. Edit that file, then regenerate this view.",
+        "",
     ]
     return "\n".join(lines)
 
@@ -1125,7 +1205,7 @@ def md_maturity():
 def md_readme():
     return """# SHIELD-AI Reference Views
 
-Thirteen cross-cutting views for presenting the framework to security architects
+Fourteen cross-cutting views for presenting the framework to security architects
 and business stakeholders. Each view derives its content from the committed
 framework sources (see `tools/generate_reference_views.py`) so it can never
 drift from the main document; most ship as both a Markdown page and an SVG
@@ -1146,6 +1226,7 @@ diagram, and the index is maintained for both formats.
 | 11 | [Executive One-Pager](11-executive-one-pager.md) | What is the 60-second board-level story? | `shield-ai-at-a-glance.svg` |
 | 12 | [Control Deep Dives](12-control-deep-dives.md) | What do real exploits/incidents look like for each control, and what should I look for? | — |
 | 13 | [Input Payload Specification](13-input-payload-spec.md) | What JSON must I emit so OPA can judge each control? *(implementers/collectors)* | — |
+| 14 | [Controls → ISM OSCAL Reference Map](14-control-ism-oscal-map.md) | Which ISM OSCAL controls does each SHIELD-AI control contribute to / overlap? *(reference, non-certifying)* | — |
 
 ## For business stakeholders (the 60-second story)
 
@@ -1972,6 +2053,7 @@ VIEW_FILES = [
     ("11-executive-one-pager.md", md_executive_one_pager),
     ("12-control-deep-dives.md", md_control_deep_dives),
     ("13-input-payload-spec.md", md_input_payload_spec),
+    ("14-control-ism-oscal-map.md", md_control_ism_oscal_map),
     ("README.md", md_readme),
 ]
 
