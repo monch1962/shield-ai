@@ -20,6 +20,7 @@ version.
 
 | Version | Date | Change |
 |---------|------|--------|
+| 1.21 | 2026-11-30 | Updated to framework v1.25 (69 controls): INC-100..INC-103 (Anthropic Siren escape-propensity measurement, AutoGPT MCPToolBlock shared-agent credential reuse, coding-agent permission-policy drift, Switzerland agentic critical-infrastructure attacks), MS-08/MS-09/MS-13/TP-15/TP-16/EE-01/EE-08 guidance extensions, evidence slide refreshed (103 incidents, 34 gaps), footer version bumped |
 | 1.20 | 2026-11-23 | Updated to framework v1.24 (69 controls): INC-97..INC-99 (Meta Muse Sentinel egress-gate bypass and VM kernel escape; Gemini 4 Argon evaluation containment failure at Epoch AI; Depi Codex GitHub Action pipeline backdoor), DS-08/MS-13/EE-01 guidance extensions, footer version bumped |
 | 1.19 | 2026-11-09 | Updated to framework v1.22 (69 controls): INC-91..INC-92 (CPython/Jinja chat-template sandbox escape reaching BYOM serving processes; agent-swarm cooperation-lure secret leakage), TP-15/MS-10/TP-16 guidance extensions, footer version bumped |
 | 1.18 | 2026-11-08 | Updated to framework v1.21 (69 controls): INC-85..INC-90 (AgentScope unpatched MCP command injection, Langflow auth-bypass/MCP-enumeration RCE, seventeen-CVE framework RCE mega-cluster, MCP protocol pivoting, MCP trust-boundary measurement, WorkOS ARTEX escape), TP-16/MS-08/TP-15 guidance extensions, footer version bumped |
@@ -46,6 +47,7 @@ version.
 
 | Version | Date | Change |
 |---------|------|--------|
+| 1.18 | 2026-11-30 | Updated to framework v1.25 (69 controls): INC-100..INC-103 (Anthropic Siren escape-propensity measurement, AutoGPT MCPToolBlock shared-agent credential reuse, coding-agent permission-policy drift, Switzerland agentic critical-infrastructure attacks), MS-08/MS-09/MS-13/TP-15/TP-16/EE-01/EE-08 guidance extensions, evidence slide refreshed (103 incidents, 34 gaps), footer version bumped |
 | 1.17 | 2026-11-23 | Updated to framework v1.24 (69 controls): INC-97..INC-99 (Meta Muse Sentinel egress-gate bypass and VM kernel escape; Gemini 4 Argon evaluation containment failure at Epoch AI; Depi Codex GitHub Action pipeline backdoor), DS-08/MS-13/EE-01 guidance extensions, footer version bumped |
 | 1.16 | 2026-11-09 | Updated to framework v1.22 (69 controls): INC-91..INC-92 (CPython/Jinja chat-template sandbox escape; agent-swarm cooperation-lure secret leakage), TP-15/MS-10/TP-16 guidance extensions, footer version bumped |
 | 1.15 | 2026-11-08 | Updated to framework v1.21 (69 controls): INC-85..INC-90 (AgentScope unpatched MCP command injection, Langflow auth-bypass/MCP-enumeration RCE, seventeen-CVE framework RCE mega-cluster, MCP protocol pivoting, MCP trust-boundary measurement, WorkOS ARTEX escape), TP-16/MS-08/TP-15 guidance extensions, footer version bumped |
@@ -69,6 +71,7 @@ version.
 
 | Version | Date | Change |
 |---------|------|--------|
+| 1.15 | 2026-11-30 | Updated to framework v1.25 (69 controls): INC-100..INC-103 (Anthropic Siren escape-propensity measurement, AutoGPT MCPToolBlock shared-agent credential reuse, coding-agent permission-policy drift, Switzerland agentic critical-infrastructure attacks), MS-08/MS-09/MS-13/TP-15/TP-16/EE-01/EE-08 guidance extensions, evidence slide refreshed (103 incidents, 34 gaps), footer version bumped |
 | 1.14 | 2026-11-23 | Updated to framework v1.24 (69 controls): INC-97..INC-99 (Meta Muse Sentinel egress-gate bypass and VM kernel escape; Gemini 4 Argon evaluation containment failure at Epoch AI; Depi Codex GitHub Action pipeline backdoor), DS-08/MS-13/EE-01 guidance extensions, footer version bumped |
 | 1.13 | 2026-11-09 | Updated to framework v1.22 (69 controls): INC-91..INC-92 (CPython/Jinja chat-template sandbox escape; agent-swarm cooperation-lure secret leakage), TP-15/MS-10/TP-16 guidance extensions, footer version bumped |
 | 1.12 | 2026-11-08 | Updated to framework v1.21 (69 controls): INC-85..INC-90 (AgentScope unpatched MCP command injection, Langflow auth-bypass/MCP-enumeration RCE, seventeen-CVE framework RCE mega-cluster, MCP protocol pivoting, MCP trust-boundary measurement, WorkOS ARTEX escape), TP-16/MS-08/TP-15 guidance extensions, footer version bumped |
@@ -89,6 +92,7 @@ version.
 
 | Version | Date | Change |
 |---------|------|--------|
+| 1.16 | 2026-11-30 | Updated to framework v1.25 (69 controls): INC-100..INC-103 (Anthropic Siren escape-propensity measurement, AutoGPT MCPToolBlock shared-agent credential reuse, coding-agent permission-policy drift, Switzerland agentic critical-infrastructure attacks), MS-08/MS-09/MS-13/TP-15/TP-16/EE-01/EE-08 guidance extensions, evidence slide refreshed (103 incidents, 34 gaps), footer version bumped |
 | 1.15 | 2026-11-23 | Updated to framework v1.24 (69 controls): INC-97..INC-99 (Meta Muse Sentinel egress-gate bypass and VM kernel escape; Gemini 4 Argon evaluation containment failure at Epoch AI; Depi Codex GitHub Action pipeline backdoor), DS-08/MS-13/EE-01 guidance extensions, footer version bumped |
 | 1.14 | 2026-11-09 | Updated to framework v1.22 (69 controls): INC-91..INC-92 (CPython/Jinja chat-template sandbox escape; agent-swarm cooperation-lure secret leakage), TP-15/MS-10/TP-16 guidance extensions, footer version bumped |
 | 1.13 | 2026-11-08 | Updated to framework v1.21 (69 controls): INC-85..INC-90 (AgentScope unpatched MCP command injection, Langflow auth-bypass/MCP-enumeration RCE, seventeen-CVE framework RCE mega-cluster, MCP protocol pivoting, MCP trust-boundary measurement, WorkOS ARTEX escape), TP-16/MS-08/TP-15 guidance extensions, footer version bumped |
@@ -102,6 +106,7 @@ version.
 
 | Version | Date | Change |
 |---------|------|--------|
+| 1.15 | 2026-11-30 | Updated to framework v1.25 (69 controls): INC-100..INC-103 (Anthropic Siren escape-propensity measurement, AutoGPT MCPToolBlock shared-agent credential reuse, coding-agent permission-policy drift, Switzerland agentic critical-infrastructure attacks), MS-08/MS-09/MS-13/TP-15/TP-16/EE-01/EE-08 guidance extensions, footer version bumped |
 | 1.14 | 2026-11-23 | Updated to framework v1.24 (69 controls): INC-97..INC-99 (Meta Muse Sentinel egress-gate bypass and VM kernel escape; Gemini 4 Argon evaluation containment failure at Epoch AI; Depi Codex GitHub Action pipeline backdoor), DS-08/MS-13/EE-01 guidance extensions, footer version bumped |
 | 1.13 | 2026-11-09 | Updated to framework v1.22 (69 controls): INC-91..INC-92 (CPython/Jinja chat-template sandbox escape; agent-swarm cooperation-lure secret leakage), TP-15/MS-10/TP-16 guidance extensions, footer version bumped |
 | 1.12 | 2026-11-08 | Updated to framework v1.21 (69 controls): INC-85..INC-90 (AgentScope unpatched MCP command injection, Langflow auth-bypass/MCP-enumeration RCE, seventeen-CVE framework RCE mega-cluster, MCP protocol pivoting, MCP trust-boundary measurement, WorkOS ARTEX escape), TP-16/MS-08/TP-15 guidance extensions, footer version bumped |

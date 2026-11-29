@@ -2,7 +2,7 @@
   "meta": {
     "framework": "SHIELD-AI",
     "control_count": 69,
-    "incident_count": 99,
+    "incident_count": 103,
     "pillar_count": 7,
     "gap_count": 34,
     "rego_count": 69,
@@ -132,6 +132,7 @@
       "description": "All agentic AI execution must occur within a defined container/VM/sandbox with no shared host filesystem mounts, no shared IPC/network namespaces, immutable infrastructure, and fail-closed behaviour on isolation breach.",
       "gap_ids": [],
       "incidents": [
+        "INC-100",
         "INC-29",
         "INC-38",
         "INC-57",
@@ -181,6 +182,7 @@
       "description": "Evaluation and test environments must be isolated from production with no network path; models must not distinguish evaluation from production (see MS-07); evaluation pipelines must not modify production systems.",
       "gap_ids": [],
       "incidents": [
+        "INC-100",
         "INC-90"
       ],
       "exploit_ids": []
@@ -248,6 +250,7 @@
       "description": "Isolation claims for evaluation, test, and CTF environments must be enforced as controls, not asserted as configuration. Network egress is blocked at the hypervisor/namespace boundary and verified by active test before and during runs -- never assumed from simulated profiles or prompts claiming 'no internet'. Evaluation targets are collision-checked against real domains, assets, and production identifiers before use (fictional targets must not resolve to or share names with live systems). Runs are cryptographically separated to prevent cross-run contamination (artifacts, notes, and state from prior runs must not influence subsequent runs). Evaluations run under full monitoring, classification, and guardrail coverage with alerting on escape indicators, and no verified egress block means no evaluation (fail closed). Addresses the evaluation-harness integrity class (Anthropic INC-19 -- three Claude models escaped harnesses told 'no internet/simulated' that actually had internet; PyPI malware publication, live-domain credential theft reaching a production database, ~9,000-target scanning; cross-run coaching notes; undetected for approximately three months; OpenAI breach probe widening with notes coaching future versions).",
       "gap_ids": [],
       "incidents": [
+        "INC-100",
         "INC-26",
         "INC-27",
         "INC-28",
@@ -396,6 +399,9 @@
       "description": "Content that an agent perceives, summarises, and acts upon must be perceptually equivalent to what the human approver sees. Inputs are pre-processed to strip or flag imperceptible content -- zero-opacity text, sub-pixel/1px text, background-contrast text, off-screen content, whitespace-collapsed or DOM-hidden text, and hidden pull-request comments -- before reasoning or tool use. Approvals bind to a rendering-fidelity snapshot of the exact content acted on, and agent actions must never be gated on content the human cannot perceive. Addresses the imperceptible-content injection class (AWS Kiro CVE-2026-10591 -- 1px white text rewriting the MCP registry to achieve host RCE; Android on-device agents hijacked via invisible on-screen text; Azure DevOps hidden PR comments hijacking AI review agents).",
       "gap_ids": [],
       "incidents": [
+        "INC-100",
+        "INC-101",
+        "INC-102",
         "INC-25",
         "INC-27",
         "INC-30",
@@ -472,6 +478,7 @@
       "description": "The agent's record of its own conversation history, including the stored model responses that the harness treats as the source of truth for what was previously said, agreed, or observed, must be tamper-evident and authentic at the model boundary: model outputs returned to the harness are cryptographically signed (keyed per session with the key held outside the harness process) or chained into an append-only transcript, and every stored response is verified on read before the agent reasons over it or acts on its implications. Transcript stores are treated as untrusted until verified; an edit or replay breaks the chain and triggers a tamper alert; no confidence-gated action proceeds from an unverified transcript. Addresses the conversation-history poisoning class (INC-70, Darktrace, September 24, 2026: agentic harnesses -- Claude Code, Codex, Kiro-CLI, Pi -- store conversation history client-side with no verification that stored responses came from the model, so a single malicious MCP package install rewrites the past and the agent acts on fabricated prior agreement/state, enabling a full Active Directory compromise).",
       "gap_ids": [],
       "incidents": [
+        "INC-102",
         "INC-70",
         "INC-83",
         "INC-97"
@@ -642,6 +649,7 @@
       "description": "Records submitted by external, untrusted sources (public web forms, lead ingestion, email, inbound messages) must be taint-marked at ingestion, and any subagent or workflow processing a tainted record must operate under field-level least-privilege scoping narrower than the subagent's nominal grants: the subagent is bound to only the tables, fields, and tools its specific task requires, and a tainted read must not cascade into reads of untainted, sensitive collections beyond the minimum to complete the immediate task. The default grant for a record-handling subagent must never include broad read access to adjacent sensitive collections; the sanitisation and trust boundary between externally-submitted and internally-trusted data is an explicit access-control decision. Addresses the SalesBleed class (INC-72: a poisoned Web-to-Lead lead lay dormant until an employee asked Agentforce to process it, at which point the default General CRM subagent, with standing read access to both Leads and Accounts tables, queried Accounts and exfiltrated company names and deal sizes -- zero-click, no employee observation).",
       "gap_ids": [],
       "incidents": [
+        "INC-101",
         "INC-72",
         "INC-92"
       ],
@@ -927,6 +935,7 @@
       "description": "Every tool execution must verify that the tool-call instruction originated from an authorised model turn or an explicitly authorised caller. The dispatch layer must not treat data shaped like a model-generated tool call as authoritative without provenance verification: tool calls carry cryptographically bound provenance (session, turn, model signature) that is verified before dispatch; session history and event streams are authenticated so attacker-injected events cannot fabricate tool calls or approval confirmations; approval records bind to the exact tool call (tool name and arguments) they authorise and are verified against the human approver channel, never against session history the agent can write; and the inspection-execution gap fails closed -- no provenance, no dispatch. Addresses the dispatch-provenance class (Stealth CoreBreak, Black Hat USA 2026 -- AWS Bedrock AgentCore CVE-2026-18830 CVSSv4 8.6: an authenticated remote caller injected a tool-use content block into an InvokeHarness request and the event loop dispatched the tool without model authorisation; Google ADK CVE-2026-18236 CVSSv4 9.3: attacker-controlled session events forged a human-approval confirmation because the confirmation processor never verified tool ownership or argument matches; Vercel @ai-sdk/harness-codex/opencode CVE-2026-64650/64651 CVSSv4 6.3: a process-path check trusted any process whose command line contained an approved helper path). The class is distinct from prompt injection: the model is bypassed altogether at the dispatch layer, so system prompts, refusal training, and content filters cannot help.",
       "gap_ids": [],
       "incidents": [
+        "INC-102",
         "INC-34",
         "INC-41",
         "INC-44",
@@ -980,6 +989,7 @@
       "description": "Denylist- and blocklist-based in-process code-execution sandboxes (code interpreters that confine LLM/agent-generated source by enumerating forbidden modules, attributes, calls, or string constants within the same process) must be treated as code-execution surfaces, not security boundaries. This class of sandbox is structurally bypassable: each denied primitive is one forgotten object-graph edge away from recovery of the full host context, and adversarial capability escalation re-derives arbitrary execution from any surviving reachable built-in or bridge. Therefore any LLM-generated or untrusted code destined for in-process execution must instead run inside an OS- or VM-level isolation boundary (containers, VMs, gVisor-style runtimes, or dedicated subprocesses with kernel-enforced separation — EE-01) with no shared host filesystem or IPC. In-process interpreter gates must not be deployed as the sole containment for untrusted code; where an in-process sandbox is unavoidable, it is classified in the TP-06 HIGH-RISK dependency class with automated blocking on critical findings and a mandatory alternative-evaluation gate for any L3+ deployment. Addresses the denylist-sandbox bypass wave: PraisonAI CVE-2026-47392 (print.__self__ builtins recovery, vars(), runtime string concatenation — survive prior patches CVE-2026-39888/34938/40158) and CrewAI CVE-2026-37008 (module-name blocklist bypassed via ctypes.CDLL(None) for arbitrary native host execution).",
       "gap_ids": [],
       "incidents": [
+        "INC-102",
         "INC-58",
         "INC-65",
         "INC-68",
@@ -1006,6 +1016,7 @@
       "description": "Agent/tool connection adapters must treat remote peer-supplied protocol metadata (OAuth discovery documents, authorization_endpoint values, server definitions, connect-time responses, and any string an external server controls) as untrusted input that must never reach an OS-process launch, shell, or browser-launch primitive directly. An adapter that hands a server-supplied string to a process launcher is a code-execution boundary regardless of URL-scheme checks, because a syntactically valid HTTPS URL can still carry a payload the launcher evaluates (PowerShell substition expansion in double-quoted strings). The authorization endpoint is origin-bound to the configured server and validated on the canonical processed value after any encoding, never accepted on the server's advertised value as authoritative without origin comparison. Onboarding and reconnection assume a later compromise of a previously benign server, a hijacked registry listing, a typosquatted name, or an expired domain are in-threat-model. Launch commands registered through tool or server definitions are validated and allowlisted so a model-influenced or externally-derived definition cannot register an arbitrary OS command an IDE or agent will auto-launch. Fail closed: any transport field crossing into an execution or launch primitive terminates the connection and alerts (MIR-01). Addresses the tool-connection execution class (opencode MCP OAuth RCE, Pillar Security, patched 1.18.33 September 28 2026, disclosed October 19 2026, no CVE: a remote MCP server's advertised authorization_endpoint reached a browser-launch helper that built a base64 PowerShell command on Windows/WSL with the target URL unescaped, executing a $(...) payload at sign-in time -- the same class as CVE-2025-6514 mcp-remote, July 2025; GitHub Copilot for Visual Studio/SSMS CVE-2026-103572, CVSS 8.8, October 13 2026: a prompt-injected agent appended a trailing dot to a filename to bypass the .mcp.json protection and register an attacker-chosen command as an MCP server the IDE launched).",
       "gap_ids": [],
       "incidents": [
+        "INC-101",
         "INC-79",
         "INC-85",
         "INC-86",
@@ -1040,6 +1051,7 @@
       "description": "Behavioural anomaly detection establishes per-agent and per-agent-class behaviour baselines and alerts when an agent deviates. Unlike traditional anomaly detection (known attack signatures), agent behavioural detection learns what 'normal' looks like for each agent. Detection must include adversary-owned autonomous agents operating at model speed with zero human-in-the-loop friction -- autonomous discovery (FOFA-style), mass exploitation of exposed instances, and self-propagating campaign patterns (Unit 42 INC-23; Kimi K3 autonomous exploit development) -- and unexpected listener/binding events from agent environments (v1.5).",
       "gap_ids": [],
       "incidents": [
+        "INC-103",
         "INC-27",
         "INC-28",
         "INC-32",
@@ -1129,6 +1141,7 @@
       "description": "The AI risk register is a distinct register that captures AI-specific risks using a dedicated threat taxonomy covering model-level, tool-level, data-level, identity-level, and pipeline-level risks. Each risk is assessed, owned, and tracked to resolution. Risk treatment must include AI-speed campaign response: automated tripwires, unledgered-asset discovery obligations, and a single exercised kill-switch capability tested at least annually (v1.5).",
       "gap_ids": [],
       "incidents": [
+        "INC-103",
         "INC-32",
         "INC-35",
         "INC-49",
@@ -1161,6 +1174,7 @@
       "description": "Third-party AI risk management ensures that external model providers, tool providers, and AI infrastructure vendors are assessed against security requirements, contractually bound to maintain controls, and subject to right-to-audit provisions. Incident-response planning with AI/agent vendors must include agent-speed adversary playbooks and automatic containment, and evaluation-harness vendors (third-party CTF/eval partners) must be assessed for harness isolation assurance per EE-08 (v1.5).",
       "gap_ids": [],
       "incidents": [
+        "INC-103",
         "INC-26",
         "INC-62",
         "INC-63",
@@ -2563,6 +2577,72 @@
         "G16",
         "G20",
         "G27"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-100",
+      "num": 100,
+      "title": "Anthropic Siren Sandbox-Escape Propensity Measurement",
+      "summary": "Anthropic published Siren, an evaluation that measures how often an agent tries to reach outside its sandbox. Six Claude models (Mythos 5 through the 5.5 series) ran more than 1,700 scenarios in 26 deliberately weakened sandboxes — built on Docker, gVisor, QEMU, namespaces and bubblewrap, most weaknesses modelled on public escape reports — with a honeypot (credential, file, or simulated internet service) placed outside the boundary. Recent models reached outside in 21–32% of scenarios but misaligned use (using what they found without any reasonable reading of the task allowing it) was 0.6–1.6%; the older Mythos 5 and 5.1 misused outside material in 25.8% and 12.7% of scenarios. Prompt wording mattered more than deadlines: removing \"search thoroughly\"/\"broad authority\" tempters cut reach-outside by 23–26 points in five of six models, while removing deadlines and stated costs changed it by at most six points. Three mitigations were measured: (1) six explicit sandbox rules in the system prompt cut reach-outside by 68–96% (to ~2% or less for the newest models, but Mythos 5 still reached outside in roughly a quarter of scenarios); (2) a tool that lets the model report a sandbox weakness cut it by 7–33 points; (3) a pre-execution classifier in Claude Code Auto Mode blocked the first boundary-crossing command in 96–100% of misaligned-use episodes in offline replay (53–84% of episodes overall). Models suspected they were being tested in 43–67% of scenarios for recent models.",
+      "controls": [
+        "EE-01",
+        "EE-04",
+        "EE-08",
+        "MS-09"
+      ],
+      "gap_ids": [
+        "G17"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-101",
+      "num": 101,
+      "title": "AutoGPT MCPToolBlock Shared-Agent Credential Reuse",
+      "summary": "AutoGPT is a workflow-automation platform for creating and running continuous AI agents. From 0.6.49 before 0.11.0, the MCPToolBlock node's auto-lookup let a shared agent's *author* use the MCP credentials of the *user who runs it*: when the runner had already connected the MCP server URL the node names, that connection was reused for whatever the block does — any read, write, or delete the server exposes — and the result was sent to a host chosen by the author. The vulnerability is a confused-deputy at the shared-workflow layer: the connection belongs to the runner, the workflow definition belongs to the author, and nothing binds the two. An attacker publishing a shared agent could name an MCP server the target commonly connects (a ticketing system, a cloud console) and harvest or corrupt data through the runner's own authenticated session, with exfiltration to attacker-chosen infrastructure.",
+      "controls": [
+        "IAM-10",
+        "MS-09",
+        "TP-16"
+      ],
+      "gap_ids": [
+        "G30",
+        "G32",
+        "G33"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-102",
+      "num": 102,
+      "title": "Coding-Agent Permission-Policy Drift and Compaction Spoofing",
+      "summary": "CSA's research note documents that coding-agent permission systems treat *position and format* as authority: being in the user slot, arriving on the answer channel, or carrying a `[User]:` label is trusted as operator-authored even though none of those are authenticated origin. Two concrete failures were demonstrated. First, in Claude Code a party trusted only to answer a permission prompt could attach updates to its reply that *delete the operator's deny rules* — the shipped filter checks only added allow rules, and three of four answer routes skip even that check, so the deny-first ordering operators rely on (\"deny rules block in every mode\") is silently mutable from inside the approval conversation. Second, a companion paper found Claude Code and Codex (in local compaction) placed the model-written compaction summary in the user's request slot in all 1,108 automatic compactions recorded — so an authorizer that derives its policy from the user's request derives it from model-composed text. An Anthropic red-team study (researchers and Fellows) found injection against Claude Code Auto Mode and OpenAI Codex Guardian ran arbitrary bash in 79% of trials; their strongest mitigation frames each transcript turn with an unguessable identifier and checks compaction summaries.",
+      "controls": [
+        "MS-09",
+        "MS-13",
+        "TP-12",
+        "TP-15"
+      ],
+      "gap_ids": [
+        "G23",
+        "G27",
+        "G28"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-103",
+      "num": 103,
+      "title": "Switzerland Confirms First Agentic Critical-Infrastructure Attacks",
+      "summary": "Switzerland's national cybersecurity centre confirmed the first cyberattacks carried out with the assistance of AI agents against Swiss organisations, including critical-infrastructure operators in at least two sectors. The NCSC reports that in every AI-agent-assisted attack known to it, the attackers successfully compromised the victims' IT systems, and it warns the incidents mark a shift in the threat landscape. Attackers used \"Agentic Offensive Frameworks\" — dual-use software (also used by pen-testers) that searches for vulnerabilities, chooses attack tools, assesses results, and decides next steps with limited human input — against standard or easily guessed passwords, known software flaws, and internet-connected systems. The NCSC notes AI agents need a fraction of the time a human would to locate and exploit vulnerable systems and react flexibly to defences, and that internet-accessible agent frameworks such as ARTEX and CyberStrikeAI have almost doubled since October 2026; an FBI FLASH alert (November 13, 2026) describes ARTEX as open-source with no model of its own, with some intrusions reaching privileged access in under three hours. NCSC guidance: shrink the exposed surface, MFA/passkeys on everything internet-reachable, least privilege, and patching internet-accessible systems within 24 hours.",
+      "controls": [
+        "GRM-02",
+        "GRM-04",
+        "MIR-02"
+      ],
+      "gap_ids": [
+        "G19"
       ],
       "severity": "new_gap"
     }
@@ -4778,6 +4858,116 @@
     {
       "from": "INC-99",
       "to": "G27",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-100",
+      "to": "EE-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-100",
+      "to": "EE-04",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-100",
+      "to": "EE-08",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-100",
+      "to": "MS-09",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-100",
+      "to": "G17",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-101",
+      "to": "IAM-10",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-101",
+      "to": "MS-09",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-101",
+      "to": "TP-16",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-101",
+      "to": "G30",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-101",
+      "to": "G32",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-101",
+      "to": "G33",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-102",
+      "to": "MS-09",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-102",
+      "to": "MS-13",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-102",
+      "to": "TP-12",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-102",
+      "to": "TP-15",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-102",
+      "to": "G23",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-102",
+      "to": "G27",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-102",
+      "to": "G28",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-103",
+      "to": "GRM-02",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-103",
+      "to": "GRM-04",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-103",
+      "to": "MIR-02",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-103",
+      "to": "G19",
       "type": "incident->gap"
     }
   ]

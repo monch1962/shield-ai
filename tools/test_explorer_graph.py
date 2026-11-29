@@ -57,8 +57,8 @@ def test_count_matches_repo():
     assert g["meta"]["incident_count"] == len(g["incidents"])
     assert g["meta"]["pillar_count"] == len(g["pillars"])
     assert g["meta"]["gap_count"] == len(g["gaps"])
-    assert g["meta"]["control_count"] == 69        # current framework (v1.24)
-    assert g["meta"]["incident_count"] >= 99       # INC-01..INC-99+
+    assert g["meta"]["control_count"] == 69        # current framework (v1.25)
+    assert g["meta"]["incident_count"] >= 103       # INC-01..INC-103+
 
 
 def test_seven_pillars_in_canonical_order():

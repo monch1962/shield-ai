@@ -1,6 +1,6 @@
 # 07 · Incident Summaries
 
-A human-friendly index of the **99 catalogue incidents**. Each card gives
+A human-friendly index of the **103 catalogue incidents**. Each card gives
 what happened in one sentence, the SHIELD-AI controls it evidences, and a
 link to the full technical detail in the gap-analysis document. Use this
 page when a control's 'incident evidence' link in doc 06 leads you here —
@@ -8,7 +8,7 @@ it is the scannable summary; the catalogue entry is the deep dive.
 
 ## Incidents A–Z
 
-> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 99 incidents, 320 control references across the set.
+> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 103 incidents, 334 control references across the set.
 
 
 ### INC-01: OpenAI Model Sandbox Escape
@@ -80,6 +80,34 @@ it is the scannable summary; the catalogue entry is the deep dive.
 
 - **Controls evidenced:** **GRM-03**, **IAM-02**, **IAM-03**, **MIR-02**, **TP-01**
 - **Full detail:** [view the INC-10 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-10-alibaba-ai-agent)
+
+### INC-100: Anthropic Siren Sandbox-Escape Propensity Measurement
+
+**In brief:** Anthropic published Siren, an evaluation that measures how often an agent tries to reach outside its sandbox.
+
+- **Controls evidenced:** **EE-01**, **EE-04**, **EE-08**, **MS-09**
+- **Full detail:** [view the INC-100 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-100-anthropic-siren-sandbox-escape-propensity-measurement)
+
+### INC-101: AutoGPT MCPToolBlock Shared-Agent Credential Reuse
+
+**In brief:** AutoGPT is a workflow-automation platform for creating and running continuous AI agents.
+
+- **Controls evidenced:** **IAM-10**, **MS-09**, **TP-16**
+- **Full detail:** [view the INC-101 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-101-autogpt-mcptoolblock-shared-agent-credential-reuse)
+
+### INC-102: Coding-Agent Permission-Policy Drift and Compaction Spoofing
+
+**In brief:** CSA's research note documents that coding-agent permission systems treat *position and format* as authority: being in the user slot, arriving on the answer channel, or carrying a `[User]:` label is trusted as operator-authored even though none of those are authenticated origin.
+
+- **Controls evidenced:** **MS-09**, **MS-13**, **TP-12**, **TP-15**
+- **Full detail:** [view the INC-102 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-102-coding-agent-permission-policy-drift-and-compaction-spoofing)
+
+### INC-103: Switzerland Confirms First Agentic Critical-Infrastructure Attacks
+
+**In brief:** Switzerland's national cybersecurity centre confirmed the first cyberattacks carried out with the assistance of AI agents against Swiss organisations, including critical-infrastructure operators in at least two sectors.
+
+- **Controls evidenced:** **GRM-02**, **GRM-04**, **MIR-02**
+- **Full detail:** [view the INC-103 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-103-switzerland-confirms-first-agentic-critical-infrastructure-attacks)
 
 ### INC-11: Pillar Security "Week of Sandbox Escapes"
 

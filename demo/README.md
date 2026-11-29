@@ -3,7 +3,7 @@
 This is the self-run demo we hand to prospects. It shows the framework's
 core differentiator in practice: **69 controls, expressed as executable
 policy, evaluated deny-override**. The full control suite lives in
-`policies/` at the repo root (67 Rego policies; implemented controls carry deny-override assertions and test vectors, with newer controls shipping as generated stubs). This bundle is a reduced,
+`policies/` at the repo root (69 Rego policies; implemented controls carry deny-override assertions and test vectors, with newer controls shipping as generated stubs). This bundle is a reduced,
 runnable subset of three controls so you can see enforcement working in
 under five minutes.
 
