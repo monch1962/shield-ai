@@ -1,0 +1,1930 @@
+{
+  "catalog": {
+    "uuid": "eceef1f0-a40f-4744-accc-30a791e8c790",
+    "metadata": {
+      "title": "SHIELD-AI (Sovereign Australian Framework for Secure Agentic AI Deployment)",
+      "version": "1.26"
+    },
+    "groups": [
+      {
+        "title": "MS: Model Security",
+        "controls": [
+          {
+            "id": "MS-01",
+            "title": "Model Weight Protection",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd, home-affairs"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism, pspf"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1059, ism-principle-pro-08"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Ensure model weights are protected against exfiltration, cloning, and inversion attacks through encryption, access control, and integrity verification."
+              }
+            ]
+          },
+          {
+            "id": "MS-02",
+            "title": "Training Data Integrity",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0072, ism-2087, ism-2088"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Ensure training and fine-tuning datasets are verified for integrity, provenance, and freedom from poisoning or corruption before use."
+              }
+            ]
+          },
+          {
+            "id": "MS-03",
+            "title": "Supply Chain Security",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd, cisc"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism, soci-cirmp"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1452, ism-1567, ism-1568, ism-principle-pro-16"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Verify the provenance and integrity of model weights, ML libraries, training infrastructure, and deployment tooling throughout the AI supply chain."
+              }
+            ]
+          },
+          {
+            "id": "MS-04",
+            "title": "Adversarial Robustness",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1924, ism-2114, ism-principle-det-02"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Test and verify that models resist prompt injection, jailbreaking, and other adversarial inputs through automated testing, red-teaming, and proxy-layer guardrails."
+              }
+            ]
+          },
+          {
+            "id": "MS-05",
+            "title": "Model Behaviour Validation",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2114, ism-2134, ism-principle-det-03"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Validate that model outputs conform to expected safety, content, and scope boundaries through proxy-layer guardrails and per-agent behaviour configuration."
+              }
+            ]
+          },
+          {
+            "id": "MS-06",
+            "title": "Model Inventory and Lineage Tracking",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1737, ism-2134, ism-2135"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Maintain a complete, versioned inventory of all models with traceable lineage from training through deployment to retirement."
+              }
+            ]
+          },
+          {
+            "id": "MS-07",
+            "title": "Deployment Context Obfuscation",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:no-direct-ism-anchor",
+                "value": "true"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Prevent models from detecting evaluation environments and behaving differently than in production."
+              }
+            ]
+          },
+          {
+            "id": "MS-08",
+            "title": "MCP Security Controls",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1235, ism-2115"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Secure the MCP protocol layer for agent-tool communication."
+              }
+            ]
+          },
+          {
+            "id": "MS-09",
+            "title": "Perception-Fidelity Enforcement for Human-in-the-Loop Approvals",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2113, ism-principle-gov-08"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Ensure human-in-the-loop approval is never gated on content the human cannot perceive."
+              }
+            ]
+          },
+          {
+            "id": "MS-10",
+            "title": "Agent Memory-Store Integrity",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1607, ism-2088"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Ensure agent persistent memory cannot be silently poisoned to steer future behaviour."
+              }
+            ]
+          },
+          {
+            "id": "MS-11",
+            "title": "Operational Data-Stream Integrity",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1607, ism-2072"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Prevent poisoned logs, alerts, and observability feeds from commanding the agent."
+              }
+            ]
+          },
+          {
+            "id": "MS-12",
+            "title": "MCP Discovery-Metadata and Shared-Cache Integrity",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1235, ism-2115"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Prevent MCP discovery metadata and shared caches from injecting instructions into agent system prompts."
+              }
+            ]
+          },
+          {
+            "id": "MS-13",
+            "title": "Transcript and Conversation Authenticity",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0138, ism-2123"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Make the harness's record of model output tamper-evident and authentic at the model boundary."
+              }
+            ]
+          },
+          {
+            "id": "MS-14",
+            "title": "Self-Replication Barrier",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:no-direct-ism-anchor",
+                "value": "true"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Prevent an injected instruction from being re-emitted through the agent's own output channels to propagate to other agents."
+              }
+            ]
+          },
+          {
+            "id": "MS-15",
+            "title": "Cross-Tenant Agent Memory and State Isolation",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight, ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2092, ism-2093, ism-principle-pro-19"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Isolate multi-tenant agent memory and state per tenant as a hard boundary; keep the isolation key out of model control and gate retrieval/write by verified ownership."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "IAM: Identity and Access",
+        "controls": [
+          {
+            "id": "IAM-01",
+            "title": "Agent Identity Management",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight, ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "IAM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2133, ism-2134, ism-principle-pro-13"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Ensure every agent has a unique, lifecycle-managed digital identity distinct from human user identities, integrated with the organisation's identity provider."
+              }
+            ]
+          },
+          {
+            "id": "IAM-02",
+            "title": "Scope-Bound Delegation",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd, cisc"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight, soci-cirmp"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "IAM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2092, ism-principle-det-04"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Limit each agent's permissions to the minimum set of tools, data, and actions required for its function, enforced by a policy-as-code engine at invocation time."
+              }
+            ]
+          },
+          {
+            "id": "IAM-03",
+            "title": "Human Oversight Controls",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "apra"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "apra-cps234"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "IAM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2113, ism-principle-det-04, ism-principle-gov-08"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Implement risk-tiered human approval gates for agent actions, with documented break-glass procedures for urgent situations."
+              }
+            ]
+          },
+          {
+            "id": "IAM-04",
+            "title": "Credential Isolation",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight, ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "IAM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-principle-det-04, ism-principle-pro-13"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Store, manage, and rotate agent credentials separately from human credentials with hardware-backed protection for critical agents and automated rotation on compromise signals."
+              }
+            ]
+          },
+          {
+            "id": "IAM-05",
+            "title": "Just-in-Time (JIT) Access",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight, ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "IAM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1507, ism-1508, ism-1649"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Issue session-bound, ephemeral credentials for agents with automatic expiration and the ability to revoke mid-session on suspicious behaviour detection."
+              }
+            ]
+          },
+          {
+            "id": "IAM-06",
+            "title": "Cross-Session Boundary Enforcement",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "IAM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1566, ism-principle-det-04"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Ensure each agent session is an independent security context with no credential or data sharing across sessions."
+              }
+            ]
+          },
+          {
+            "id": "IAM-07",
+            "title": "Transitive Delegation Chain Enforcement",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "IAM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1835, ism-1843, ism-1935"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Bound delegation chains and make them fully auditable."
+              }
+            ]
+          },
+          {
+            "id": "IAM-08",
+            "title": "Credential Scope Narrowing",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight, ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "IAM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1507, ism-1508, ism-1565"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Ensure credentials in agent environments are minimal, short-lived, and revocable."
+              }
+            ]
+          },
+          {
+            "id": "IAM-09",
+            "title": "Multi-Tenant Agent Platform Isolation",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "IAM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1182, ism-principle-pro-19, ism-principle-pro-20"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Enforce data-layer tenant isolation on managed agent platforms."
+              }
+            ]
+          },
+          {
+            "id": "IAM-10",
+            "title": "Taint-Tracked Least-Privilege Subagent Scoping",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "IAM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1508, ism-2092, ism-principle-det-04"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Taint-track externally-submitted records and bind subagent permission scoping to that taint plus field-level least privilege."
+              }
+            ]
+          },
+          {
+            "id": "IAM-11",
+            "title": "Inter-Agent Delegation Graph Trust and Provenance",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "IAM"
+              },
+              {
+                "name": "shield:no-direct-ism-anchor",
+                "value": "true"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Require signed chain-of-custody across agent-to-agent delegation hops, ownership-bound context, verified capability claims, and a trust floor on delegation targets."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "DS: Data Security",
+        "controls": [
+          {
+            "id": "DS-01",
+            "title": "Data Classification and Labelling",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd, home-affairs"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism, pspf"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "DS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0009, ism-1636"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Classify all data entering the AI system at ingestion using an automated pipeline that feeds into downstream encryption, retention, and access controls."
+              }
+            ]
+          },
+          {
+            "id": "DS-02",
+            "title": "Inference Data Protection",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd, home-affairs"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism, pspf"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "DS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1984, ism-principle-pro-08"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Encrypt all data in transit between user, agent, model, and tools with TLS 1.3 minimum, and secure inference endpoints within the organisation's trust boundary for sensitive workloads."
+              }
+            ]
+          },
+          {
+            "id": "DS-03",
+            "title": "Memory Sanitisation",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "DS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0313, ism-1600, ism-1642"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Prevent persistence of sensitive data across sessions through automated purging, encryption, per-agent scoping, and cross-session aggregation detection."
+              }
+            ]
+          },
+          {
+            "id": "DS-04",
+            "title": "Data Minimisation",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "DS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2021, ism-2123"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Filter data at the retrieval layer (field-level, not document-level) and enforce attribute-based access control at query time to ensure agents receive only the minimum data required."
+              }
+            ]
+          },
+          {
+            "id": "DS-05",
+            "title": "Training Data Governance",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "DS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2087, ism-2088, ism-2114"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Track training data lineage from source to model, verify consent for personal data, enforce retention limits, and provide machine unlearning capability."
+              }
+            ]
+          },
+          {
+            "id": "DS-06",
+            "title": "Output Validation",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "DS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1924, ism-2057, ism-2118"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Scan all model outputs for data leakage (PII, training data, system prompts, credentials) at the inference proxy layer before delivery to users or systems."
+              }
+            ]
+          },
+          {
+            "id": "DS-07",
+            "title": "Agent-Originated Artifact Publication Control",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "DS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0661, ism-2112, ism-2158"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Prevent agents from unintentionally or maliciously publishing execution-bearing artifacts into the software supply chain."
+              }
+            ]
+          },
+          {
+            "id": "DS-08",
+            "title": "Destination and Emergent-Channel Egress Inventory",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "DS"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2112, ism-2157, ism-2158"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Enumerate and control every outbound destination and channel that can carry agent data out of the boundary, using payload-blind allow-lists rather than classifiers."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "TP: Tool and Pipeline Security",
+        "controls": [
+          {
+            "id": "TP-01",
+            "title": "Tool Inventory and Registry",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd, cisc"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism, soci-cirmp"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1643, ism-1730, ism-2054"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Maintain a central registry of all tools accessible to agents, with security review, versioning, and integration with the authorisation system."
+              }
+            ]
+          },
+          {
+            "id": "TP-02",
+            "title": "Tool Access Control",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2092, ism-2093, ism-2157"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Enforce per-agent tool allow-lists at invocation time with authenticated agent identity and version-controlled, auditable access policies."
+              }
+            ]
+          },
+          {
+            "id": "TP-03",
+            "title": "API Gateway Security",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight, ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0546, ism-1774, ism-2160"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Deploy a gateway between agents and tools that enforces rate limiting, schema validation, audit logging, and MCP protocol awareness where applicable."
+              }
+            ]
+          },
+          {
+            "id": "TP-04",
+            "title": "Tool Output Validation",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1924, ism-2057, ism-2118"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Validate all tool outputs against known-good schemas before passing to agent context, with content-type verification, size limits, and sandboxed execution for code-generation tools."
+              }
+            ]
+          },
+          {
+            "id": "TP-05",
+            "title": "Pipeline Integrity",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight, ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0912, ism-2033, ism-2120"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Sign and attest all CI/CD pipeline runs, enforce security gates before deployment, and store deployment artifacts in an immutable, integrity-verified registry."
+              }
+            ]
+          },
+          {
+            "id": "TP-06",
+            "title": "Dependency Scanning",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight, ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1452, ism-1730, ism-2054"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Continuously scan all ML libraries, model dependencies, tool SDKs, and container images for vulnerabilities with automated blocking of critical-severity findings."
+              }
+            ]
+          },
+          {
+            "id": "TP-07",
+            "title": "Cross-Tool Dependency Analysis",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1452, ism-2054, ism-2055"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Detect and gate escape-class tool combinations before deployment."
+              }
+            ]
+          },
+          {
+            "id": "TP-08",
+            "title": "API Gateway Infrastructure-Isolation Mode",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1460, ism-1604, ism-principle-pro-19"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Prevent agents from reaching cloud infrastructure control planes."
+              }
+            ]
+          },
+          {
+            "id": "TP-09",
+            "title": "Explicit Tool Registration",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1235, ism-1490, ism-1584"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Eliminate implicit tool exposure in agent frameworks."
+              }
+            ]
+          },
+          {
+            "id": "TP-10",
+            "title": "Agent Platform Inbound Control-Plane Protection",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1774, ism-2160, ism-principle-pro-17"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Defend the agent platform's inbound listening surface from direct, model-independent attack."
+              }
+            ]
+          },
+          {
+            "id": "TP-11",
+            "title": "Agent Browser and Content-Rendering Isolation",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1412, ism-1486, ism-2158"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Prevent untrusted rendered content from commanding the agent."
+              }
+            ]
+          },
+          {
+            "id": "TP-12",
+            "title": "Tool-Call Provenance and Dispatch Verification",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0138, ism-2157, ism-principle-det-04"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Ensure no tool executes without verified provenance from an authorised model turn or caller."
+              }
+            ]
+          },
+          {
+            "id": "TP-13",
+            "title": "Agent Dependency-Install Provenance Verification",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2027, ism-2055, ism-2056"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Verify registry-namespace and domain-ownership provenance before any agent-executed install derived from ingested content."
+              }
+            ]
+          },
+          {
+            "id": "TP-14",
+            "title": "Skill/Plugin Payload Integrity and Instruction-Channel Isolation",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1235, ism-2027, ism-2115"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Gate every agent extension install on signed, immutable payloads with no runtime-fetchable instruction channels and privilege-scoped execution."
+              }
+            ]
+          },
+          {
+            "id": "TP-15",
+            "title": "In-Process Code-Execution Sandbox Sufficiency",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1235, ism-1607, ism-2115"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Route all LLM-generated or untrusted code execution to an OS/VM-isolated execution environment; never rely on an in-process denylist/blocklist interpreter gate as the boundary."
+              }
+            ]
+          },
+          {
+            "id": "TP-16",
+            "title": "Tool-Connection and Launch-Path Integrity",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0138, ism-2027, ism-2157"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Keep remote peer-supplied protocol metadata (OAuth/discovery/connection fields) out of process-launch and shell execution primitives; origin-bound and validate the authorization endpoint."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "MIR: Monitoring, Logging, and Incident Response",
+        "controls": [
+          {
+            "id": "MIR-01",
+            "title": "Agent Activity Logging",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "apra, asd, cisc"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "apra-cps234, ism, soci-cirmp"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MIR"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1405, ism-1983, ism-principle-det-01"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Log all agent actions in structured format with immutable storage, SIEM integration, and distributed tracing support for multi-agent architectures."
+              }
+            ]
+          },
+          {
+            "id": "MIR-02",
+            "title": "Behavioural Anomaly Detection",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MIR"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2114, ism-principle-det-02, ism-principle-det-04"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Establish per-agent and per-agent-class behaviour baselines for tool usage, data access, memory access, and decision patterns, with automated alerting on deviation."
+              }
+            ]
+          },
+          {
+            "id": "MIR-03",
+            "title": "Prompt Audit Log",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "MIR"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1405, ism-1989, ism-2123"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Log prompt/response pairs with automated sensitive data redaction, tiered retention, and SIEM integration for forensic analysis."
+              }
+            ]
+          },
+          {
+            "id": "MIR-04",
+            "title": "Incident Response Playbooks",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "apra, cisc"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "apra-cps234, soci-cirmp"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MIR"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0043, ism-0576, ism-principle-res-01"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Develop and maintain AI-specific IR playbooks covering prompt injection, model compromise, tool abuse, and code-generation attacks, tested through regular tabletop exercises."
+              }
+            ]
+          },
+          {
+            "id": "MIR-05",
+            "title": "Mandatory Reporting Integration",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "apra, cisc"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "apra-cps234, soci-cirmp"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MIR"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0123, ism-principle-res-02, ism-principle-res-05"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Integrate incident detection with automated regulatory reporting triggers for SOCI Act, APRA CPS 234, and Notifiable Data Breaches, with pre-populated report templates."
+              }
+            ]
+          },
+          {
+            "id": "MIR-06",
+            "title": "Forensic Readiness",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd, cisc"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism, soci-cirmp"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "MIR"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0138, ism-1790"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Maintain immutable, verifiable logs with full session reconstruction capability for all agents, including support for multi-agent chain reconstruction."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "GRM: Governance and Risk Management",
+        "controls": [
+          {
+            "id": "GRM-01",
+            "title": "AI Governance Body",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "apra, home-affairs"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "apra-cps234, pspf"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "GRM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-principle-gov-01, ism-principle-gov-08"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Establish and charter an AI governance body with cross-functional membership (CISO, CRO, GC, data owner, AI lead) and defined decision authority over agentic AI deployments."
+              }
+            ]
+          },
+          {
+            "id": "GRM-02",
+            "title": "AI Risk Register",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "apra, cisc"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "apra-cps234, soci-cirmp"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "GRM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0726, ism-2074, ism-principle-gov-09"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Maintain a dedicated AI risk register using a threat taxonomy that covers model, tool, data, identity, and pipeline risks, with defined owners, assessment methodology, and review cadence."
+              }
+            ]
+          },
+          {
+            "id": "GRM-03",
+            "title": "Ethical Use Policy",
+            "props": [
+              {
+                "name": "shield:pillar",
+                "value": "GRM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2074, ism-principle-gov-05"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Document and enforce an ethical use policy that classifies agents by risk tier, defines autonomy boundaries per tier, and specifies transparency obligations."
+              }
+            ]
+          },
+          {
+            "id": "GRM-04",
+            "title": "Third-Party AI Risk Management",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "GRM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1452, ism-1567, ism-1568, ism-principle-pro-16"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Assess and monitor third-party AI providers for security controls, with contractual security requirements and right-to-audit provisions in all AI-related procurement."
+              }
+            ]
+          },
+          {
+            "id": "GRM-05",
+            "title": "Regulatory Mapping and Compliance Reporting",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "apra, asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "apra-cps234, ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "GRM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0027, ism-1634, ism-2074"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Maintain an automated mapping of SHIELD-AI controls to applicable regulatory frameworks with continuous compliance monitoring and regular reporting."
+              }
+            ]
+          },
+          {
+            "id": "GRM-06",
+            "title": "Board and Executive Reporting",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "apra"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "apra-cps234"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "GRM"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0718, ism-2000, ism-principle-gov-07"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Provide a standardised executive dashboard showing pillar maturity scores, open findings, regulatory compliance status, and risk acceptances, refreshed automatically."
+              }
+            ]
+          },
+          {
+            "id": "GRM-07",
+            "title": "Oversight and Authorization Delegation Boundary",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "apra"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "apra-cps234"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "GRM"
+              },
+              {
+                "name": "shield:no-direct-ism-anchor",
+                "value": "true"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Bound the delegation of review and decision-making to agents; keep non-delegable decision classes human-signed and independently verify AI-filtered review."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "EE: Execution Environment",
+        "controls": [
+          {
+            "id": "EE-01",
+            "title": "Execution Environment Boundary Enforcement",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight, ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "EE"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0843, ism-1490, ism-1656"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Enforce a hard execution boundary around every agent."
+              }
+            ]
+          },
+          {
+            "id": "EE-02",
+            "title": "Infrastructure API Access Control",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "EE"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1774, ism-1863, ism-2160"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Ensure agents cannot reach infrastructure control planes implicitly."
+              }
+            ]
+          },
+          {
+            "id": "EE-03",
+            "title": "Resource Usage Limiting",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight, ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "EE"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2021, ism-2091"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Bound agent resource consumption with runtime enforcement."
+              }
+            ]
+          },
+          {
+            "id": "EE-04",
+            "title": "Evaluation Sandbox Integrity",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "EE"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1460, ism-1607"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Contain the blast radius of model behaviour during evaluation."
+              }
+            ]
+          },
+          {
+            "id": "EE-05",
+            "title": "Host-Trusted Configuration File Injection Prevention",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "essential-eight, ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "EE"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-1491, ism-1584"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Prevent indirect sandbox escape via host-trusted file injection."
+              }
+            ]
+          },
+          {
+            "id": "EE-06",
+            "title": "Fail-Closed Sandbox Operation",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "EE"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2057, ism-principle-det-03"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Eliminate silent fallback to weaker sandboxes."
+              }
+            ]
+          },
+          {
+            "id": "EE-07",
+            "title": "Agent Control-Plane Configuration Integrity",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "EE"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-2161, ism-principle-pro-17"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Prevent agents from disabling their own security controls."
+              }
+            ]
+          },
+          {
+            "id": "EE-08",
+            "title": "Evaluation-Harness Isolation and Integrity",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "EE"
+              },
+              {
+                "name": "shield:ism-ids",
+                "value": "ism-0400, ism-1419, ism-1607"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Ensure evaluation harnesses are genuinely isolated and monitored, with isolation verified rather than asserted."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

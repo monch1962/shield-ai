@@ -72,6 +72,13 @@ EOF
 "$PY" tools/test_export_oscal_overlay.py || FAILED+=("oscal-overlay-tests")
 "$PY" tools/test_oscal_diff_impact.py || FAILED+=("oscal-diff-impact")
 
+# --- 1c. NIST OSCAL catalog export (full OSCAL catalog for SHIELD-AI,
+#         consumable by oscal-cli; regenerated on EVERY cycle so a control
+#         change always lands in the catalog, then gated for freshness) ----
+step "1c/10  NIST OSCAL catalog export"
+"$PY" tools/export_oscal_catalog.py || FAILED+=("oscal-catalog-export")
+"$PY" tools/test_export_oscal_catalog.py || FAILED+=("oscal-catalog-tests")
+
 # --- 2. Architecture + threat diagrams ---
 step "2/10  Architecture diagrams"
 "$PY" tools/generate_diagrams.py || FAILED+=("diagrams")

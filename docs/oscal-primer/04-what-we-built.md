@@ -64,6 +64,30 @@ Two properties make this cross-walk trustworthy rather than decorative:
 The cross-walk is maintained as a human-reviewed file and regenerated into a
 reference map at each cycle, so it cannot drift from the underlying catalog.
 
+## SHIELD-AI's own OSCAL catalog
+
+The same discipline now applies to SHIELD-AI itself. The framework's
+controls are exported as a **full NIST OSCAL catalog**
+(`data/shield-ai-catalog.json`) that `oscal-cli` consumes directly:
+
+- **It is regenerated on every cycle.** The exporter reads the control
+  schema fresh each run, so adding or removing a control changes the
+  catalog with no code change, and the gate fails loudly if a control
+  change ever ships without the catalog being regenerated.
+- **It is a real OSCAL document.** One group per pillar, controls nested
+  inside, each with its statement (the control's objective) as an OSCAL
+  part. `oscal-cli validate --file data/shield-ai-catalog.json` confirms
+  conformance, and `oscal-cli matrix --irap --catalog` renders the
+  assessor scaffold straight from it.
+- **It is deterministic.** Identical input yields byte-identical output and
+  a stable catalog UUID per framework version, so the catalog is diffable
+  across releases.
+- **It carries the same honesty boundary as the cross-walk.** Where an
+  analyst has substantiated a SHIELD-AI control against specific ISM
+  controls, those IDs appear as reference props. Where a control has no
+  ISM anchor, the catalog records that explicitly rather than inventing a
+  link. It describes the framework; it does not certify anything.
+
 ## The regulator-fed review loop
 
 The most useful thing we built is the loop that connects the quarterly ISM
