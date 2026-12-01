@@ -26,6 +26,7 @@ import uuid
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SCHEMA = os.path.join(ROOT, "assets", "shield-ai-control-schema.json")
 CATALOG = os.path.join(ROOT, "data", "shield-ai-catalog.json")
+TITLES = os.path.join(ROOT, "data", "catalog-titles.json")
 EXPORTER = os.path.join(ROOT, "tools", "export_oscal_catalog.py")
 
 
@@ -36,6 +37,11 @@ def load_schema():
 
 def load_catalog():
     with open(CATALOG, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load_titles():
+    with open(TITLES, encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -143,6 +149,51 @@ def test_uuid_deterministic_and_v4():
     # Deterministic: same version -> same uuid (exporter re-run above already
     # proves byte-identity; here prove the uuid is a function of version only).
     assert uuid.UUID(u).version == 4
+
+
+def test_every_control_has_assessable_title_and_criteria():
+    """Every control must carry an analyst-written assessable title and an
+    explicit PASS/FAIL pair, so consumers who do not know SHIELD-AI can
+    evaluate each requirement without framework context."""
+    titles = load_titles()
+    cat = load_catalog()
+    schema = load_schema()
+    assert set(titles.keys()) == set(schema["controls"].keys()), (
+        "catalog-titles.json must cover the live schema exactly: "
+        f"missing={sorted(set(schema['controls'].keys()) - set(titles.keys()))} "
+        f"extra={sorted(set(titles.keys()) - set(schema['controls'].keys()))}"
+    )
+    for c in flatten_controls(cat):
+        entry = titles[c["id"]]
+        assert entry.get("title", "").strip(), f"{c['id']} has empty title entry"
+        assert entry.get("pass", "").strip(), f"{c['id']} has empty PASS criteria"
+        assert entry.get("fail", "").strip(), f"{c['id']} has empty FAIL criteria"
+        # The catalog title must be the analyst's assessable statement, not
+        # the short framework name (which is preserved separately).
+        assert c["title"].strip() == entry["title"].strip(), (
+            f"{c['id']} catalog title does not match the analyst entry"
+        )
+        assert len(c["title"]) > 40, f"{c['id']} title too short to be a requirement statement"
+        prop_names = {p["name"] for p in c.get("props", [])}
+        assert "shield:short-title" in prop_names, f"{c['id']} missing shield:short-title"
+        part_names = [p.get("name") for p in c.get("parts", [])]
+        assert "assessment-criteria" in part_names, f"{c['id']} missing assessment-criteria part"
+        criteria = [p for p in c.get("parts", []) if p["name"] == "assessment-criteria"][0]
+        assert "PASS:" in criteria["prose"] and "FAIL:" in criteria["prose"], (
+            f"{c['id']} assessment-criteria lacks both PASS and FAIL"
+        )
+
+
+def test_assessable_titles_do_not_rely_on_framework_ids():
+    """Titles must be self-contained: no SHIELD-AI control IDs (EE-01,
+    MIR-01, ...) that a consumer outside the framework could not resolve."""
+    titles = load_titles()
+    id_pat = re.compile(r"\b(EE|MS|IAM|DS|TP|MIR|GRM)-\d{2}\b")
+    for cid, entry in titles.items():
+        for field in ("title", "pass", "fail"):
+            txt = entry.get(field, "")
+            hits = id_pat.findall(txt)
+            assert not hits, f"{cid} {field} references framework ids {hits}"
 
 
 def test_cli_consumable():

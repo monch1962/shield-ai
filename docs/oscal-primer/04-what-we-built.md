@@ -79,6 +79,14 @@ controls are exported as a **full NIST OSCAL catalog**
   part. `oscal-cli validate --file data/shield-ai-catalog.json` confirms
   conformance, and `oscal-cli matrix --irap --catalog` renders the
   assessor scaffold straight from it.
+- **Its titles are objectively assessable.** Each control's title is a
+  self-contained requirement statement written for a reader who does not
+  know SHIELD-AI, and every control carries an explicit PASS/FAIL pair in
+  an `assessment-criteria` part — the evidence that satisfies it and the
+  evidence that fails it. The framework's short name is preserved as a
+  `shield:short-title` prop for traceability. An analyst-maintained map
+  (`data/catalog-titles.json`) holds these, and a gate fails if a new
+  control ships without one.
 - **It is deterministic.** Identical input yields byte-identical output and
   a stable catalog UUID per framework version, so the catalog is diffable
   across releases.

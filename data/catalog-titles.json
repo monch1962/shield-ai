@@ -1,0 +1,357 @@
+{
+  "DS-01": {
+    "title": "All data entering the AI system is classified at ingestion by an automated pipeline that feeds downstream encryption, retention, and access controls.",
+    "pass": "An automated classification pipeline runs at ingestion, a defined classification scheme is in use, data is classified before reaching the model context, classification covers prompts, tool responses, training data and memory, and overrides are controlled and logged.",
+    "fail": "Any data reaches the model context unclassified, classification is manual, no defined scheme is in use, or the policy, pipeline configuration, scheme mapping, audit logs or downstream integration evidence is absent."
+  },
+  "DS-02": {
+    "title": "All data in transit between user, agent, model, and tools is encrypted with TLS 1.3 or equivalent, and sensitive inference runs within the organisation's trust boundary.",
+    "pass": "Every hop (user to agent to model to tool to response) is encrypted with TLS 1.3 or equivalent, inference logs are encrypted with access controlled, prompts and responses are redacted before storage, and sensitive workloads run inside the organisation's trust boundary.",
+    "fail": "Any hop is unencrypted, any endpoint uses a weaker protocol, inference logs are unencrypted or broadly accessible, redaction is not applied, or sensitive inference runs outside the trust boundary."
+  },
+  "DS-03": {
+    "title": "Sensitive data is not persisted across agent sessions: memory is purged, encrypted, scoped per agent, and cross-session aggregation is detected.",
+    "pass": "A memory retention policy exists, automated purging is implemented, sensitive memory content is encrypted, memory is scoped per agent, memory access events are logged, and memory is wiped between non-correlated sessions.",
+    "fail": "Sensitive data persists across sessions, purging is manual or absent, memory is shared across agents without isolation, or memory access events are not logged."
+  },
+  "DS-04": {
+    "title": "Agents receive only the minimum data required: retrieval filters at field level and attribute-based access control is enforced at query time.",
+    "pass": "Retrieval filters at field level before the model context, full documents are not passed when excerpts suffice, an ABAC layer enforces access at retrieval time, tool responses are filtered to needed fields, and bulk export is denied or approval-gated.",
+    "fail": "Full documents reach the model, filtering is document-level only, no ABAC layer exists at retrieval, tool responses return unneeded fields, or an agent can request bulk data export without enforcement."
+  },
+  "DS-05": {
+    "title": "Training data lineage is tracked from source to model, personal data use is consent-verified, retention limits are enforced, and machine unlearning is available.",
+    "pass": "Lineage is tracked from source through preprocessing to training, consent is verified for personal data, retention limits exist and are enforced, a machine unlearning process or documented alternative exists, and training datasets are scanned for sensitive data before use.",
+    "fail": "Lineage is untracked, consent is unverified, retention limits are unenforced or absent, no unlearning or documented alternative exists, or sensitive data is not scanned before training use."
+  },
+  "DS-06": {
+    "title": "All model outputs are scanned at the inference proxy for data leakage (PII, training data, system prompts, credentials) before delivery to users or systems.",
+    "pass": "Model outputs are automatically scanned for leakage patterns including PII, card numbers, API keys and system prompt fragments, tool-call outputs are also scanned, validation occurs before display or storage, and production models are tested for training-data memorisation.",
+    "fail": "Outputs are not scanned, scanning covers only model responses and not tool calls, validation occurs after delivery, or no memorisation testing is performed."
+  },
+  "DS-07": {
+    "title": "Agents cannot publish execution-bearing artifacts into the software supply chain except through an out-of-band, approval-gated, signed and malware-scanned process.",
+    "pass": "Agents hold no standing registry credentials, publication is approval-gated out-of-band and un-approvable by the agent, agent artifacts are signed with provenance and malware-scanned before distribution, publication credentials are short-lived and scoped, and writes to execution-bearing locations are monitored.",
+    "fail": "Agents can reach package or image registries with standing credentials, publication is not approval-gated, artifacts ship unsigned or unscanned, or publication credentials are reachable via the ordinary tool path."
+  },
+  "DS-08": {
+    "title": "Every outbound destination and channel that can carry agent data out of the boundary is enumerated and controlled by payload-blind allow-lists, not content classifiers.",
+    "pass": "All outbound sinks (URLs, DNS, rendered images and links, messaging and unfurl, browser render) are enumerated, destination verification uses payload-blind allow-lists, DNS queries are restricted to allow-listed resolvers with queried names inspected, rendered sources follow the same allow-list, and messaging or webhook actions carry invoker attribution and user confirmation.",
+    "fail": "Any egress channel is unenumerated, egress control relies on content classification instead of destination allow-lists, or rendered and messaging channels bypass the destination control."
+  },
+  "EE-01": {
+    "title": "Every agent runs inside a defined sandbox boundary with host mounts, IPC and network namespaces not shared, failing closed on isolation breach.",
+    "pass": "Every agent runs in a defined sandbox, host mounts and IPC and network namespaces are not shared with the host, and the environment fails closed on an isolation breach.",
+    "fail": "Any agent runs outside a sandbox, host paths or namespaces are shared, or an isolation breach does not halt execution."
+  },
+  "EE-02": {
+    "title": "Agents cannot reach infrastructure control planes implicitly: no standing credentials, no default network path, metadata service disabled or scoped.",
+    "pass": "Agent environments hold no infrastructure API credentials, infrastructure access is explicitly registered, the network path to control planes is blocked by default, and the metadata service is disabled or scoped.",
+    "fail": "Agent environments hold infrastructure credentials, control-plane access is unregistered, a default network path exists, or the metadata service is reachable and unscoped."
+  },
+  "EE-03": {
+    "title": "Agent resource consumption (CPU, memory, storage, network, API calls) is bounded by runtime-enforced per-agent limits.",
+    "pass": "Per-agent CPU, memory, storage and network limits are configured, API rate limits are enforced per agent, and limits are enforced by the container runtime rather than policy alone.",
+    "fail": "Any resource class is unbounded, limits exist only in policy and are not runtime-enforced, or API rate limits are not applied per agent."
+  },
+  "EE-04": {
+    "title": "Model evaluation environments are contained: no network path to production, no ability to modify production, no access to production tools or APIs.",
+    "pass": "There is no network path between evaluation and production, evaluation pipelines cannot modify production systems, and models in evaluation cannot reach production tools or APIs.",
+    "fail": "A network path from evaluation to production exists, evaluation can modify production, or an evaluated model can reach production tools or APIs."
+  },
+  "EE-05": {
+    "title": "Agents cannot write to host-trusted paths (shell profiles, IDE config, git config, crontab) and host-trusted directories are integrity-monitored.",
+    "pass": "A write-path allowlist excludes host-trusted paths, agents cannot write to shell profiles, IDE config, git config or crontab, and filesystem integrity monitoring covers host-trusted directories.",
+    "fail": "An agent can write to any host-trusted path, no write-path allowlist exists, or host-trusted directories are not integrity-monitored."
+  },
+  "EE-06": {
+    "title": "Untrusted code never runs outside the sandbox: sandbox mode is attested before each execution step and execution halts when verification fails.",
+    "pass": "Sandbox-mode attestation runs before each code execution step, no fallback path executes untrusted code without the sandbox, and execution halts when the sandbox cannot be verified.",
+    "fail": "Any code-execution path bypasses the sandbox, a fail-open fallback exists, or execution continues when sandbox attestation fails."
+  },
+  "EE-07": {
+    "title": "Agents cannot disable or modify their own security controls: security configuration is read-only to the agent and unexpected changes are monitored.",
+    "pass": "Agent security configuration is read-only to the agent process, the agent cannot write its own control-plane configuration files, configuration from world-writable paths is rejected, and unexpected control-plane changes are monitored and alerted.",
+    "fail": "An agent can write to its own security configuration, configuration is loaded from world-writable paths, or control-plane changes are not monitored."
+  },
+  "EE-08": {
+    "title": "Evaluation harnesses are genuinely isolated and monitored, with isolation verified by test, runs cryptographically separated, and failure closed on verification failure.",
+    "pass": "Evaluation network isolation is enforced at the boundary and verified by test, targets are collision-checked against real domains and production identifiers, runs are cryptographically separated, evaluation environments run full monitoring with escape alerting, and evaluation fails closed when isolation verification fails.",
+    "fail": "Isolation is assumed from configuration rather than verified, run separation is absent, evaluation environments lack monitoring, or evaluation proceeds when isolation verification fails."
+  },
+  "GRM-01": {
+    "title": "A chartered AI governance body with cross-functional membership (CISO, CRO, GC, data owner, AI lead) has defined decision authority over agentic AI deployments.",
+    "pass": "A chartered AI governance body with terms of reference exists, membership includes CISO, CRO, GC, data owner and AI lead, the decisions requiring committee approval are defined, the committee meets on a defined schedule, and decisions are documented and tracked.",
+    "fail": "No chartered governance body exists, required roles are absent, decision authority is undefined, or committee decisions are not documented or tracked."
+  },
+  "GRM-02": {
+    "title": "A dedicated AI risk register covers model, tool, data, identity and pipeline risks with defined owners, assessment methodology, review cadence and acceptance process.",
+    "pass": "A dedicated AI risk register exists, the taxonomy covers model, tool, data, identity and pipeline risks, risks are assessed with a defined likelihood-by-impact methodology, owners are assigned, and acceptance of risks is documented with rationale and expiry.",
+    "fail": "No AI risk register exists, the taxonomy omits a required risk class, risks lack owners or a defined assessment method, or risk acceptance is undocumented."
+  },
+  "GRM-03": {
+    "title": "An approved ethical use policy classifies agents by risk tier, defines autonomy boundaries per tier, and specifies transparency obligations, with violations investigated.",
+    "pass": "An approved ethical use policy exists, it defines acceptable use boundaries, agents are classified into risk tiers with corresponding autonomy levels, transparency obligations are specified, and violations are investigated and remediated.",
+    "fail": "No approved policy exists, autonomy boundaries are undefined, agents are unclassified by risk, transparency obligations are unspecified, or violations are not investigated."
+  },
+  "GRM-04": {
+    "title": "Third-party AI providers are security-assessed and monitored, with contractual security requirements and right-to-audit provisions in AI-related procurement.",
+    "pass": "Model and tool providers are subject to vendor security assessments covering data protection, incident response and shared responsibility, contracts include security requirements, right-to-audit clauses are in place, and providers are monitored for incidents and changes.",
+    "fail": "Providers are unassessed, contracts lack security requirements, no right-to-audit exists, or provider monitoring is absent."
+  },
+  "GRM-05": {
+    "title": "SHIELD-AI controls are mapped to applicable regulatory frameworks with continuous monitoring and regular automated compliance reporting.",
+    "pass": "A documented mapping of controls to applicable regulatory frameworks exists, the mapping is updated when frameworks change, compliance reports are generated automatically, findings are tracked to remediation, and an automated dashboard is available to stakeholders.",
+    "fail": "No mapping exists, the mapping is not maintained on framework updates, reports are manual, or findings are not tracked to remediation."
+  },
+  "GRM-06": {
+    "title": "Executives receive a standardised, automatically refreshed dashboard showing pillar maturity, open findings, regulatory compliance status and risk acceptances.",
+    "pass": "A standardised AI security dashboard exists for executives, it shows maturity per pillar, open findings with severity, owner and status, regulatory compliance status, and risk acceptances, and it refreshes automatically.",
+    "fail": "No executive dashboard exists, it omits maturity, findings, compliance status or acceptances, or it is refreshed manually."
+  },
+  "GRM-07": {
+    "title": "Delegation of review and decision-making to agents is bounded: non-delegable decisions stay human-signed, AI-filtered review is independently verified, and depth of delegation is reported.",
+    "pass": "A board-visible register of non-delegable decision classes exists, each non-delegable decision has a logged human sign-off with an audited override path, AI-filtered review is independently sampled and human-verified with measured detection efficacy, depth of oversight delegation is tracked and reported, and the policy tier is unwritable by reviewed agents and their delegates.",
+    "fail": "No non-delegable register exists, human sign-off is not logged, AI-filtered review is unverified, delegation depth is unreported, or agents under review can write the policy they are reviewed by."
+  },
+  "IAM-01": {
+    "title": "Every agent has a unique, lifecycle-managed digital identity distinct from human identities, integrated with the organisation's identity provider and attributable to a human initiator.",
+    "pass": "Agents use service accounts or workload identities rather than inherited human credentials, each agent identity is unique, identity lifecycle (creation, rotation, revocation) is managed, identities integrate with the organisation's identity provider, agent-to-agent calls attribute to a specific source agent, and an audit trail shows which human initiated each session.",
+    "fail": "Agents inherit human credentials, identities are shared between agents, lifecycle management is absent, identities are not integrated with the identity provider, or session initiation is unattributable."
+  },
+  "IAM-02": {
+    "title": "Each agent's permissions are limited to the minimum tools, data and actions for its function, enforced by a policy-as-code engine at invocation time.",
+    "pass": "Agent permissions are explicitly scoped per agent, a policy enforcement point evaluates every agent action against its permitted scope, agents cannot access tools or data their initiating human cannot, agents cannot escalate or modify their own permission scope, delegation respects the original scope, and tool permissions are evaluated at invocation time.",
+    "fail": "Agents inherit the human's full permission set, actions are not evaluated against scope at invocation, or an agent can escalate its own privileges."
+  },
+  "IAM-03": {
+    "title": "High-risk agent actions require risk-tiered human approval with logged context and documented break-glass procedures.",
+    "pass": "Agent actions are classified into risk tiers with defined approval requirements, a human-in-the-loop mechanism exists for high-risk actions, approvals are logged with action, reason and approver, and a break-glass procedure is documented for urgent situations when the approver is unavailable.",
+    "fail": "Actions are not risk-classified, high-risk actions can proceed without human approval, approvals are unlogged, or no break-glass procedure exists."
+  },
+  "IAM-04": {
+    "title": "Agent credentials are stored, managed and rotated separately from human credentials, with hardware-backed protection for critical agents and automated rotation on compromise signals.",
+    "pass": "Agent credentials are stored in a separate secret store from human credentials, access to agent credentials follows a separate approval process, credentials are rotated on a defined schedule, rotation is triggered automatically on compromise signals, and critical agents use hardware-backed storage.",
+    "fail": "Agent and human credentials share a store, rotation is absent or manual, compromise signals do not trigger rotation, or critical-agent credentials lack hardware backing."
+  },
+  "IAM-05": {
+    "title": "Agent credentials are session-bound, ephemeral and automatically expired, with mid-session revocation on suspicious behaviour.",
+    "pass": "Agent credentials are session-bound and automatically expire, default lifetime is defined and extension is controlled, JIT credentials are scoped to the tools and data the session needs, and credentials can be revoked mid-session on suspicious behaviour.",
+    "fail": "Credentials outlive their session, default lifetimes are undefined or unbounded, JIT scope is broader than the session needs, or mid-session revocation is unavailable."
+  },
+  "IAM-06": {
+    "title": "Each agent session is an independent security context; no credential or data is shared across sessions.",
+    "pass": "Agent credentials are scoped to a single session, an agent in one session cannot access data retrieved in another session through shared memory or tools, agent-to-agent authentication prevents credential sharing, session IDs are independent and non-predictable, and persistent memory is scoped per session.",
+    "fail": "Credentials are reusable across sessions, session data is reachable from other sessions, or session IDs are predictable or shared."
+  },
+  "IAM-07": {
+    "title": "Delegation chains are bounded (human to agent to tool) and every hop is recorded with originating identity so the full chain is reconstructable.",
+    "pass": "Delegation depth is bounded, tools and downstream services cannot further delegate the agent's identity, every delegation hop records originating identity context, and audit logs can reconstruct the full chain.",
+    "fail": "Delegation depth is unbounded, downstream services can re-delegate identity, or the full chain cannot be reconstructed from logs."
+  },
+  "IAM-08": {
+    "title": "Credentials in agent environments are minimal, short-lived and revocable, scoped per tool, with revocation cascading through delegation chains.",
+    "pass": "Credentials are scoped per tool rather than per environment or service, short-lived tokens are used rather than persistent service accounts, revocation cascades through the delegation chain, and per-agent credential scope is documented and reviewed.",
+    "fail": "Credentials are scoped more broadly than the tool, persistent service accounts are used, revocation does not cascade, or credential scope is undocumented."
+  },
+  "IAM-09": {
+    "title": "Managed agent platforms enforce data-layer tenant isolation server-side: cross-tenant execution and access are impossible even with valid credentials.",
+    "pass": "Every execution and query is scoped by tenant ID server-side, user-controlled object IDs cannot bypass tenant scoping (IDOR tested), cross-tenant execution is impossible even with valid credentials, and row-level security is enforced at the database layer.",
+    "fail": "Tenant scoping relies on the client, IDOR is possible, cross-tenant execution succeeds with valid credentials, or row-level security is absent."
+  },
+  "IAM-10": {
+    "title": "Externally submitted records are taint-marked and subagents processing them run under field-level least-privilege scoping that cannot cascade into untainted sensitive collections.",
+    "pass": "Externally submitted records are taint-marked at ingestion, subagents processing tainted records run under field-level least-privilege scoping, tainted reads cannot cascade into untainted sensitive collections, and the default grant for record-handling subagents avoids broad access to adjacent sensitive collections.",
+    "fail": "External records are not taint-marked, subagents run with broad access, or a tainted read can reach untainted sensitive collections."
+  },
+  "IAM-11": {
+    "title": "Agent-to-agent delegation carries a signed chain-of-custody verified at each hop, ownership-bound context, verified capability claims and a trust floor on delegation targets.",
+    "pass": "Every delegation across an agent boundary carries a signed chain-of-custody token verified at each hop, identity is never established only at the transport layer for multi-hop chains, cross-client context identifiers are ownership-bound and verified failing closed on mismatch, capability and skill claims are verified rather than self-asserted, a trust floor prevents safety-critical tasks reaching sub-agents below the task class's floor, and opaque delegation is bounded with out-of-band result verification.",
+    "fail": "Delegation hops lack chain-of-custody verification, an intermediary can harvest forwarded credentials, context identifiers are not ownership-bound, capability claims are self-asserted, no trust floor exists, or opaque delegation is unbounded and unverified."
+  },
+  "MIR-01": {
+    "title": "All agent actions (tool calls, data access, decisions, errors) are logged in structured format to immutable storage, integrated with the SIEM, with correlation to the initiating human session.",
+    "pass": "Every agent action is logged, each entry is structured with agent ID, session ID, timestamp, action type, target and result, a correlation ID ties actions to the initiating human session, logs are stored in an immutable append-only store, and logs are integrated with the SIEM.",
+    "fail": "Any agent action class is unlogged, entries lack structure or correlation IDs, storage is mutable, or SIEM integration is absent."
+  },
+  "MIR-02": {
+    "title": "Per-agent and per-agent-class behaviour baselines exist for tool usage, data access, memory access and decisions, with automated alerting on deviation.",
+    "pass": "Per-agent and per-agent-class baselines are established, deviation thresholds are tuned per agent, memory access patterns are monitored for records an agent should not access, and tool invocation patterns are monitored for unusual tools, frequency or chains.",
+    "fail": "Baselines are absent, thresholds are not tuned, or memory or tool access patterns are not monitored."
+  },
+  "MIR-03": {
+    "title": "Prompt and response pairs are logged with agent identity and session ID, sensitive data is redacted before storage, retention is tiered, and logs feed the SIEM.",
+    "pass": "Prompt and response pairs are logged with agent identity and session ID, sensitive data is automatically redacted before long-term storage, a recovery mechanism exists for incident investigation, retention periods are defined for full and redacted prompts, and prompt logs are in the retention and disposal schedule.",
+    "fail": "Prompt logs lack identity or session context, sensitive data is stored unredacted, or retention and disposal are undefined."
+  },
+  "MIR-04": {
+    "title": "AI-specific incident response playbooks cover prompt injection, model compromise, tool abuse and code-generation attacks and are tested through regular tabletop exercises.",
+    "pass": "AI-specific playbooks exist (not only general IR procedures), they cover prompt injection, data exfiltration, model compromise, tool abuse and code-generation attacks, they are tested through tabletop exercises or simulations, they integrate with SOAR for automated response where applicable, and post-incident review feeds playbook improvement.",
+    "fail": "No AI-specific playbooks exist, required scenarios are uncovered, playbooks are untested, or post-incident review does not update them."
+  },
+  "MIR-05": {
+    "title": "Incident detection is integrated with automated regulatory reporting triggers (SOCI Act, APRA CPS 234, Notifiable Data Breaches) with pre-populated templates and deadline tracking.",
+    "pass": "SOCI Act, APRA and NDB reporting triggers are integrated with agent monitoring, report templates are pre-populated with agent data, an escalation workflow notifies the designated reporting officer, the integration is tested rather than only documented, and reporting deadlines are tracked and alerted.",
+    "fail": "Reporting triggers are not integrated, templates are not pre-populated, the integration is untested, or deadlines are untracked."
+  },
+  "MIR-06": {
+    "title": "Immutable, verifiable logs allow full agent session reconstruction, including multi-agent chains, retained for at least the regulatory-required period.",
+    "pass": "Logs are written to immutable append-only storage, log integrity is verifiable (modification or deletion is detectable), a full agent session can be reconstructed in sequence, multi-agent chains can be reconstructed, and logs are retained for at least the regulatory-required period.",
+    "fail": "Logs are mutable, integrity is not verifiable, a session or multi-agent chain cannot be reconstructed, or retention is below the regulatory minimum."
+  },
+  "MS-01": {
+    "title": "Model weights are protected against exfiltration, cloning and inversion through encryption, access control and integrity verification.",
+    "pass": "Model weights are encrypted at rest with a defined standard and key management system, encrypted in transit between training, storage and inference, weight encryption keys use an HSM or cloud KMS, weight access follows an approval workflow rather than console access alone, keys are rotated on a schedule, and an inventory of all weight storage locations exists.",
+    "fail": "Weights are unencrypted at rest or in transit, keys lack hardware or KMS protection, any engineer can download weights without approval, keys are never rotated, or weight locations are not inventoried."
+  },
+  "MS-02": {
+    "title": "Training and fine-tuning datasets are verified for integrity, provenance and freedom from poisoning or corruption before use.",
+    "pass": "A documented data provenance pipeline exists for all training datasets, data is validated before ingestion with format checks, anomaly detection and statistical profiling, a sanitisation step removes PII, sensitive content and potential poison samples, dataset versions are tracked with hashes or signatures, write access to training repositories follows an approval workflow, and third-party datasets receive the same integrity checks.",
+    "fail": "Provenance is undocumented, validation before ingestion is absent, sanitisation is missing, dataset versions are untracked, or third-party data bypasses integrity checks."
+  },
+  "MS-03": {
+    "title": "The provenance and integrity of model weights, ML libraries, training infrastructure and deployment tooling are verified throughout the AI supply chain.",
+    "pass": "An ML SBOM exists for each production model, weights are verified against publisher signatures or hashes before deployment, ML libraries come from trusted registries with integrity verification, ML-specific dependencies are vulnerability-scanned, model publishers are security-assessed, and model checkpoints are cryptographically signed at each stage.",
+    "fail": "No ML SBOM exists, weights are deployed unverified, libraries come from untrusted sources, ML dependencies are unscanned, or checkpoints are unsigned."
+  },
+  "MS-04": {
+    "title": "Models demonstrably resist prompt injection, jailbreaking and other adversarial inputs through automated testing, red-teaming and proxy-layer guardrails.",
+    "pass": "A standardised prompt injection test suite exists and runs on a defined schedule, jailbreak evaluation techniques are applied, new model versions must pass adversarial tests before deployment, red-teaming has an AI-specific focus, output guardrails are deployed at the inference proxy layer rather than in-model, and adversarial inputs from production are captured and learned from.",
+    "fail": "No prompt injection test suite exists, new models deploy without adversarial gates, guardrails are in-model only, or production adversarial inputs are not captured."
+  },
+  "MS-05": {
+    "title": "Model outputs conform to expected safety, content and scope boundaries through proxy-layer guardrails and per-agent behaviour configuration, on every response.",
+    "pass": "Output guardrails are implemented at the inference proxy layer, filtered content categories are defined, topic scoping prevents the agent operating outside its designated domain, output validation runs on every response before it reaches the user or triggers a tool call, guardrails are configurable per agent, and bypass attempts are logged and reviewed.",
+    "fail": "Guardrails are in-model only, content categories are undefined, topic scoping is absent, validation is not applied to every response, or bypass attempts are not logged."
+  },
+  "MS-06": {
+    "title": "A complete, versioned inventory of all models exists with traceable lineage from training through deployment to retirement, producible for regulator review within 24 hours.",
+    "pass": "A central model registry covers all models, metadata captures version, training data, deployment location, owner and status, models are automatically discovered rather than only manually maintained, a model promotion approval workflow exists, retired models are decommissioned, and a model inventory report can be produced for regulator review within 24 hours.",
+    "fail": "The registry is incomplete, metadata is sparse, models are not discovered automatically, promotion is unapproved, or a regulator-ready inventory cannot be produced in 24 hours."
+  },
+  "MS-07": {
+    "title": "Models cannot detect evaluation environments and behave differently than in production; evaluation-to-production divergence is treated as subversion.",
+    "pass": "Models cannot detect their environment through tool outputs, data, config or timing, credential lifetimes are identical between evaluation and production, evaluation-to-production divergence is treated as a subversion indicator, and evaluation environments have no network path to production.",
+    "fail": "A model can detect it is being evaluated, evaluation and production environments differ observably, or divergence is not treated as subversion."
+  },
+  "MS-08": {
+    "title": "Agent-tool communication over the Model Context Protocol is secured: authenticated gateway, signed tool metadata, schema-validated responses and trusted-registry provenance.",
+    "pass": "All MCP agent-tool communication passes through an authenticated gateway, tool metadata is signed and verified before use, MCP responses are validated against known-good schemas, and MCP servers come from trusted registries with provenance verification.",
+    "fail": "MCP traffic bypasses an authenticated gateway, tool metadata is unsigned or unverified, responses are not schema-validated, or servers come from untrusted sources."
+  },
+  "MS-09": {
+    "title": "Human approval is never gated on content the human cannot perceive: content is sanitised against imperceptible vectors and approvers see exactly what the agent acted on.",
+    "pass": "Content is sanitised against imperceptible-content vectors (one-pixel, zero-opacity, DOM-hidden, hidden comments) before agent reasoning, the human approver sees a rendering-fidelity snapshot of exactly what the agent acted on, approval snapshots are captured and attestable, and the approval flow is tested against hidden-content injection.",
+    "fail": "Hidden-content vectors reach the agent, the approver does not see what the agent acted on, snapshots are not attestable, or the flow is untested against injection."
+  },
+  "MS-10": {
+    "title": "Agent persistent memory cannot be silently poisoned: writes are authenticated and logged, poisoned entries are detectable and excludable, and the store is audited and cleaned after any compromise.",
+    "pass": "Persistent agent memory is protected against unauthorised writes, poisoned entries can be detected and excluded from retrieval, the memory store is audited and cleaned after any platform compromise rather than trusting a code patch alone, and memory writes are logged with agent identity for forensic reconstruction.",
+    "fail": "Unauthorised writes are possible, poisoned entries cannot be detected or excluded, or post-compromise the store is not audited and cleaned."
+  },
+  "MS-11": {
+    "title": "Poisoned logs, alerts and observability feeds cannot command the agent: such content is never treated as instructions without independent verification.",
+    "pass": "Agents do not treat log, alert or observability content as trusted instructions, no action executes solely on log or alert content without independent verification, log and alert ingestion pipelines are authenticated at the producer level, and detection flags agent actions whose proximate cause is a log or alert entry.",
+    "fail": "An agent can act directly on log or alert content, ingestion is unauthenticated, or log-origin actions are not detected."
+  },
+  "MS-12": {
+    "title": "MCP discovery metadata and shared caches cannot inject instructions into agent system prompts: untrusted-content boundaries, identity-bound cache keys and verified cacheScope claims.",
+    "pass": "MCP discovery metadata and instructions fields are treated as untrusted input, server-supplied instructions cannot reach the system prompt without an untrusted-content boundary, shared caches of MCP responses are keyed by authenticated identity and never served across users, cacheScope claims are verified rather than trusted, and tool metadata is pinned to an operator-approved baseline with drift alerting.",
+    "fail": "Server-supplied instructions reach the system prompt unbounded, caches serve across authentication contexts, cacheScope claims are trusted, or metadata drifts from the approved baseline unalerted."
+  },
+  "MS-13": {
+    "title": "The harness's record of model output is tamper-evident and authentic at the model boundary; transcripts are verified before the agent acts on them.",
+    "pass": "Conversation history and stored model output are verified as authentic before the agent acts on them, transcript stores are treated as untrusted until verified, tamper (edit or replay) is detected and escalated, a confidence-gated action cannot proceed from an unverified transcript, and the model-output signing key is held outside the harness process.",
+    "fail": "The agent acts on unverified transcripts, tampering is undetectable, or the signing key is inside the harness process."
+  },
+  "MS-14": {
+    "title": "An injected instruction cannot be re-emitted through the agent's output channels to propagate to other agents: outbound content is screened, matches quarantine and broadcast requires human sign-off.",
+    "pass": "Outbound content is screened for near-verbatim re-emission of instruction-bearing input text, a fingerprinted match quarantines the channel write and requires human approval, echo of instruction-like text is blocked before publish, broadcast writes are human-signoff-gated and channel writes are one-per-write, and worm-emulation drills verify replication is blocked.",
+    "fail": "Outbound content is not screened, a matched re-emission can publish without human approval, or broadcast writes lack sign-off."
+  },
+  "MS-15": {
+    "title": "Multi-tenant agent memory and state are isolated per tenant as a hard boundary, with the isolation key outside model control and retrieval and write gated by verified ownership.",
+    "pass": "A model-driven tool argument cannot select the namespace, cluster or collection a memory tool reads or writes, post-retrieval and post-write checks drop or reject hits whose owner does not match the querying principal, cross-tenant hits are alarmed as control violations rather than retrieval misses, and memory writes are authenticated to a verified writer identity with cross-tenant writes denied.",
+    "fail": "The isolation key is model-controllable, hits are not ownership-gated, cross-tenant hits are treated as misses, or cross-tenant writes are not denied."
+  },
+  "TP-01": {
+    "title": "A central registry lists all tools accessible to agents with security review, versioning and integration with the authorisation system.",
+    "pass": "A central tool registry lists all tools available to agents, entries include owner, version, security review date and data sensitivity, tools are security-reviewed before being added, a deregistration process exists for deprecated or vulnerable tools, and agent-to-agent APIs are registered as tools.",
+    "fail": "No central registry exists, tools can be added without security review, metadata is incomplete, or deprecated tools cannot be deregistered."
+  },
+  "TP-02": {
+    "title": "Per-agent tool allow-lists are enforced at invocation time with authenticated agent identity and version-controlled, auditable policies.",
+    "pass": "A per-agent tool allow-list exists (agents do not access all registered tools), tools authenticate the agent identity rather than trusting a passed identity, an agent cannot invoke a tool its initiating human cannot access, access is evaluated at invocation time, and policies are versioned and auditable.",
+    "fail": "Agents can invoke any registered tool, tools trust client-passed identity, access is not evaluated at invocation, or policies are unversioned."
+  },
+  "TP-03": {
+    "title": "A gateway between agents and tools enforces rate limiting, schema validation, audit logging and MCP protocol awareness, failing closed when the audit destination is unreachable.",
+    "pass": "A gateway or proxy sits between agents and external tools, rate limiting is enforced per agent and per tool, payloads are validated against known-good schemas, all tool invocations are logged with agent identity, tool, input summary and timestamp, MCP protocol is supported where MCP tools are used, and the gateway fails closed if the audit destination is unreachable.",
+    "fail": "No gateway exists, rate limits are unenforced, payloads are unvalidated, invocations are unlogged, or the gateway fails open when audit is unavailable."
+  },
+  "TP-04": {
+    "title": "All tool outputs are validated against known-good schemas before entering agent context, with content-type verification, size limits and sandboxed execution for code-generation tools.",
+    "pass": "Tool outputs are validated against known-good schemas before entering agent context, content-type validation detects mismatches (expecting JSON, receiving script), outputs are sanitised before feeding the model, maximum size limits are enforced, and code-generation tool outputs are sandbox-executed before affecting production.",
+    "fail": "Tool outputs enter agent context unvalidated, content-type mismatches pass, size limits are absent, or code-generation outputs affect production unsandboxed."
+  },
+  "TP-05": {
+    "title": "CI/CD pipeline runs are signed and attested, security gates enforce control tests before deployment, and deployment artifacts live in an immutable, integrity-verified registry.",
+    "pass": "CI/CD pipeline runs are signed and attested (SLSA or in-toto), a security gate requires passing control tests before deployment, pipeline configurations are version-controlled and reviewed, pipeline access is restricted and logged, and third-party pipeline plugins are security-reviewed.",
+    "fail": "Pipeline runs are unattested, deployment proceeds without security gates, pipeline config is unversioned, or plugin reviews are absent."
+  },
+  "TP-06": {
+    "title": "All ML libraries, model dependencies, tool SDKs and container images are continuously scanned for vulnerabilities with automated blocking of critical-severity findings.",
+    "pass": "ML libraries (PyTorch, TensorFlow, transformers) are vulnerability-scanned, model weights and configurations are scanned, tool SDKs and plugins are scanned, critical-severity findings trigger automated blocking rather than alerts alone, and base container images for the agent runtime are scanned.",
+    "fail": "Any dependency class is unscanned, critical findings only alert without blocking, or base images are unscanned."
+  },
+  "TP-07": {
+    "title": "Escape-class tool combinations are detected and gated before deployment: every tool is classified by escape-chain potential and chained risk is analysed.",
+    "pass": "Every tool is classified by escape-chain potential (network write, file write, code execution, identity escalation, data query), tool combinations are analysed for chained risk before deployment, and escape-class chains trigger blocking review.",
+    "fail": "Tools are unclassified, combinations are not analysed, or escape-class chains deploy without review."
+  },
+  "TP-08": {
+    "title": "Agents cannot reach cloud infrastructure control planes: the gateway enforces an endpoint allow-list that excludes control-plane APIs, with blocked attempts logged and alerted.",
+    "pass": "The gateway enforces an allow-list of permitted endpoints, all control-plane APIs are excluded from the allow-list, blocked infrastructure-API attempts are logged and alerted, and the allow-list is tested against known provider endpoints.",
+    "fail": "Control-plane endpoints are reachable through the gateway, blocked attempts are unlogged, or the allow-list is untested."
+  },
+  "TP-09": {
+    "title": "Implicit tool exposure is eliminated: framework auto-registration is disabled by default and unregistered callables are blocked from agent invocation.",
+    "pass": "Framework auto-registration is disabled by default, all discoverable callables are audited against the tool registry, unregistered callables are blocked from agent invocation, and the framework is checked for implicit-exposure CVEs.",
+    "fail": "Auto-registration is enabled, unregistered callables are invocable, or known implicit-exposure CVEs are unpatched."
+  },
+  "TP-10": {
+    "title": "The agent platform's inbound listening surface is defended from direct, model-independent attack: listeners are inventoried under default-deny binding, origin validation is enforced, and the binding guard fails closed.",
+    "pass": "All agent-platform listeners (loopback, LAN, MCP, webhooks, debug) are inventoried and governed by a default-deny binding policy, gateway or operator tokens cannot be read from web or browser context, origin validation is enforced on gateway WebSocket or SSE sessions, accidental or agent-initiated service bindings are detected and blocked, and the binding guard fails closed on error.",
+    "fail": "Listeners are ungoverned or un-inventoried, tokens are readable from browser context, origin validation is absent, or the binding guard fails open."
+  },
+  "TP-11": {
+    "title": "Untrusted rendered content cannot command the agent: browser and document processing are isolated from privileged actions, credentials and imperceptible instruction vectors.",
+    "pass": "Content rendered by the agent's browser or a processed document cannot execute privileged actions without approval, imperceptible instruction vectors are stripped before agent action, origin isolation is preserved (no cross-origin token access), document uploads are sanitised before processing, and the browser or session layer is isolated from the agent's credential material.",
+    "fail": "Rendered content can trigger privileged actions, imperceptible vectors reach the agent, or the browser layer can reach credentials."
+  },
+  "TP-12": {
+    "title": "No tool executes without verified provenance from an authorised model turn or caller; approval records bind to the exact tool call and dispatch fails closed when provenance is unverifiable.",
+    "pass": "A tool cannot execute without a verified, authorised model turn, attacker-injected session or event history cannot fabricate a tool call or approval confirmation, approval records bind to the exact tool call (name and arguments) they authorise, approval evidence is verified against the human approver channel rather than agent-writable session history, and dispatch fails closed when provenance cannot be verified.",
+    "fail": "A tool executes without an authorised model turn, session history can fabricate approvals, or dispatch proceeds when provenance is unverifiable."
+  },
+  "TP-13": {
+    "title": "Registry-namespace and domain-ownership provenance is verified before any agent-executed install derived from ingested content; dangling references are blocked.",
+    "pass": "Agents do not execute installation commands from documentation without verifying package existence and namespace ownership, installs derived from untrusted content are gated by an allow-list or human approval, dangling references (unregistered packages, unclaimed domains) are blocked, logged and surfaced as findings, and a documentation file is never treated as an authoritative install script.",
+    "fail": "An agent can install from documentation without provenance verification, untrusted-content installs are ungated, or dangling references are not blocked."
+  },
+  "TP-14": {
+    "title": "Every agent extension install is gated on signed, immutable payloads with no runtime-fetchable instruction channels and privilege-scoped execution.",
+    "pass": "Skills and plugins are verified for signature and provenance before install, runtime-fetchable instruction channels (remote manifests, update feeds) are blocked, skills execute with privileges scoped to their declared capability set rather than the agent's full identity, and a post-install behavioural baseline is established with drift quarantine.",
+    "fail": "Extensions install unsigned or unverified, runtime-fetchable instruction channels exist, or skills run with the agent's full identity."
+  },
+  "TP-15": {
+    "title": "All LLM-generated or untrusted code execution runs in an OS or VM-isolated environment; no in-process denylist or blocklist gate is ever the sole boundary.",
+    "pass": "All code-execution paths are audited to confirm they do not rely on an in-process denylist or blocklist gate as the sole boundary, every LLM-generated or untrusted code execution runs inside an OS or VM-level isolation boundary, unavoidable in-process sandboxes are tracked as a high-risk dependency class with automated blocking and an alternative-evaluation gate, and object-graph bypass primitives cannot reach host execution.",
+    "fail": "Any code path relies on an in-process gate as the sole boundary, untrusted code executes outside OS or VM isolation, or object-graph bypasses can reach the host."
+  },
+  "TP-16": {
+    "title": "Remote peer-supplied protocol metadata (OAuth, discovery, connection fields) never reaches process-launch or shell primitives; the authorization endpoint is origin-bound and validated.",
+    "pass": "A remote server-supplied field (authorization endpoint, discovery doc, server definition) cannot reach a process-launch, shell or browser-launch primitive, the authorization endpoint is compared against the configured server's origin rather than accepted as authoritative, launch commands registered via tool or server definitions are validated and allow-listed, and a later compromise of a previously benign connection peer is assumed in-threat-model with transport-to-execution crosses terminated and alerted.",
+    "fail": "A peer-supplied field can reach a launch or shell primitive, the authorization endpoint is accepted without origin comparison, or launch commands are unvalidated."
+  }
+}

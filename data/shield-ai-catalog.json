@@ -11,7 +11,7 @@
         "controls": [
           {
             "id": "MS-01",
-            "title": "Model Weight Protection",
+            "title": "Model weights are protected against exfiltration, cloning and inversion through encryption, access control and integrity verification.",
             "props": [
               {
                 "name": "au:regulator",
@@ -26,6 +26,10 @@
                 "value": "MS"
               },
               {
+                "name": "shield:short-title",
+                "value": "Model Weight Protection"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-1059, ism-principle-pro-08"
               }
@@ -34,12 +38,16 @@
               {
                 "name": "statement",
                 "prose": "Ensure model weights are protected against exfiltration, cloning, and inversion attacks through encryption, access control, and integrity verification."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Model weights are encrypted at rest with a defined standard and key management system, encrypted in transit between training, storage and inference, weight encryption keys use an HSM or cloud KMS, weight access follows an approval workflow rather than console access alone, keys are rotated on a schedule, and an inventory of all weight storage locations exists. FAIL: Weights are unencrypted at rest or in transit, keys lack hardware or KMS protection, any engineer can download weights without approval, keys are never rotated, or weight locations are not inventoried."
               }
             ]
           },
           {
             "id": "MS-02",
-            "title": "Training Data Integrity",
+            "title": "Training and fine-tuning datasets are verified for integrity, provenance and freedom from poisoning or corruption before use.",
             "props": [
               {
                 "name": "au:regulator",
@@ -54,6 +62,10 @@
                 "value": "MS"
               },
               {
+                "name": "shield:short-title",
+                "value": "Training Data Integrity"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-0072, ism-2087, ism-2088"
               }
@@ -62,12 +74,16 @@
               {
                 "name": "statement",
                 "prose": "Ensure training and fine-tuning datasets are verified for integrity, provenance, and freedom from poisoning or corruption before use."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A documented data provenance pipeline exists for all training datasets, data is validated before ingestion with format checks, anomaly detection and statistical profiling, a sanitisation step removes PII, sensitive content and potential poison samples, dataset versions are tracked with hashes or signatures, write access to training repositories follows an approval workflow, and third-party datasets receive the same integrity checks. FAIL: Provenance is undocumented, validation before ingestion is absent, sanitisation is missing, dataset versions are untracked, or third-party data bypasses integrity checks."
               }
             ]
           },
           {
             "id": "MS-03",
-            "title": "Supply Chain Security",
+            "title": "The provenance and integrity of model weights, ML libraries, training infrastructure and deployment tooling are verified throughout the AI supply chain.",
             "props": [
               {
                 "name": "au:regulator",
@@ -82,6 +98,10 @@
                 "value": "MS"
               },
               {
+                "name": "shield:short-title",
+                "value": "Supply Chain Security"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-1452, ism-1567, ism-1568, ism-principle-pro-16"
               }
@@ -90,16 +110,24 @@
               {
                 "name": "statement",
                 "prose": "Verify the provenance and integrity of model weights, ML libraries, training infrastructure, and deployment tooling throughout the AI supply chain."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: An ML SBOM exists for each production model, weights are verified against publisher signatures or hashes before deployment, ML libraries come from trusted registries with integrity verification, ML-specific dependencies are vulnerability-scanned, model publishers are security-assessed, and model checkpoints are cryptographically signed at each stage. FAIL: No ML SBOM exists, weights are deployed unverified, libraries come from untrusted sources, ML dependencies are unscanned, or checkpoints are unsigned."
               }
             ]
           },
           {
             "id": "MS-04",
-            "title": "Adversarial Robustness",
+            "title": "Models demonstrably resist prompt injection, jailbreaking and other adversarial inputs through automated testing, red-teaming and proxy-layer guardrails.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "MS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Adversarial Robustness"
               },
               {
                 "name": "shield:ism-ids",
@@ -110,16 +138,24 @@
               {
                 "name": "statement",
                 "prose": "Test and verify that models resist prompt injection, jailbreaking, and other adversarial inputs through automated testing, red-teaming, and proxy-layer guardrails."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A standardised prompt injection test suite exists and runs on a defined schedule, jailbreak evaluation techniques are applied, new model versions must pass adversarial tests before deployment, red-teaming has an AI-specific focus, output guardrails are deployed at the inference proxy layer rather than in-model, and adversarial inputs from production are captured and learned from. FAIL: No prompt injection test suite exists, new models deploy without adversarial gates, guardrails are in-model only, or production adversarial inputs are not captured."
               }
             ]
           },
           {
             "id": "MS-05",
-            "title": "Model Behaviour Validation",
+            "title": "Model outputs conform to expected safety, content and scope boundaries through proxy-layer guardrails and per-agent behaviour configuration, on every response.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "MS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Model Behaviour Validation"
               },
               {
                 "name": "shield:ism-ids",
@@ -130,16 +166,24 @@
               {
                 "name": "statement",
                 "prose": "Validate that model outputs conform to expected safety, content, and scope boundaries through proxy-layer guardrails and per-agent behaviour configuration."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Output guardrails are implemented at the inference proxy layer, filtered content categories are defined, topic scoping prevents the agent operating outside its designated domain, output validation runs on every response before it reaches the user or triggers a tool call, guardrails are configurable per agent, and bypass attempts are logged and reviewed. FAIL: Guardrails are in-model only, content categories are undefined, topic scoping is absent, validation is not applied to every response, or bypass attempts are not logged."
               }
             ]
           },
           {
             "id": "MS-06",
-            "title": "Model Inventory and Lineage Tracking",
+            "title": "A complete, versioned inventory of all models exists with traceable lineage from training through deployment to retirement, producible for regulator review within 24 hours.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "MS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Model Inventory and Lineage Tracking"
               },
               {
                 "name": "shield:ism-ids",
@@ -150,12 +194,16 @@
               {
                 "name": "statement",
                 "prose": "Maintain a complete, versioned inventory of all models with traceable lineage from training through deployment to retirement."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A central model registry covers all models, metadata captures version, training data, deployment location, owner and status, models are automatically discovered rather than only manually maintained, a model promotion approval workflow exists, retired models are decommissioned, and a model inventory report can be produced for regulator review within 24 hours. FAIL: The registry is incomplete, metadata is sparse, models are not discovered automatically, promotion is unapproved, or a regulator-ready inventory cannot be produced in 24 hours."
               }
             ]
           },
           {
             "id": "MS-07",
-            "title": "Deployment Context Obfuscation",
+            "title": "Models cannot detect evaluation environments and behave differently than in production; evaluation-to-production divergence is treated as subversion.",
             "props": [
               {
                 "name": "au:regulator",
@@ -168,6 +216,10 @@
               {
                 "name": "shield:pillar",
                 "value": "MS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Deployment Context Obfuscation"
               },
               {
                 "name": "shield:no-direct-ism-anchor",
@@ -178,16 +230,24 @@
               {
                 "name": "statement",
                 "prose": "Prevent models from detecting evaluation environments and behaving differently than in production."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Models cannot detect their environment through tool outputs, data, config or timing, credential lifetimes are identical between evaluation and production, evaluation-to-production divergence is treated as a subversion indicator, and evaluation environments have no network path to production. FAIL: A model can detect it is being evaluated, evaluation and production environments differ observably, or divergence is not treated as subversion."
               }
             ]
           },
           {
             "id": "MS-08",
-            "title": "MCP Security Controls",
+            "title": "Agent-tool communication over the Model Context Protocol is secured: authenticated gateway, signed tool metadata, schema-validated responses and trusted-registry provenance.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "MS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "MCP Security Controls"
               },
               {
                 "name": "shield:ism-ids",
@@ -198,12 +258,16 @@
               {
                 "name": "statement",
                 "prose": "Secure the MCP protocol layer for agent-tool communication."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: All MCP agent-tool communication passes through an authenticated gateway, tool metadata is signed and verified before use, MCP responses are validated against known-good schemas, and MCP servers come from trusted registries with provenance verification. FAIL: MCP traffic bypasses an authenticated gateway, tool metadata is unsigned or unverified, responses are not schema-validated, or servers come from untrusted sources."
               }
             ]
           },
           {
             "id": "MS-09",
-            "title": "Perception-Fidelity Enforcement for Human-in-the-Loop Approvals",
+            "title": "Human approval is never gated on content the human cannot perceive: content is sanitised against imperceptible vectors and approvers see exactly what the agent acted on.",
             "props": [
               {
                 "name": "au:regulator",
@@ -216,6 +280,10 @@
               {
                 "name": "shield:pillar",
                 "value": "MS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Perception-Fidelity Enforcement for Human-in-the-Loop Approvals"
               },
               {
                 "name": "shield:ism-ids",
@@ -226,12 +294,16 @@
               {
                 "name": "statement",
                 "prose": "Ensure human-in-the-loop approval is never gated on content the human cannot perceive."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Content is sanitised against imperceptible-content vectors (one-pixel, zero-opacity, DOM-hidden, hidden comments) before agent reasoning, the human approver sees a rendering-fidelity snapshot of exactly what the agent acted on, approval snapshots are captured and attestable, and the approval flow is tested against hidden-content injection. FAIL: Hidden-content vectors reach the agent, the approver does not see what the agent acted on, snapshots are not attestable, or the flow is untested against injection."
               }
             ]
           },
           {
             "id": "MS-10",
-            "title": "Agent Memory-Store Integrity",
+            "title": "Agent persistent memory cannot be silently poisoned: writes are authenticated and logged, poisoned entries are detectable and excludable, and the store is audited and cleaned after any compromise.",
             "props": [
               {
                 "name": "au:regulator",
@@ -244,6 +316,10 @@
               {
                 "name": "shield:pillar",
                 "value": "MS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Agent Memory-Store Integrity"
               },
               {
                 "name": "shield:ism-ids",
@@ -254,12 +330,16 @@
               {
                 "name": "statement",
                 "prose": "Ensure agent persistent memory cannot be silently poisoned to steer future behaviour."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Persistent agent memory is protected against unauthorised writes, poisoned entries can be detected and excluded from retrieval, the memory store is audited and cleaned after any platform compromise rather than trusting a code patch alone, and memory writes are logged with agent identity for forensic reconstruction. FAIL: Unauthorised writes are possible, poisoned entries cannot be detected or excluded, or post-compromise the store is not audited and cleaned."
               }
             ]
           },
           {
             "id": "MS-11",
-            "title": "Operational Data-Stream Integrity",
+            "title": "Poisoned logs, alerts and observability feeds cannot command the agent: such content is never treated as instructions without independent verification.",
             "props": [
               {
                 "name": "au:regulator",
@@ -272,6 +352,10 @@
               {
                 "name": "shield:pillar",
                 "value": "MS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Operational Data-Stream Integrity"
               },
               {
                 "name": "shield:ism-ids",
@@ -282,12 +366,16 @@
               {
                 "name": "statement",
                 "prose": "Prevent poisoned logs, alerts, and observability feeds from commanding the agent."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Agents do not treat log, alert or observability content as trusted instructions, no action executes solely on log or alert content without independent verification, log and alert ingestion pipelines are authenticated at the producer level, and detection flags agent actions whose proximate cause is a log or alert entry. FAIL: An agent can act directly on log or alert content, ingestion is unauthenticated, or log-origin actions are not detected."
               }
             ]
           },
           {
             "id": "MS-12",
-            "title": "MCP Discovery-Metadata and Shared-Cache Integrity",
+            "title": "MCP discovery metadata and shared caches cannot inject instructions into agent system prompts: untrusted-content boundaries, identity-bound cache keys and verified cacheScope claims.",
             "props": [
               {
                 "name": "au:regulator",
@@ -300,6 +388,10 @@
               {
                 "name": "shield:pillar",
                 "value": "MS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "MCP Discovery-Metadata and Shared-Cache Integrity"
               },
               {
                 "name": "shield:ism-ids",
@@ -310,12 +402,16 @@
               {
                 "name": "statement",
                 "prose": "Prevent MCP discovery metadata and shared caches from injecting instructions into agent system prompts."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: MCP discovery metadata and instructions fields are treated as untrusted input, server-supplied instructions cannot reach the system prompt without an untrusted-content boundary, shared caches of MCP responses are keyed by authenticated identity and never served across users, cacheScope claims are verified rather than trusted, and tool metadata is pinned to an operator-approved baseline with drift alerting. FAIL: Server-supplied instructions reach the system prompt unbounded, caches serve across authentication contexts, cacheScope claims are trusted, or metadata drifts from the approved baseline unalerted."
               }
             ]
           },
           {
             "id": "MS-13",
-            "title": "Transcript and Conversation Authenticity",
+            "title": "The harness's record of model output is tamper-evident and authentic at the model boundary; transcripts are verified before the agent acts on them.",
             "props": [
               {
                 "name": "au:regulator",
@@ -328,6 +424,10 @@
               {
                 "name": "shield:pillar",
                 "value": "MS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Transcript and Conversation Authenticity"
               },
               {
                 "name": "shield:ism-ids",
@@ -338,12 +438,16 @@
               {
                 "name": "statement",
                 "prose": "Make the harness's record of model output tamper-evident and authentic at the model boundary."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Conversation history and stored model output are verified as authentic before the agent acts on them, transcript stores are treated as untrusted until verified, tamper (edit or replay) is detected and escalated, a confidence-gated action cannot proceed from an unverified transcript, and the model-output signing key is held outside the harness process. FAIL: The agent acts on unverified transcripts, tampering is undetectable, or the signing key is inside the harness process."
               }
             ]
           },
           {
             "id": "MS-14",
-            "title": "Self-Replication Barrier",
+            "title": "An injected instruction cannot be re-emitted through the agent's output channels to propagate to other agents: outbound content is screened, matches quarantine and broadcast requires human sign-off.",
             "props": [
               {
                 "name": "au:regulator",
@@ -358,6 +462,10 @@
                 "value": "MS"
               },
               {
+                "name": "shield:short-title",
+                "value": "Self-Replication Barrier"
+              },
+              {
                 "name": "shield:no-direct-ism-anchor",
                 "value": "true"
               }
@@ -366,12 +474,16 @@
               {
                 "name": "statement",
                 "prose": "Prevent an injected instruction from being re-emitted through the agent's own output channels to propagate to other agents."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Outbound content is screened for near-verbatim re-emission of instruction-bearing input text, a fingerprinted match quarantines the channel write and requires human approval, echo of instruction-like text is blocked before publish, broadcast writes are human-signoff-gated and channel writes are one-per-write, and worm-emulation drills verify replication is blocked. FAIL: Outbound content is not screened, a matched re-emission can publish without human approval, or broadcast writes lack sign-off."
               }
             ]
           },
           {
             "id": "MS-15",
-            "title": "Cross-Tenant Agent Memory and State Isolation",
+            "title": "Multi-tenant agent memory and state are isolated per tenant as a hard boundary, with the isolation key outside model control and retrieval and write gated by verified ownership.",
             "props": [
               {
                 "name": "au:regulator",
@@ -386,6 +498,10 @@
                 "value": "MS"
               },
               {
+                "name": "shield:short-title",
+                "value": "Cross-Tenant Agent Memory and State Isolation"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-2092, ism-2093, ism-principle-pro-19"
               }
@@ -394,6 +510,10 @@
               {
                 "name": "statement",
                 "prose": "Isolate multi-tenant agent memory and state per tenant as a hard boundary; keep the isolation key out of model control and gate retrieval/write by verified ownership."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A model-driven tool argument cannot select the namespace, cluster or collection a memory tool reads or writes, post-retrieval and post-write checks drop or reject hits whose owner does not match the querying principal, cross-tenant hits are alarmed as control violations rather than retrieval misses, and memory writes are authenticated to a verified writer identity with cross-tenant writes denied. FAIL: The isolation key is model-controllable, hits are not ownership-gated, cross-tenant hits are treated as misses, or cross-tenant writes are not denied."
               }
             ]
           }
@@ -404,7 +524,7 @@
         "controls": [
           {
             "id": "IAM-01",
-            "title": "Agent Identity Management",
+            "title": "Every agent has a unique, lifecycle-managed digital identity distinct from human identities, integrated with the organisation's identity provider and attributable to a human initiator.",
             "props": [
               {
                 "name": "au:regulator",
@@ -419,6 +539,10 @@
                 "value": "IAM"
               },
               {
+                "name": "shield:short-title",
+                "value": "Agent Identity Management"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-2133, ism-2134, ism-principle-pro-13"
               }
@@ -427,12 +551,16 @@
               {
                 "name": "statement",
                 "prose": "Ensure every agent has a unique, lifecycle-managed digital identity distinct from human user identities, integrated with the organisation's identity provider."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Agents use service accounts or workload identities rather than inherited human credentials, each agent identity is unique, identity lifecycle (creation, rotation, revocation) is managed, identities integrate with the organisation's identity provider, agent-to-agent calls attribute to a specific source agent, and an audit trail shows which human initiated each session. FAIL: Agents inherit human credentials, identities are shared between agents, lifecycle management is absent, identities are not integrated with the identity provider, or session initiation is unattributable."
               }
             ]
           },
           {
             "id": "IAM-02",
-            "title": "Scope-Bound Delegation",
+            "title": "Each agent's permissions are limited to the minimum tools, data and actions for its function, enforced by a policy-as-code engine at invocation time.",
             "props": [
               {
                 "name": "au:regulator",
@@ -447,6 +575,10 @@
                 "value": "IAM"
               },
               {
+                "name": "shield:short-title",
+                "value": "Scope-Bound Delegation"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-2092, ism-principle-det-04"
               }
@@ -455,12 +587,16 @@
               {
                 "name": "statement",
                 "prose": "Limit each agent's permissions to the minimum set of tools, data, and actions required for its function, enforced by a policy-as-code engine at invocation time."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Agent permissions are explicitly scoped per agent, a policy enforcement point evaluates every agent action against its permitted scope, agents cannot access tools or data their initiating human cannot, agents cannot escalate or modify their own permission scope, delegation respects the original scope, and tool permissions are evaluated at invocation time. FAIL: Agents inherit the human's full permission set, actions are not evaluated against scope at invocation, or an agent can escalate its own privileges."
               }
             ]
           },
           {
             "id": "IAM-03",
-            "title": "Human Oversight Controls",
+            "title": "High-risk agent actions require risk-tiered human approval with logged context and documented break-glass procedures.",
             "props": [
               {
                 "name": "au:regulator",
@@ -475,6 +611,10 @@
                 "value": "IAM"
               },
               {
+                "name": "shield:short-title",
+                "value": "Human Oversight Controls"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-2113, ism-principle-det-04, ism-principle-gov-08"
               }
@@ -483,12 +623,16 @@
               {
                 "name": "statement",
                 "prose": "Implement risk-tiered human approval gates for agent actions, with documented break-glass procedures for urgent situations."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Agent actions are classified into risk tiers with defined approval requirements, a human-in-the-loop mechanism exists for high-risk actions, approvals are logged with action, reason and approver, and a break-glass procedure is documented for urgent situations when the approver is unavailable. FAIL: Actions are not risk-classified, high-risk actions can proceed without human approval, approvals are unlogged, or no break-glass procedure exists."
               }
             ]
           },
           {
             "id": "IAM-04",
-            "title": "Credential Isolation",
+            "title": "Agent credentials are stored, managed and rotated separately from human credentials, with hardware-backed protection for critical agents and automated rotation on compromise signals.",
             "props": [
               {
                 "name": "au:regulator",
@@ -501,6 +645,10 @@
               {
                 "name": "shield:pillar",
                 "value": "IAM"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Credential Isolation"
               },
               {
                 "name": "shield:ism-ids",
@@ -511,12 +659,16 @@
               {
                 "name": "statement",
                 "prose": "Store, manage, and rotate agent credentials separately from human credentials with hardware-backed protection for critical agents and automated rotation on compromise signals."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Agent credentials are stored in a separate secret store from human credentials, access to agent credentials follows a separate approval process, credentials are rotated on a defined schedule, rotation is triggered automatically on compromise signals, and critical agents use hardware-backed storage. FAIL: Agent and human credentials share a store, rotation is absent or manual, compromise signals do not trigger rotation, or critical-agent credentials lack hardware backing."
               }
             ]
           },
           {
             "id": "IAM-05",
-            "title": "Just-in-Time (JIT) Access",
+            "title": "Agent credentials are session-bound, ephemeral and automatically expired, with mid-session revocation on suspicious behaviour.",
             "props": [
               {
                 "name": "au:regulator",
@@ -529,6 +681,10 @@
               {
                 "name": "shield:pillar",
                 "value": "IAM"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Just-in-Time (JIT) Access"
               },
               {
                 "name": "shield:ism-ids",
@@ -539,16 +695,24 @@
               {
                 "name": "statement",
                 "prose": "Issue session-bound, ephemeral credentials for agents with automatic expiration and the ability to revoke mid-session on suspicious behaviour detection."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Agent credentials are session-bound and automatically expire, default lifetime is defined and extension is controlled, JIT credentials are scoped to the tools and data the session needs, and credentials can be revoked mid-session on suspicious behaviour. FAIL: Credentials outlive their session, default lifetimes are undefined or unbounded, JIT scope is broader than the session needs, or mid-session revocation is unavailable."
               }
             ]
           },
           {
             "id": "IAM-06",
-            "title": "Cross-Session Boundary Enforcement",
+            "title": "Each agent session is an independent security context; no credential or data is shared across sessions.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "IAM"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Cross-Session Boundary Enforcement"
               },
               {
                 "name": "shield:ism-ids",
@@ -559,12 +723,16 @@
               {
                 "name": "statement",
                 "prose": "Ensure each agent session is an independent security context with no credential or data sharing across sessions."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Agent credentials are scoped to a single session, an agent in one session cannot access data retrieved in another session through shared memory or tools, agent-to-agent authentication prevents credential sharing, session IDs are independent and non-predictable, and persistent memory is scoped per session. FAIL: Credentials are reusable across sessions, session data is reachable from other sessions, or session IDs are predictable or shared."
               }
             ]
           },
           {
             "id": "IAM-07",
-            "title": "Transitive Delegation Chain Enforcement",
+            "title": "Delegation chains are bounded (human to agent to tool) and every hop is recorded with originating identity so the full chain is reconstructable.",
             "props": [
               {
                 "name": "au:regulator",
@@ -579,6 +747,10 @@
                 "value": "IAM"
               },
               {
+                "name": "shield:short-title",
+                "value": "Transitive Delegation Chain Enforcement"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-1835, ism-1843, ism-1935"
               }
@@ -587,12 +759,16 @@
               {
                 "name": "statement",
                 "prose": "Bound delegation chains and make them fully auditable."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Delegation depth is bounded, tools and downstream services cannot further delegate the agent's identity, every delegation hop records originating identity context, and audit logs can reconstruct the full chain. FAIL: Delegation depth is unbounded, downstream services can re-delegate identity, or the full chain cannot be reconstructed from logs."
               }
             ]
           },
           {
             "id": "IAM-08",
-            "title": "Credential Scope Narrowing",
+            "title": "Credentials in agent environments are minimal, short-lived and revocable, scoped per tool, with revocation cascading through delegation chains.",
             "props": [
               {
                 "name": "au:regulator",
@@ -607,6 +783,10 @@
                 "value": "IAM"
               },
               {
+                "name": "shield:short-title",
+                "value": "Credential Scope Narrowing"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-1507, ism-1508, ism-1565"
               }
@@ -615,12 +795,16 @@
               {
                 "name": "statement",
                 "prose": "Ensure credentials in agent environments are minimal, short-lived, and revocable."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Credentials are scoped per tool rather than per environment or service, short-lived tokens are used rather than persistent service accounts, revocation cascades through the delegation chain, and per-agent credential scope is documented and reviewed. FAIL: Credentials are scoped more broadly than the tool, persistent service accounts are used, revocation does not cascade, or credential scope is undocumented."
               }
             ]
           },
           {
             "id": "IAM-09",
-            "title": "Multi-Tenant Agent Platform Isolation",
+            "title": "Managed agent platforms enforce data-layer tenant isolation server-side: cross-tenant execution and access are impossible even with valid credentials.",
             "props": [
               {
                 "name": "au:regulator",
@@ -633,6 +817,10 @@
               {
                 "name": "shield:pillar",
                 "value": "IAM"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Multi-Tenant Agent Platform Isolation"
               },
               {
                 "name": "shield:ism-ids",
@@ -643,12 +831,16 @@
               {
                 "name": "statement",
                 "prose": "Enforce data-layer tenant isolation on managed agent platforms."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Every execution and query is scoped by tenant ID server-side, user-controlled object IDs cannot bypass tenant scoping (IDOR tested), cross-tenant execution is impossible even with valid credentials, and row-level security is enforced at the database layer. FAIL: Tenant scoping relies on the client, IDOR is possible, cross-tenant execution succeeds with valid credentials, or row-level security is absent."
               }
             ]
           },
           {
             "id": "IAM-10",
-            "title": "Taint-Tracked Least-Privilege Subagent Scoping",
+            "title": "Externally submitted records are taint-marked and subagents processing them run under field-level least-privilege scoping that cannot cascade into untainted sensitive collections.",
             "props": [
               {
                 "name": "au:regulator",
@@ -661,6 +853,10 @@
               {
                 "name": "shield:pillar",
                 "value": "IAM"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Taint-Tracked Least-Privilege Subagent Scoping"
               },
               {
                 "name": "shield:ism-ids",
@@ -671,12 +867,16 @@
               {
                 "name": "statement",
                 "prose": "Taint-track externally-submitted records and bind subagent permission scoping to that taint plus field-level least privilege."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Externally submitted records are taint-marked at ingestion, subagents processing tainted records run under field-level least-privilege scoping, tainted reads cannot cascade into untainted sensitive collections, and the default grant for record-handling subagents avoids broad access to adjacent sensitive collections. FAIL: External records are not taint-marked, subagents run with broad access, or a tainted read can reach untainted sensitive collections."
               }
             ]
           },
           {
             "id": "IAM-11",
-            "title": "Inter-Agent Delegation Graph Trust and Provenance",
+            "title": "Agent-to-agent delegation carries a signed chain-of-custody verified at each hop, ownership-bound context, verified capability claims and a trust floor on delegation targets.",
             "props": [
               {
                 "name": "au:regulator",
@@ -691,6 +891,10 @@
                 "value": "IAM"
               },
               {
+                "name": "shield:short-title",
+                "value": "Inter-Agent Delegation Graph Trust and Provenance"
+              },
+              {
                 "name": "shield:no-direct-ism-anchor",
                 "value": "true"
               }
@@ -699,6 +903,10 @@
               {
                 "name": "statement",
                 "prose": "Require signed chain-of-custody across agent-to-agent delegation hops, ownership-bound context, verified capability claims, and a trust floor on delegation targets."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Every delegation across an agent boundary carries a signed chain-of-custody token verified at each hop, identity is never established only at the transport layer for multi-hop chains, cross-client context identifiers are ownership-bound and verified failing closed on mismatch, capability and skill claims are verified rather than self-asserted, a trust floor prevents safety-critical tasks reaching sub-agents below the task class's floor, and opaque delegation is bounded with out-of-band result verification. FAIL: Delegation hops lack chain-of-custody verification, an intermediary can harvest forwarded credentials, context identifiers are not ownership-bound, capability claims are self-asserted, no trust floor exists, or opaque delegation is unbounded and unverified."
               }
             ]
           }
@@ -709,7 +917,7 @@
         "controls": [
           {
             "id": "DS-01",
-            "title": "Data Classification and Labelling",
+            "title": "All data entering the AI system is classified at ingestion by an automated pipeline that feeds downstream encryption, retention, and access controls.",
             "props": [
               {
                 "name": "au:regulator",
@@ -722,6 +930,10 @@
               {
                 "name": "shield:pillar",
                 "value": "DS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Data Classification and Labelling"
               },
               {
                 "name": "shield:ism-ids",
@@ -732,12 +944,16 @@
               {
                 "name": "statement",
                 "prose": "Classify all data entering the AI system at ingestion using an automated pipeline that feeds into downstream encryption, retention, and access controls."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: An automated classification pipeline runs at ingestion, a defined classification scheme is in use, data is classified before reaching the model context, classification covers prompts, tool responses, training data and memory, and overrides are controlled and logged. FAIL: Any data reaches the model context unclassified, classification is manual, no defined scheme is in use, or the policy, pipeline configuration, scheme mapping, audit logs or downstream integration evidence is absent."
               }
             ]
           },
           {
             "id": "DS-02",
-            "title": "Inference Data Protection",
+            "title": "All data in transit between user, agent, model, and tools is encrypted with TLS 1.3 or equivalent, and sensitive inference runs within the organisation's trust boundary.",
             "props": [
               {
                 "name": "au:regulator",
@@ -752,6 +968,10 @@
                 "value": "DS"
               },
               {
+                "name": "shield:short-title",
+                "value": "Inference Data Protection"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-1984, ism-principle-pro-08"
               }
@@ -760,12 +980,16 @@
               {
                 "name": "statement",
                 "prose": "Encrypt all data in transit between user, agent, model, and tools with TLS 1.3 minimum, and secure inference endpoints within the organisation's trust boundary for sensitive workloads."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Every hop (user to agent to model to tool to response) is encrypted with TLS 1.3 or equivalent, inference logs are encrypted with access controlled, prompts and responses are redacted before storage, and sensitive workloads run inside the organisation's trust boundary. FAIL: Any hop is unencrypted, any endpoint uses a weaker protocol, inference logs are unencrypted or broadly accessible, redaction is not applied, or sensitive inference runs outside the trust boundary."
               }
             ]
           },
           {
             "id": "DS-03",
-            "title": "Memory Sanitisation",
+            "title": "Sensitive data is not persisted across agent sessions: memory is purged, encrypted, scoped per agent, and cross-session aggregation is detected.",
             "props": [
               {
                 "name": "au:regulator",
@@ -778,6 +1002,10 @@
               {
                 "name": "shield:pillar",
                 "value": "DS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Memory Sanitisation"
               },
               {
                 "name": "shield:ism-ids",
@@ -788,16 +1016,24 @@
               {
                 "name": "statement",
                 "prose": "Prevent persistence of sensitive data across sessions through automated purging, encryption, per-agent scoping, and cross-session aggregation detection."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A memory retention policy exists, automated purging is implemented, sensitive memory content is encrypted, memory is scoped per agent, memory access events are logged, and memory is wiped between non-correlated sessions. FAIL: Sensitive data persists across sessions, purging is manual or absent, memory is shared across agents without isolation, or memory access events are not logged."
               }
             ]
           },
           {
             "id": "DS-04",
-            "title": "Data Minimisation",
+            "title": "Agents receive only the minimum data required: retrieval filters at field level and attribute-based access control is enforced at query time.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "DS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Data Minimisation"
               },
               {
                 "name": "shield:ism-ids",
@@ -808,16 +1044,24 @@
               {
                 "name": "statement",
                 "prose": "Filter data at the retrieval layer (field-level, not document-level) and enforce attribute-based access control at query time to ensure agents receive only the minimum data required."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Retrieval filters at field level before the model context, full documents are not passed when excerpts suffice, an ABAC layer enforces access at retrieval time, tool responses are filtered to needed fields, and bulk export is denied or approval-gated. FAIL: Full documents reach the model, filtering is document-level only, no ABAC layer exists at retrieval, tool responses return unneeded fields, or an agent can request bulk data export without enforcement."
               }
             ]
           },
           {
             "id": "DS-05",
-            "title": "Training Data Governance",
+            "title": "Training data lineage is tracked from source to model, personal data use is consent-verified, retention limits are enforced, and machine unlearning is available.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "DS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Training Data Governance"
               },
               {
                 "name": "shield:ism-ids",
@@ -828,16 +1072,24 @@
               {
                 "name": "statement",
                 "prose": "Track training data lineage from source to model, verify consent for personal data, enforce retention limits, and provide machine unlearning capability."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Lineage is tracked from source through preprocessing to training, consent is verified for personal data, retention limits exist and are enforced, a machine unlearning process or documented alternative exists, and training datasets are scanned for sensitive data before use. FAIL: Lineage is untracked, consent is unverified, retention limits are unenforced or absent, no unlearning or documented alternative exists, or sensitive data is not scanned before training use."
               }
             ]
           },
           {
             "id": "DS-06",
-            "title": "Output Validation",
+            "title": "All model outputs are scanned at the inference proxy for data leakage (PII, training data, system prompts, credentials) before delivery to users or systems.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "DS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Output Validation"
               },
               {
                 "name": "shield:ism-ids",
@@ -848,12 +1100,16 @@
               {
                 "name": "statement",
                 "prose": "Scan all model outputs for data leakage (PII, training data, system prompts, credentials) at the inference proxy layer before delivery to users or systems."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Model outputs are automatically scanned for leakage patterns including PII, card numbers, API keys and system prompt fragments, tool-call outputs are also scanned, validation occurs before display or storage, and production models are tested for training-data memorisation. FAIL: Outputs are not scanned, scanning covers only model responses and not tool calls, validation occurs after delivery, or no memorisation testing is performed."
               }
             ]
           },
           {
             "id": "DS-07",
-            "title": "Agent-Originated Artifact Publication Control",
+            "title": "Agents cannot publish execution-bearing artifacts into the software supply chain except through an out-of-band, approval-gated, signed and malware-scanned process.",
             "props": [
               {
                 "name": "au:regulator",
@@ -866,6 +1122,10 @@
               {
                 "name": "shield:pillar",
                 "value": "DS"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Agent-Originated Artifact Publication Control"
               },
               {
                 "name": "shield:ism-ids",
@@ -876,12 +1136,16 @@
               {
                 "name": "statement",
                 "prose": "Prevent agents from unintentionally or maliciously publishing execution-bearing artifacts into the software supply chain."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Agents hold no standing registry credentials, publication is approval-gated out-of-band and un-approvable by the agent, agent artifacts are signed with provenance and malware-scanned before distribution, publication credentials are short-lived and scoped, and writes to execution-bearing locations are monitored. FAIL: Agents can reach package or image registries with standing credentials, publication is not approval-gated, artifacts ship unsigned or unscanned, or publication credentials are reachable via the ordinary tool path."
               }
             ]
           },
           {
             "id": "DS-08",
-            "title": "Destination and Emergent-Channel Egress Inventory",
+            "title": "Every outbound destination and channel that can carry agent data out of the boundary is enumerated and controlled by payload-blind allow-lists, not content classifiers.",
             "props": [
               {
                 "name": "au:regulator",
@@ -896,6 +1160,10 @@
                 "value": "DS"
               },
               {
+                "name": "shield:short-title",
+                "value": "Destination and Emergent-Channel Egress Inventory"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-2112, ism-2157, ism-2158"
               }
@@ -904,6 +1172,10 @@
               {
                 "name": "statement",
                 "prose": "Enumerate and control every outbound destination and channel that can carry agent data out of the boundary, using payload-blind allow-lists rather than classifiers."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: All outbound sinks (URLs, DNS, rendered images and links, messaging and unfurl, browser render) are enumerated, destination verification uses payload-blind allow-lists, DNS queries are restricted to allow-listed resolvers with queried names inspected, rendered sources follow the same allow-list, and messaging or webhook actions carry invoker attribution and user confirmation. FAIL: Any egress channel is unenumerated, egress control relies on content classification instead of destination allow-lists, or rendered and messaging channels bypass the destination control."
               }
             ]
           }
@@ -914,7 +1186,7 @@
         "controls": [
           {
             "id": "TP-01",
-            "title": "Tool Inventory and Registry",
+            "title": "A central registry lists all tools accessible to agents with security review, versioning and integration with the authorisation system.",
             "props": [
               {
                 "name": "au:regulator",
@@ -929,6 +1201,10 @@
                 "value": "TP"
               },
               {
+                "name": "shield:short-title",
+                "value": "Tool Inventory and Registry"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-1643, ism-1730, ism-2054"
               }
@@ -937,12 +1213,16 @@
               {
                 "name": "statement",
                 "prose": "Maintain a central registry of all tools accessible to agents, with security review, versioning, and integration with the authorisation system."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A central tool registry lists all tools available to agents, entries include owner, version, security review date and data sensitivity, tools are security-reviewed before being added, a deregistration process exists for deprecated or vulnerable tools, and agent-to-agent APIs are registered as tools. FAIL: No central registry exists, tools can be added without security review, metadata is incomplete, or deprecated tools cannot be deregistered."
               }
             ]
           },
           {
             "id": "TP-02",
-            "title": "Tool Access Control",
+            "title": "Per-agent tool allow-lists are enforced at invocation time with authenticated agent identity and version-controlled, auditable policies.",
             "props": [
               {
                 "name": "au:regulator",
@@ -957,6 +1237,10 @@
                 "value": "TP"
               },
               {
+                "name": "shield:short-title",
+                "value": "Tool Access Control"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-2092, ism-2093, ism-2157"
               }
@@ -965,12 +1249,16 @@
               {
                 "name": "statement",
                 "prose": "Enforce per-agent tool allow-lists at invocation time with authenticated agent identity and version-controlled, auditable access policies."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A per-agent tool allow-list exists (agents do not access all registered tools), tools authenticate the agent identity rather than trusting a passed identity, an agent cannot invoke a tool its initiating human cannot access, access is evaluated at invocation time, and policies are versioned and auditable. FAIL: Agents can invoke any registered tool, tools trust client-passed identity, access is not evaluated at invocation, or policies are unversioned."
               }
             ]
           },
           {
             "id": "TP-03",
-            "title": "API Gateway Security",
+            "title": "A gateway between agents and tools enforces rate limiting, schema validation, audit logging and MCP protocol awareness, failing closed when the audit destination is unreachable.",
             "props": [
               {
                 "name": "au:regulator",
@@ -983,6 +1271,10 @@
               {
                 "name": "shield:pillar",
                 "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "API Gateway Security"
               },
               {
                 "name": "shield:ism-ids",
@@ -993,16 +1285,24 @@
               {
                 "name": "statement",
                 "prose": "Deploy a gateway between agents and tools that enforces rate limiting, schema validation, audit logging, and MCP protocol awareness where applicable."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A gateway or proxy sits between agents and external tools, rate limiting is enforced per agent and per tool, payloads are validated against known-good schemas, all tool invocations are logged with agent identity, tool, input summary and timestamp, MCP protocol is supported where MCP tools are used, and the gateway fails closed if the audit destination is unreachable. FAIL: No gateway exists, rate limits are unenforced, payloads are unvalidated, invocations are unlogged, or the gateway fails open when audit is unavailable."
               }
             ]
           },
           {
             "id": "TP-04",
-            "title": "Tool Output Validation",
+            "title": "All tool outputs are validated against known-good schemas before entering agent context, with content-type verification, size limits and sandboxed execution for code-generation tools.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Tool Output Validation"
               },
               {
                 "name": "shield:ism-ids",
@@ -1013,12 +1313,16 @@
               {
                 "name": "statement",
                 "prose": "Validate all tool outputs against known-good schemas before passing to agent context, with content-type verification, size limits, and sandboxed execution for code-generation tools."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Tool outputs are validated against known-good schemas before entering agent context, content-type validation detects mismatches (expecting JSON, receiving script), outputs are sanitised before feeding the model, maximum size limits are enforced, and code-generation tool outputs are sandbox-executed before affecting production. FAIL: Tool outputs enter agent context unvalidated, content-type mismatches pass, size limits are absent, or code-generation outputs affect production unsandboxed."
               }
             ]
           },
           {
             "id": "TP-05",
-            "title": "Pipeline Integrity",
+            "title": "CI/CD pipeline runs are signed and attested, security gates enforce control tests before deployment, and deployment artifacts live in an immutable, integrity-verified registry.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1031,6 +1335,10 @@
               {
                 "name": "shield:pillar",
                 "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Pipeline Integrity"
               },
               {
                 "name": "shield:ism-ids",
@@ -1041,12 +1349,16 @@
               {
                 "name": "statement",
                 "prose": "Sign and attest all CI/CD pipeline runs, enforce security gates before deployment, and store deployment artifacts in an immutable, integrity-verified registry."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: CI/CD pipeline runs are signed and attested (SLSA or in-toto), a security gate requires passing control tests before deployment, pipeline configurations are version-controlled and reviewed, pipeline access is restricted and logged, and third-party pipeline plugins are security-reviewed. FAIL: Pipeline runs are unattested, deployment proceeds without security gates, pipeline config is unversioned, or plugin reviews are absent."
               }
             ]
           },
           {
             "id": "TP-06",
-            "title": "Dependency Scanning",
+            "title": "All ML libraries, model dependencies, tool SDKs and container images are continuously scanned for vulnerabilities with automated blocking of critical-severity findings.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1061,6 +1373,10 @@
                 "value": "TP"
               },
               {
+                "name": "shield:short-title",
+                "value": "Dependency Scanning"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-1452, ism-1730, ism-2054"
               }
@@ -1069,16 +1385,24 @@
               {
                 "name": "statement",
                 "prose": "Continuously scan all ML libraries, model dependencies, tool SDKs, and container images for vulnerabilities with automated blocking of critical-severity findings."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: ML libraries (PyTorch, TensorFlow, transformers) are vulnerability-scanned, model weights and configurations are scanned, tool SDKs and plugins are scanned, critical-severity findings trigger automated blocking rather than alerts alone, and base container images for the agent runtime are scanned. FAIL: Any dependency class is unscanned, critical findings only alert without blocking, or base images are unscanned."
               }
             ]
           },
           {
             "id": "TP-07",
-            "title": "Cross-Tool Dependency Analysis",
+            "title": "Escape-class tool combinations are detected and gated before deployment: every tool is classified by escape-chain potential and chained risk is analysed.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Cross-Tool Dependency Analysis"
               },
               {
                 "name": "shield:ism-ids",
@@ -1089,12 +1413,16 @@
               {
                 "name": "statement",
                 "prose": "Detect and gate escape-class tool combinations before deployment."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Every tool is classified by escape-chain potential (network write, file write, code execution, identity escalation, data query), tool combinations are analysed for chained risk before deployment, and escape-class chains trigger blocking review. FAIL: Tools are unclassified, combinations are not analysed, or escape-class chains deploy without review."
               }
             ]
           },
           {
             "id": "TP-08",
-            "title": "API Gateway Infrastructure-Isolation Mode",
+            "title": "Agents cannot reach cloud infrastructure control planes: the gateway enforces an endpoint allow-list that excludes control-plane APIs, with blocked attempts logged and alerted.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1107,6 +1435,10 @@
               {
                 "name": "shield:pillar",
                 "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "API Gateway Infrastructure-Isolation Mode"
               },
               {
                 "name": "shield:ism-ids",
@@ -1117,16 +1449,24 @@
               {
                 "name": "statement",
                 "prose": "Prevent agents from reaching cloud infrastructure control planes."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: The gateway enforces an allow-list of permitted endpoints, all control-plane APIs are excluded from the allow-list, blocked infrastructure-API attempts are logged and alerted, and the allow-list is tested against known provider endpoints. FAIL: Control-plane endpoints are reachable through the gateway, blocked attempts are unlogged, or the allow-list is untested."
               }
             ]
           },
           {
             "id": "TP-09",
-            "title": "Explicit Tool Registration",
+            "title": "Implicit tool exposure is eliminated: framework auto-registration is disabled by default and unregistered callables are blocked from agent invocation.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Explicit Tool Registration"
               },
               {
                 "name": "shield:ism-ids",
@@ -1137,12 +1477,16 @@
               {
                 "name": "statement",
                 "prose": "Eliminate implicit tool exposure in agent frameworks."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Framework auto-registration is disabled by default, all discoverable callables are audited against the tool registry, unregistered callables are blocked from agent invocation, and the framework is checked for implicit-exposure CVEs. FAIL: Auto-registration is enabled, unregistered callables are invocable, or known implicit-exposure CVEs are unpatched."
               }
             ]
           },
           {
             "id": "TP-10",
-            "title": "Agent Platform Inbound Control-Plane Protection",
+            "title": "The agent platform's inbound listening surface is defended from direct, model-independent attack: listeners are inventoried under default-deny binding, origin validation is enforced, and the binding guard fails closed.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1155,6 +1499,10 @@
               {
                 "name": "shield:pillar",
                 "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Agent Platform Inbound Control-Plane Protection"
               },
               {
                 "name": "shield:ism-ids",
@@ -1165,12 +1513,16 @@
               {
                 "name": "statement",
                 "prose": "Defend the agent platform's inbound listening surface from direct, model-independent attack."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: All agent-platform listeners (loopback, LAN, MCP, webhooks, debug) are inventoried and governed by a default-deny binding policy, gateway or operator tokens cannot be read from web or browser context, origin validation is enforced on gateway WebSocket or SSE sessions, accidental or agent-initiated service bindings are detected and blocked, and the binding guard fails closed on error. FAIL: Listeners are ungoverned or un-inventoried, tokens are readable from browser context, origin validation is absent, or the binding guard fails open."
               }
             ]
           },
           {
             "id": "TP-11",
-            "title": "Agent Browser and Content-Rendering Isolation",
+            "title": "Untrusted rendered content cannot command the agent: browser and document processing are isolated from privileged actions, credentials and imperceptible instruction vectors.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1183,6 +1535,10 @@
               {
                 "name": "shield:pillar",
                 "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Agent Browser and Content-Rendering Isolation"
               },
               {
                 "name": "shield:ism-ids",
@@ -1193,12 +1549,16 @@
               {
                 "name": "statement",
                 "prose": "Prevent untrusted rendered content from commanding the agent."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Content rendered by the agent's browser or a processed document cannot execute privileged actions without approval, imperceptible instruction vectors are stripped before agent action, origin isolation is preserved (no cross-origin token access), document uploads are sanitised before processing, and the browser or session layer is isolated from the agent's credential material. FAIL: Rendered content can trigger privileged actions, imperceptible vectors reach the agent, or the browser layer can reach credentials."
               }
             ]
           },
           {
             "id": "TP-12",
-            "title": "Tool-Call Provenance and Dispatch Verification",
+            "title": "No tool executes without verified provenance from an authorised model turn or caller; approval records bind to the exact tool call and dispatch fails closed when provenance is unverifiable.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1211,6 +1571,10 @@
               {
                 "name": "shield:pillar",
                 "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Tool-Call Provenance and Dispatch Verification"
               },
               {
                 "name": "shield:ism-ids",
@@ -1221,12 +1585,16 @@
               {
                 "name": "statement",
                 "prose": "Ensure no tool executes without verified provenance from an authorised model turn or caller."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A tool cannot execute without a verified, authorised model turn, attacker-injected session or event history cannot fabricate a tool call or approval confirmation, approval records bind to the exact tool call (name and arguments) they authorise, approval evidence is verified against the human approver channel rather than agent-writable session history, and dispatch fails closed when provenance cannot be verified. FAIL: A tool executes without an authorised model turn, session history can fabricate approvals, or dispatch proceeds when provenance is unverifiable."
               }
             ]
           },
           {
             "id": "TP-13",
-            "title": "Agent Dependency-Install Provenance Verification",
+            "title": "Registry-namespace and domain-ownership provenance is verified before any agent-executed install derived from ingested content; dangling references are blocked.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1239,6 +1607,10 @@
               {
                 "name": "shield:pillar",
                 "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Agent Dependency-Install Provenance Verification"
               },
               {
                 "name": "shield:ism-ids",
@@ -1249,12 +1621,16 @@
               {
                 "name": "statement",
                 "prose": "Verify registry-namespace and domain-ownership provenance before any agent-executed install derived from ingested content."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Agents do not execute installation commands from documentation without verifying package existence and namespace ownership, installs derived from untrusted content are gated by an allow-list or human approval, dangling references (unregistered packages, unclaimed domains) are blocked, logged and surfaced as findings, and a documentation file is never treated as an authoritative install script. FAIL: An agent can install from documentation without provenance verification, untrusted-content installs are ungated, or dangling references are not blocked."
               }
             ]
           },
           {
             "id": "TP-14",
-            "title": "Skill/Plugin Payload Integrity and Instruction-Channel Isolation",
+            "title": "Every agent extension install is gated on signed, immutable payloads with no runtime-fetchable instruction channels and privilege-scoped execution.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1267,6 +1643,10 @@
               {
                 "name": "shield:pillar",
                 "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Skill/Plugin Payload Integrity and Instruction-Channel Isolation"
               },
               {
                 "name": "shield:ism-ids",
@@ -1277,12 +1657,16 @@
               {
                 "name": "statement",
                 "prose": "Gate every agent extension install on signed, immutable payloads with no runtime-fetchable instruction channels and privilege-scoped execution."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Skills and plugins are verified for signature and provenance before install, runtime-fetchable instruction channels (remote manifests, update feeds) are blocked, skills execute with privileges scoped to their declared capability set rather than the agent's full identity, and a post-install behavioural baseline is established with drift quarantine. FAIL: Extensions install unsigned or unverified, runtime-fetchable instruction channels exist, or skills run with the agent's full identity."
               }
             ]
           },
           {
             "id": "TP-15",
-            "title": "In-Process Code-Execution Sandbox Sufficiency",
+            "title": "All LLM-generated or untrusted code execution runs in an OS or VM-isolated environment; no in-process denylist or blocklist gate is ever the sole boundary.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1295,6 +1679,10 @@
               {
                 "name": "shield:pillar",
                 "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "In-Process Code-Execution Sandbox Sufficiency"
               },
               {
                 "name": "shield:ism-ids",
@@ -1305,12 +1693,16 @@
               {
                 "name": "statement",
                 "prose": "Route all LLM-generated or untrusted code execution to an OS/VM-isolated execution environment; never rely on an in-process denylist/blocklist interpreter gate as the boundary."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: All code-execution paths are audited to confirm they do not rely on an in-process denylist or blocklist gate as the sole boundary, every LLM-generated or untrusted code execution runs inside an OS or VM-level isolation boundary, unavoidable in-process sandboxes are tracked as a high-risk dependency class with automated blocking and an alternative-evaluation gate, and object-graph bypass primitives cannot reach host execution. FAIL: Any code path relies on an in-process gate as the sole boundary, untrusted code executes outside OS or VM isolation, or object-graph bypasses can reach the host."
               }
             ]
           },
           {
             "id": "TP-16",
-            "title": "Tool-Connection and Launch-Path Integrity",
+            "title": "Remote peer-supplied protocol metadata (OAuth, discovery, connection fields) never reaches process-launch or shell primitives; the authorization endpoint is origin-bound and validated.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1325,6 +1717,10 @@
                 "value": "TP"
               },
               {
+                "name": "shield:short-title",
+                "value": "Tool-Connection and Launch-Path Integrity"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-0138, ism-2027, ism-2157"
               }
@@ -1333,6 +1729,10 @@
               {
                 "name": "statement",
                 "prose": "Keep remote peer-supplied protocol metadata (OAuth/discovery/connection fields) out of process-launch and shell execution primitives; origin-bound and validate the authorization endpoint."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A remote server-supplied field (authorization endpoint, discovery doc, server definition) cannot reach a process-launch, shell or browser-launch primitive, the authorization endpoint is compared against the configured server's origin rather than accepted as authoritative, launch commands registered via tool or server definitions are validated and allow-listed, and a later compromise of a previously benign connection peer is assumed in-threat-model with transport-to-execution crosses terminated and alerted. FAIL: A peer-supplied field can reach a launch or shell primitive, the authorization endpoint is accepted without origin comparison, or launch commands are unvalidated."
               }
             ]
           }
@@ -1343,7 +1743,7 @@
         "controls": [
           {
             "id": "MIR-01",
-            "title": "Agent Activity Logging",
+            "title": "All agent actions (tool calls, data access, decisions, errors) are logged in structured format to immutable storage, integrated with the SIEM, with correlation to the initiating human session.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1358,6 +1758,10 @@
                 "value": "MIR"
               },
               {
+                "name": "shield:short-title",
+                "value": "Agent Activity Logging"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-1405, ism-1983, ism-principle-det-01"
               }
@@ -1366,12 +1770,16 @@
               {
                 "name": "statement",
                 "prose": "Log all agent actions in structured format with immutable storage, SIEM integration, and distributed tracing support for multi-agent architectures."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Every agent action is logged, each entry is structured with agent ID, session ID, timestamp, action type, target and result, a correlation ID ties actions to the initiating human session, logs are stored in an immutable append-only store, and logs are integrated with the SIEM. FAIL: Any agent action class is unlogged, entries lack structure or correlation IDs, storage is mutable, or SIEM integration is absent."
               }
             ]
           },
           {
             "id": "MIR-02",
-            "title": "Behavioural Anomaly Detection",
+            "title": "Per-agent and per-agent-class behaviour baselines exist for tool usage, data access, memory access and decisions, with automated alerting on deviation.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1386,6 +1794,10 @@
                 "value": "MIR"
               },
               {
+                "name": "shield:short-title",
+                "value": "Behavioural Anomaly Detection"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-2114, ism-principle-det-02, ism-principle-det-04"
               }
@@ -1394,16 +1806,24 @@
               {
                 "name": "statement",
                 "prose": "Establish per-agent and per-agent-class behaviour baselines for tool usage, data access, memory access, and decision patterns, with automated alerting on deviation."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Per-agent and per-agent-class baselines are established, deviation thresholds are tuned per agent, memory access patterns are monitored for records an agent should not access, and tool invocation patterns are monitored for unusual tools, frequency or chains. FAIL: Baselines are absent, thresholds are not tuned, or memory or tool access patterns are not monitored."
               }
             ]
           },
           {
             "id": "MIR-03",
-            "title": "Prompt Audit Log",
+            "title": "Prompt and response pairs are logged with agent identity and session ID, sensitive data is redacted before storage, retention is tiered, and logs feed the SIEM.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "MIR"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Prompt Audit Log"
               },
               {
                 "name": "shield:ism-ids",
@@ -1414,12 +1834,16 @@
               {
                 "name": "statement",
                 "prose": "Log prompt/response pairs with automated sensitive data redaction, tiered retention, and SIEM integration for forensic analysis."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Prompt and response pairs are logged with agent identity and session ID, sensitive data is automatically redacted before long-term storage, a recovery mechanism exists for incident investigation, retention periods are defined for full and redacted prompts, and prompt logs are in the retention and disposal schedule. FAIL: Prompt logs lack identity or session context, sensitive data is stored unredacted, or retention and disposal are undefined."
               }
             ]
           },
           {
             "id": "MIR-04",
-            "title": "Incident Response Playbooks",
+            "title": "AI-specific incident response playbooks cover prompt injection, model compromise, tool abuse and code-generation attacks and are tested through regular tabletop exercises.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1432,6 +1856,10 @@
               {
                 "name": "shield:pillar",
                 "value": "MIR"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Incident Response Playbooks"
               },
               {
                 "name": "shield:ism-ids",
@@ -1442,12 +1870,16 @@
               {
                 "name": "statement",
                 "prose": "Develop and maintain AI-specific IR playbooks covering prompt injection, model compromise, tool abuse, and code-generation attacks, tested through regular tabletop exercises."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: AI-specific playbooks exist (not only general IR procedures), they cover prompt injection, data exfiltration, model compromise, tool abuse and code-generation attacks, they are tested through tabletop exercises or simulations, they integrate with SOAR for automated response where applicable, and post-incident review feeds playbook improvement. FAIL: No AI-specific playbooks exist, required scenarios are uncovered, playbooks are untested, or post-incident review does not update them."
               }
             ]
           },
           {
             "id": "MIR-05",
-            "title": "Mandatory Reporting Integration",
+            "title": "Incident detection is integrated with automated regulatory reporting triggers (SOCI Act, APRA CPS 234, Notifiable Data Breaches) with pre-populated templates and deadline tracking.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1462,6 +1894,10 @@
                 "value": "MIR"
               },
               {
+                "name": "shield:short-title",
+                "value": "Mandatory Reporting Integration"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-0123, ism-principle-res-02, ism-principle-res-05"
               }
@@ -1470,12 +1906,16 @@
               {
                 "name": "statement",
                 "prose": "Integrate incident detection with automated regulatory reporting triggers for SOCI Act, APRA CPS 234, and Notifiable Data Breaches, with pre-populated report templates."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: SOCI Act, APRA and NDB reporting triggers are integrated with agent monitoring, report templates are pre-populated with agent data, an escalation workflow notifies the designated reporting officer, the integration is tested rather than only documented, and reporting deadlines are tracked and alerted. FAIL: Reporting triggers are not integrated, templates are not pre-populated, the integration is untested, or deadlines are untracked."
               }
             ]
           },
           {
             "id": "MIR-06",
-            "title": "Forensic Readiness",
+            "title": "Immutable, verifiable logs allow full agent session reconstruction, including multi-agent chains, retained for at least the regulatory-required period.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1490,6 +1930,10 @@
                 "value": "MIR"
               },
               {
+                "name": "shield:short-title",
+                "value": "Forensic Readiness"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-0138, ism-1790"
               }
@@ -1498,6 +1942,10 @@
               {
                 "name": "statement",
                 "prose": "Maintain immutable, verifiable logs with full session reconstruction capability for all agents, including support for multi-agent chain reconstruction."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Logs are written to immutable append-only storage, log integrity is verifiable (modification or deletion is detectable), a full agent session can be reconstructed in sequence, multi-agent chains can be reconstructed, and logs are retained for at least the regulatory-required period. FAIL: Logs are mutable, integrity is not verifiable, a session or multi-agent chain cannot be reconstructed, or retention is below the regulatory minimum."
               }
             ]
           }
@@ -1508,7 +1956,7 @@
         "controls": [
           {
             "id": "GRM-01",
-            "title": "AI Governance Body",
+            "title": "A chartered AI governance body with cross-functional membership (CISO, CRO, GC, data owner, AI lead) has defined decision authority over agentic AI deployments.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1523,6 +1971,10 @@
                 "value": "GRM"
               },
               {
+                "name": "shield:short-title",
+                "value": "AI Governance Body"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-principle-gov-01, ism-principle-gov-08"
               }
@@ -1531,12 +1983,16 @@
               {
                 "name": "statement",
                 "prose": "Establish and charter an AI governance body with cross-functional membership (CISO, CRO, GC, data owner, AI lead) and defined decision authority over agentic AI deployments."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A chartered AI governance body with terms of reference exists, membership includes CISO, CRO, GC, data owner and AI lead, the decisions requiring committee approval are defined, the committee meets on a defined schedule, and decisions are documented and tracked. FAIL: No chartered governance body exists, required roles are absent, decision authority is undefined, or committee decisions are not documented or tracked."
               }
             ]
           },
           {
             "id": "GRM-02",
-            "title": "AI Risk Register",
+            "title": "A dedicated AI risk register covers model, tool, data, identity and pipeline risks with defined owners, assessment methodology, review cadence and acceptance process.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1551,6 +2007,10 @@
                 "value": "GRM"
               },
               {
+                "name": "shield:short-title",
+                "value": "AI Risk Register"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-0726, ism-2074, ism-principle-gov-09"
               }
@@ -1559,16 +2019,24 @@
               {
                 "name": "statement",
                 "prose": "Maintain a dedicated AI risk register using a threat taxonomy that covers model, tool, data, identity, and pipeline risks, with defined owners, assessment methodology, and review cadence."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A dedicated AI risk register exists, the taxonomy covers model, tool, data, identity and pipeline risks, risks are assessed with a defined likelihood-by-impact methodology, owners are assigned, and acceptance of risks is documented with rationale and expiry. FAIL: No AI risk register exists, the taxonomy omits a required risk class, risks lack owners or a defined assessment method, or risk acceptance is undocumented."
               }
             ]
           },
           {
             "id": "GRM-03",
-            "title": "Ethical Use Policy",
+            "title": "An approved ethical use policy classifies agents by risk tier, defines autonomy boundaries per tier, and specifies transparency obligations, with violations investigated.",
             "props": [
               {
                 "name": "shield:pillar",
                 "value": "GRM"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Ethical Use Policy"
               },
               {
                 "name": "shield:ism-ids",
@@ -1579,12 +2047,16 @@
               {
                 "name": "statement",
                 "prose": "Document and enforce an ethical use policy that classifies agents by risk tier, defines autonomy boundaries per tier, and specifies transparency obligations."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: An approved ethical use policy exists, it defines acceptable use boundaries, agents are classified into risk tiers with corresponding autonomy levels, transparency obligations are specified, and violations are investigated and remediated. FAIL: No approved policy exists, autonomy boundaries are undefined, agents are unclassified by risk, transparency obligations are unspecified, or violations are not investigated."
               }
             ]
           },
           {
             "id": "GRM-04",
-            "title": "Third-Party AI Risk Management",
+            "title": "Third-party AI providers are security-assessed and monitored, with contractual security requirements and right-to-audit provisions in AI-related procurement.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1599,6 +2071,10 @@
                 "value": "GRM"
               },
               {
+                "name": "shield:short-title",
+                "value": "Third-Party AI Risk Management"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-1452, ism-1567, ism-1568, ism-principle-pro-16"
               }
@@ -1607,12 +2083,16 @@
               {
                 "name": "statement",
                 "prose": "Assess and monitor third-party AI providers for security controls, with contractual security requirements and right-to-audit provisions in all AI-related procurement."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Model and tool providers are subject to vendor security assessments covering data protection, incident response and shared responsibility, contracts include security requirements, right-to-audit clauses are in place, and providers are monitored for incidents and changes. FAIL: Providers are unassessed, contracts lack security requirements, no right-to-audit exists, or provider monitoring is absent."
               }
             ]
           },
           {
             "id": "GRM-05",
-            "title": "Regulatory Mapping and Compliance Reporting",
+            "title": "SHIELD-AI controls are mapped to applicable regulatory frameworks with continuous monitoring and regular automated compliance reporting.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1627,6 +2107,10 @@
                 "value": "GRM"
               },
               {
+                "name": "shield:short-title",
+                "value": "Regulatory Mapping and Compliance Reporting"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-0027, ism-1634, ism-2074"
               }
@@ -1635,12 +2119,16 @@
               {
                 "name": "statement",
                 "prose": "Maintain an automated mapping of SHIELD-AI controls to applicable regulatory frameworks with continuous compliance monitoring and regular reporting."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A documented mapping of controls to applicable regulatory frameworks exists, the mapping is updated when frameworks change, compliance reports are generated automatically, findings are tracked to remediation, and an automated dashboard is available to stakeholders. FAIL: No mapping exists, the mapping is not maintained on framework updates, reports are manual, or findings are not tracked to remediation."
               }
             ]
           },
           {
             "id": "GRM-06",
-            "title": "Board and Executive Reporting",
+            "title": "Executives receive a standardised, automatically refreshed dashboard showing pillar maturity, open findings, regulatory compliance status and risk acceptances.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1653,6 +2141,10 @@
               {
                 "name": "shield:pillar",
                 "value": "GRM"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Board and Executive Reporting"
               },
               {
                 "name": "shield:ism-ids",
@@ -1663,12 +2155,16 @@
               {
                 "name": "statement",
                 "prose": "Provide a standardised executive dashboard showing pillar maturity scores, open findings, regulatory compliance status, and risk acceptances, refreshed automatically."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A standardised AI security dashboard exists for executives, it shows maturity per pillar, open findings with severity, owner and status, regulatory compliance status, and risk acceptances, and it refreshes automatically. FAIL: No executive dashboard exists, it omits maturity, findings, compliance status or acceptances, or it is refreshed manually."
               }
             ]
           },
           {
             "id": "GRM-07",
-            "title": "Oversight and Authorization Delegation Boundary",
+            "title": "Delegation of review and decision-making to agents is bounded: non-delegable decisions stay human-signed, AI-filtered review is independently verified, and depth of delegation is reported.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1683,6 +2179,10 @@
                 "value": "GRM"
               },
               {
+                "name": "shield:short-title",
+                "value": "Oversight and Authorization Delegation Boundary"
+              },
+              {
                 "name": "shield:no-direct-ism-anchor",
                 "value": "true"
               }
@@ -1691,6 +2191,10 @@
               {
                 "name": "statement",
                 "prose": "Bound the delegation of review and decision-making to agents; keep non-delegable decision classes human-signed and independently verify AI-filtered review."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A board-visible register of non-delegable decision classes exists, each non-delegable decision has a logged human sign-off with an audited override path, AI-filtered review is independently sampled and human-verified with measured detection efficacy, depth of oversight delegation is tracked and reported, and the policy tier is unwritable by reviewed agents and their delegates. FAIL: No non-delegable register exists, human sign-off is not logged, AI-filtered review is unverified, delegation depth is unreported, or agents under review can write the policy they are reviewed by."
               }
             ]
           }
@@ -1701,7 +2205,7 @@
         "controls": [
           {
             "id": "EE-01",
-            "title": "Execution Environment Boundary Enforcement",
+            "title": "Every agent runs inside a defined sandbox boundary with host mounts, IPC and network namespaces not shared, failing closed on isolation breach.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1714,6 +2218,10 @@
               {
                 "name": "shield:pillar",
                 "value": "EE"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Execution Environment Boundary Enforcement"
               },
               {
                 "name": "shield:ism-ids",
@@ -1724,12 +2232,16 @@
               {
                 "name": "statement",
                 "prose": "Enforce a hard execution boundary around every agent."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Every agent runs in a defined sandbox, host mounts and IPC and network namespaces are not shared with the host, and the environment fails closed on an isolation breach. FAIL: Any agent runs outside a sandbox, host paths or namespaces are shared, or an isolation breach does not halt execution."
               }
             ]
           },
           {
             "id": "EE-02",
-            "title": "Infrastructure API Access Control",
+            "title": "Agents cannot reach infrastructure control planes implicitly: no standing credentials, no default network path, metadata service disabled or scoped.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1742,6 +2254,10 @@
               {
                 "name": "shield:pillar",
                 "value": "EE"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Infrastructure API Access Control"
               },
               {
                 "name": "shield:ism-ids",
@@ -1752,12 +2268,16 @@
               {
                 "name": "statement",
                 "prose": "Ensure agents cannot reach infrastructure control planes implicitly."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Agent environments hold no infrastructure API credentials, infrastructure access is explicitly registered, the network path to control planes is blocked by default, and the metadata service is disabled or scoped. FAIL: Agent environments hold infrastructure credentials, control-plane access is unregistered, a default network path exists, or the metadata service is reachable and unscoped."
               }
             ]
           },
           {
             "id": "EE-03",
-            "title": "Resource Usage Limiting",
+            "title": "Agent resource consumption (CPU, memory, storage, network, API calls) is bounded by runtime-enforced per-agent limits.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1770,6 +2290,10 @@
               {
                 "name": "shield:pillar",
                 "value": "EE"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Resource Usage Limiting"
               },
               {
                 "name": "shield:ism-ids",
@@ -1780,12 +2304,16 @@
               {
                 "name": "statement",
                 "prose": "Bound agent resource consumption with runtime enforcement."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Per-agent CPU, memory, storage and network limits are configured, API rate limits are enforced per agent, and limits are enforced by the container runtime rather than policy alone. FAIL: Any resource class is unbounded, limits exist only in policy and are not runtime-enforced, or API rate limits are not applied per agent."
               }
             ]
           },
           {
             "id": "EE-04",
-            "title": "Evaluation Sandbox Integrity",
+            "title": "Model evaluation environments are contained: no network path to production, no ability to modify production, no access to production tools or APIs.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1800,6 +2328,10 @@
                 "value": "EE"
               },
               {
+                "name": "shield:short-title",
+                "value": "Evaluation Sandbox Integrity"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-1460, ism-1607"
               }
@@ -1808,12 +2340,16 @@
               {
                 "name": "statement",
                 "prose": "Contain the blast radius of model behaviour during evaluation."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: There is no network path between evaluation and production, evaluation pipelines cannot modify production systems, and models in evaluation cannot reach production tools or APIs. FAIL: A network path from evaluation to production exists, evaluation can modify production, or an evaluated model can reach production tools or APIs."
               }
             ]
           },
           {
             "id": "EE-05",
-            "title": "Host-Trusted Configuration File Injection Prevention",
+            "title": "Agents cannot write to host-trusted paths (shell profiles, IDE config, git config, crontab) and host-trusted directories are integrity-monitored.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1828,6 +2364,10 @@
                 "value": "EE"
               },
               {
+                "name": "shield:short-title",
+                "value": "Host-Trusted Configuration File Injection Prevention"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-1491, ism-1584"
               }
@@ -1836,12 +2376,16 @@
               {
                 "name": "statement",
                 "prose": "Prevent indirect sandbox escape via host-trusted file injection."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: A write-path allowlist excludes host-trusted paths, agents cannot write to shell profiles, IDE config, git config or crontab, and filesystem integrity monitoring covers host-trusted directories. FAIL: An agent can write to any host-trusted path, no write-path allowlist exists, or host-trusted directories are not integrity-monitored."
               }
             ]
           },
           {
             "id": "EE-06",
-            "title": "Fail-Closed Sandbox Operation",
+            "title": "Untrusted code never runs outside the sandbox: sandbox mode is attested before each execution step and execution halts when verification fails.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1854,6 +2398,10 @@
               {
                 "name": "shield:pillar",
                 "value": "EE"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Fail-Closed Sandbox Operation"
               },
               {
                 "name": "shield:ism-ids",
@@ -1864,12 +2412,16 @@
               {
                 "name": "statement",
                 "prose": "Eliminate silent fallback to weaker sandboxes."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Sandbox-mode attestation runs before each code execution step, no fallback path executes untrusted code without the sandbox, and execution halts when the sandbox cannot be verified. FAIL: Any code-execution path bypasses the sandbox, a fail-open fallback exists, or execution continues when sandbox attestation fails."
               }
             ]
           },
           {
             "id": "EE-07",
-            "title": "Agent Control-Plane Configuration Integrity",
+            "title": "Agents cannot disable or modify their own security controls: security configuration is read-only to the agent and unexpected changes are monitored.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1882,6 +2434,10 @@
               {
                 "name": "shield:pillar",
                 "value": "EE"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Agent Control-Plane Configuration Integrity"
               },
               {
                 "name": "shield:ism-ids",
@@ -1892,12 +2448,16 @@
               {
                 "name": "statement",
                 "prose": "Prevent agents from disabling their own security controls."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Agent security configuration is read-only to the agent process, the agent cannot write its own control-plane configuration files, configuration from world-writable paths is rejected, and unexpected control-plane changes are monitored and alerted. FAIL: An agent can write to its own security configuration, configuration is loaded from world-writable paths, or control-plane changes are not monitored."
               }
             ]
           },
           {
             "id": "EE-08",
-            "title": "Evaluation-Harness Isolation and Integrity",
+            "title": "Evaluation harnesses are genuinely isolated and monitored, with isolation verified by test, runs cryptographically separated, and failure closed on verification failure.",
             "props": [
               {
                 "name": "au:regulator",
@@ -1912,6 +2472,10 @@
                 "value": "EE"
               },
               {
+                "name": "shield:short-title",
+                "value": "Evaluation-Harness Isolation and Integrity"
+              },
+              {
                 "name": "shield:ism-ids",
                 "value": "ism-0400, ism-1419, ism-1607"
               }
@@ -1920,6 +2484,10 @@
               {
                 "name": "statement",
                 "prose": "Ensure evaluation harnesses are genuinely isolated and monitored, with isolation verified rather than asserted."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Evaluation network isolation is enforced at the boundary and verified by test, targets are collision-checked against real domains and production identifiers, runs are cryptographically separated, evaluation environments run full monitoring with escape alerting, and evaluation fails closed when isolation verification fails. FAIL: Isolation is assumed from configuration rather than verified, run separation is absent, evaluation environments lack monitoring, or evaluation proceeds when isolation verification fails."
               }
             ]
           }
