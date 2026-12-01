@@ -68,7 +68,7 @@ reference map at each cycle, so it cannot drift from the underlying catalog.
 
 The same discipline now applies to SHIELD-AI itself. The framework's
 controls are exported as a **full NIST OSCAL catalog**
-(`data/shield-ai-catalog.json`) that `oscal-cli` consumes directly:
+(`data/shield-ai-catalog.oscal.json`) that `oscal-cli` consumes directly:
 
 - **It is regenerated on every cycle.** The exporter reads the control
   schema fresh each run, so adding or removing a control changes the
@@ -76,13 +76,13 @@ controls are exported as a **full NIST OSCAL catalog**
   change ever ships without the catalog being regenerated.
 - **It is a real OSCAL document.** One group per pillar, controls nested
   inside, each with its statement (the control's objective) as an OSCAL
-  part. `oscal-cli validate --file data/shield-ai-catalog.json` confirms
+  part. `oscal-cli validate --file data/shield-ai-catalog.oscal.json` confirms
   conformance, and `oscal-cli matrix --irap --catalog` renders the
   assessor scaffold straight from it.
 - **It ingests from a URL with no download step.** Recent `oscal-cli`
   builds accept a local path, `-` for stdin, or an `http(s)://` URL for any
   input flag, so the catalog on GitHub can be consumed directly:
-  `oscal-cli matrix --irap --catalog https://github.com/.../shield-ai-catalog.json`.
+  `oscal-cli matrix --irap --catalog https://github.com/.../shield-ai-catalog.oscal.json`.
   The catalog and the overlay exporter share one AU-framework vocabulary
   module (`tools/au_framework.py`) so the two artifacts cannot drift apart
   on which frameworks a control maps to.

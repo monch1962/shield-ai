@@ -2,11 +2,11 @@
 """SHIELD-AI(TM) -> NIST OSCAL catalog exporter
 ==============================================
 Reads the canonical SHIELD-AI control schema (assets/shield-ai-control-schema.json)
-and emits a full NIST OSCAL catalog document (data/shield-ai-catalog.json) that
+and emits a full NIST OSCAL catalog document (data/shield-ai-catalog.oscal.json) that
 oscal-cli can consume directly:
 
-  oscal-cli validate --file data/shield-ai-catalog.json
-  oscal-cli matrix --irap --catalog data/shield-ai-catalog.json
+  oscal-cli validate --file data/shield-ai-catalog.oscal.json
+  oscal-cli matrix --irap --catalog data/shield-ai-catalog.oscal.json
 
 Catalog shape (real OSCAL, exercising oscal-cli's nested-groups ingest):
 
@@ -49,7 +49,7 @@ Regeneration wiring (every control change must re-run this):
   make check             # the full gate chain includes it (freshness check)
 
 Usage:
-  python3 tools/export_oscal_catalog.py            # emit data/shield-ai-catalog.json
+  python3 tools/export_oscal_catalog.py            # emit data/shield-ai-catalog.oscal.json
   python3 tools/export_oscal_catalog.py --out TMP  # emit to a path (tests)
 """
 import hashlib
@@ -62,7 +62,7 @@ from au_framework import au_regulators, au_tags  # noqa: E402
 
 REPO_ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 SCHEMA_PATH = os.path.join(REPO_ROOT, "assets", "shield-ai-control-schema.json")
-CATALOG_PATH = os.path.join(REPO_ROOT, "data", "shield-ai-catalog.json")
+CATALOG_PATH = os.path.join(REPO_ROOT, "data", "shield-ai-catalog.oscal.json")
 TITLES_PATH = os.path.join(REPO_ROOT, "data", "catalog-titles.json")
 
 

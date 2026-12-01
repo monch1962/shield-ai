@@ -17,7 +17,7 @@ help:
 	@echo "  make check         regenerate schema/Rego, then run all gates (lint-spacing, verify, catalog, OPA tests)"
 	@echo "  make rego-schema   regenerate control schema JSON + Rego stubs (non-destructive: preserves implemented controls)"
 	@echo "  make oscal-overlay re-export the SHIELD-AI -> ISM/OSCAL reference overlay (data/shield_ai_au_*.{rego,json}) + gate it"
-	@echo "  make oscal-catalog re-export the NIST OSCAL catalog (data/shield-ai-catalog.json, consumable by oscal-cli) + gate it"
+	@echo "  make oscal-catalog re-export the NIST OSCAL catalog (data/shield-ai-catalog.oscal.json, consumable by oscal-cli) + gate it"
 	@echo "  make lint-spacing  pandoc list-merge scan (repo-wide)"
 	@echo "  make verify        artifact verification (footers, counts, schema drift, PDF markers, deck manifests)"
 	@echo "  make catalog       exploit catalog integrity gate (G-ID to entry 1:1, link resolution)"

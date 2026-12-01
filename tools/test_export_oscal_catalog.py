@@ -25,7 +25,7 @@ import uuid
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 SCHEMA = os.path.join(ROOT, "assets", "shield-ai-control-schema.json")
-CATALOG = os.path.join(ROOT, "data", "shield-ai-catalog.json")
+CATALOG = os.path.join(ROOT, "data", "shield-ai-catalog.oscal.json")
 TITLES = os.path.join(ROOT, "data", "catalog-titles.json")
 EXPORTER = os.path.join(ROOT, "tools", "export_oscal_catalog.py")
 
