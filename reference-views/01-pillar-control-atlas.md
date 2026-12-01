@@ -1,6 +1,6 @@
 # 01 · Pillar → Control Atlas
 
-A simplified inventory of the **seven pillars** and their **69 controls**. Use this to see
+A simplified inventory of the **seven pillars** and their **71 controls**. Use this to see
 the full control surface at a glance: every control belongs to exactly one pillar, and the
 pillars are ordered by the logical dependencies they introduce (execution environment is
 the foundation).

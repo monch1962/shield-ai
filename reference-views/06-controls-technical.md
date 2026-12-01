@@ -11,7 +11,7 @@ assessment document, not a stakeholder briefing.
 ## How this sheet is derived
 
 Every control is verified by an executable Rego policy. The sheet above shows, for
-all 69 controls, the plain objective, the verification depth (deny rules), the
+all 71 controls, the plain objective, the verification depth (deny rules), the
 exact policy file, and the incidents evidencing the control class. The 'What to
 verify' checklist beneath each control is derived directly from those deny rules.
 
