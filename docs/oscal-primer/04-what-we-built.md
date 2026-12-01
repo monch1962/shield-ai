@@ -79,6 +79,13 @@ controls are exported as a **full NIST OSCAL catalog**
   part. `oscal-cli validate --file data/shield-ai-catalog.json` confirms
   conformance, and `oscal-cli matrix --irap --catalog` renders the
   assessor scaffold straight from it.
+- **It ingests from a URL with no download step.** Recent `oscal-cli`
+  builds accept a local path, `-` for stdin, or an `http(s)://` URL for any
+  input flag, so the catalog on GitHub can be consumed directly:
+  `oscal-cli matrix --irap --catalog https://github.com/.../shield-ai-catalog.json`.
+  The catalog and the overlay exporter share one AU-framework vocabulary
+  module (`tools/au_framework.py`) so the two artifacts cannot drift apart
+  on which frameworks a control maps to.
 - **Its titles are objectively assessable.** Each control's title is a
   self-contained requirement statement written for a reader who does not
   know SHIELD-AI, and every control carries an explicit PASS/FAIL pair in

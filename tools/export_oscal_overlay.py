@@ -33,30 +33,13 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from au_framework import FRAMEWORK_TAGS, au_regulators, au_tags  # noqa: E402
+
 REPO_ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), ".."))
 SCHEMA_PATH = os.path.join(REPO_ROOT, "assets", "shield-ai-control-schema.json")
 REGO_PATH = os.path.join(REPO_ROOT, "data", "shield_ai_au_mapping.rego")
 CONTROLS_PATH = os.path.join(REPO_ROOT, "data", "shield_ai_au_controls.json")
-
-# AU framework key (as it appears in a control's regulatory_mappings) -> tag.
-# Each tag matches the oscal-cli au_mapping vocabulary so `oscal-cli map`
-# renders them as mapped_frameworks. Order matters for stable output.
-FRAMEWORK_TAGS = {
-    "APRA CPS 234": "apra-cps234",
-    "SOCI Act": "soci-cirmp",
-    "PSPF": "pspf",
-    "ISM": "ism",
-    "Essential Eight": "essential-eight",
-}
-
-# AU framework -> the au:regulator namespace oscal-cli already understands.
-REGULATORS = {
-    "APRA CPS 234": "apra",
-    "SOCI Act": "cisc",
-    "PSPF": "home-affairs",
-    "ISM": "asd",
-    "Essential Eight": "asd",
-}
 
 
 def load_schema(path=SCHEMA_PATH):
@@ -64,20 +47,10 @@ def load_schema(path=SCHEMA_PATH):
         return json.load(f)
 
 
-def au_tags(control):
-    """Sorted AU framework tags a control maps to, from its regulatory_mappings."""
-    keys = list(control.get("regulatory_mappings", {}).keys())
-    tags = [FRAMEWORK_TAGS[k] for k in keys if k in FRAMEWORK_TAGS]
-    return sorted(set(tags))
-
-
 def build_control(control):
     """oscal-cli --controls shape: {id, title, props:[{name,value}]}."""
     tags = au_tags(control)
-    regulators = sorted({
-        REGULATORS[k] for k in control.get("regulatory_mappings", {})
-        if k in REGULATORS
-    })
+    regulators = au_regulators(control)
     props = []
     if regulators:
         props.append({"name": "au:regulator", "value": ", ".join(regulators)})
