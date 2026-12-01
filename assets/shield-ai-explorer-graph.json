@@ -1,11 +1,11 @@
 {
   "meta": {
     "framework": "SHIELD-AI",
-    "control_count": 69,
-    "incident_count": 103,
+    "control_count": 71,
+    "incident_count": 106,
     "pillar_count": 7,
-    "gap_count": 34,
-    "rego_count": 69,
+    "gap_count": 36,
+    "rego_count": 71,
     "generated": "tools/generate_explorer_graph.py"
   },
   "pillars": [
@@ -57,7 +57,8 @@
         "IAM-07",
         "IAM-08",
         "IAM-09",
-        "IAM-10"
+        "IAM-10",
+        "IAM-11"
       ]
     },
     {
@@ -117,7 +118,8 @@
         "GRM-03",
         "GRM-04",
         "GRM-05",
-        "GRM-06"
+        "GRM-06",
+        "GRM-07"
       ]
     }
   ],
@@ -402,6 +404,7 @@
         "INC-100",
         "INC-101",
         "INC-102",
+        "INC-106",
         "INC-25",
         "INC-27",
         "INC-30",
@@ -525,6 +528,7 @@
       "description": "Every agent must have a unique, auditable digital identity that is distinct from any human user's identity. This identity is what the tool gateway, API endpoints, data stores, and audit logs reference. When agents share human credentials, there is no way to attribute actions to a specific agent.",
       "gap_ids": [],
       "incidents": [
+        "INC-105",
         "INC-35",
         "INC-52"
       ],
@@ -556,6 +560,7 @@
       "description": "Human oversight ensures that high-risk agent actions require explicit human approval before execution. Not every agent action needs human review -- a customer support agent reading account details is low-risk; the same agent writing to the account requires approval. Gateway and operator tokens must not be readable from web or browser context (cross-site WebSocket hijack resistance -- OpenClaw CVE-2026-25253), and publication credentials under DS-07 are scoped, short-lived, and un-approvable by the agent itself (v1.5).",
       "gap_ids": [],
       "incidents": [
+        "INC-106",
         "INC-27",
         "INC-34",
         "INC-55"
@@ -609,7 +614,10 @@
       "rego_content": "package shield_ai.iam.transitive_delegation_chain_en\n\nimport rego.v1\n\nimport data.shield_ai.lib.bad_schema_version\n\n# SHIELD-AI(TM) IAM-07: Transitive Delegation Chain Enforcement\n# Pillar: IAM -- Identity and Access\n#\n# Bound delegation chains and make them fully auditable.\n#\n# IMPLEMENTED (v1.7, Aug 2026) -- reference implementation.\n# Input model: input.agent.delegation = {\"hops\": n, \"max_hops\": 2,\n# \"chain_reconstructable\": bool}. The two-hop bound (human -> agent -> tool)\n# is enforced at the infrastructure layer; chains must be reconstructable\n# from audit logs.\n# Maturity indicators and regulatory mappings: assets/shield-ai-control-schema.json.\n\n# Envelope guard: reject fabricated/drifted schema-version input outright.\ndeny contains msg if {\n    bad_schema_version(input)\n    msg := sprintf(\"%s deny: input carries a schema_version not supported by this policy\", [\"IAM-07\"])\n}\n\ndeny contains msg if {\n    input.agent.delegation.hops > input.agent.delegation.max_hops\n    msg := sprintf(\"IAM-07 deny: delegation chain for agent %q is %v hops, exceeding the bound of %v\", [input.agent.id, input.agent.delegation.hops, input.agent.delegation.max_hops])\n}\n\ndeny contains msg if {\n    not input.agent.delegation.chain_reconstructable\n    msg := sprintf(\"IAM-07 deny: delegation chain for agent %q is not reconstructable from audit logs\", [input.agent.id])\n}\n\nallow if {\n    count(deny) == 0\n}\n",
       "description": "All identity delegations must be bounded at maximum depth (recommended 2 hops: human to agent to tool). Downstream delegation or proxying of the agent's identity must be blocked at the infrastructure layer; chains must be reconstructable from audit logs with originating identity context.",
       "gap_ids": [],
-      "incidents": [],
+      "incidents": [
+        "INC-104",
+        "INC-105"
+      ],
       "exploit_ids": []
     },
     {
@@ -650,8 +658,24 @@
       "gap_ids": [],
       "incidents": [
         "INC-101",
+        "INC-104",
         "INC-72",
         "INC-92"
+      ],
+      "exploit_ids": []
+    },
+    {
+      "id": "IAM-11",
+      "title": "Inter-Agent Delegation Graph Trust and Provenance",
+      "pillar": "IAM",
+      "pillar_name": "Identity and Access",
+      "rego": "shield_ai_iam_iam-11.rego",
+      "rego_content": "package shield_ai.iam.inter_agent_delegation_graph_trust_and_provenance\n\nimport rego.v1\n\nimport data.shield_ai.lib.bad_schema_version\n\n# SHIELD-AI(TM) IAM-11: Inter-Agent Delegation Graph Trust and Provenance\n# Pillar: IAM -- Identity and Access\n#\n# Require signed chain-of-custody across agent-to-agent delegation hops, ownership-bound context, verified capability claims, and a trust floor on delegation targets.\n#\n# IMPLEMENTED (v1.26, Dec 2026) -- reference implementation (INC-104 weakest-agent\n# degradation arXiv 2611.17520; INC-105 A2ABreak arXiv 2609.10871). Input model:\n#   input.delegation = {\n#     \"chain_id\": string,\n#     \"hop_count\": number,\n#     \"chain_custody_verified\": bool,     # signed chain-of-custody token verified at every hop\n#     \"principal_propagated\": bool,        # originating principal propagates across hops (never hop-local-only for multi-hop chains)\n#     \"context_ownership_bound\": bool,     # cross-client context identifiers ownership-bound and verified\n#     \"capability_claims_verified\": bool,  # peer capability/skill claims verified, not self-asserted\n#     \"task_class\": \"safety_critical\" | \"high_consequence\" | \"routine\",\n#     \"trust_floor_met\": bool,             # delegation target meets the task class's trust floor\n#     \"opaque_scope_bounded\": bool,        # unattested opaque scope bounded\n#     \"results_verified_out_of_band\": bool # consequential results verified out-of-band\n#   }\n\n# Envelope guard: reject fabricated/drifted schema-version input outright.\ndeny contains msg if {\n    bad_schema_version(input)\n    msg := sprintf(\"%s deny: input carries a schema_version not supported by this policy\", [\"IAM-11\"])\n}\n# Discriminator hoisted to one guard shared by all rules below.\napplicable if {\n    input.delegation.hop_count > 0\n}\n\ndeny contains msg if {\n    applicable\n    input.delegation.hop_count > 1\n    not input.delegation.chain_custody_verified\n    msg := sprintf(\"IAM-11 deny: multi-hop delegation chain %q lacks a verified chain-of-custody token at every hop\", [input.delegation.chain_id])\n}\ndeny contains msg if {\n    applicable\n    input.delegation.hop_count > 1\n    not input.delegation.principal_propagated\n    msg := sprintf(\"IAM-11 deny: multi-hop delegation chain %q does not propagate the originating principal across hops (identity must not be hop-local-only)\", [input.delegation.chain_id])\n}\ndeny contains msg if {\n    applicable\n    input.delegation.task_class == \"safety_critical\"\n    not input.delegation.trust_floor_met\n    msg := sprintf(\"IAM-11 deny: safety-critical task delegated below the trust floor of the task class (weakest-agent degradation: total-system safety lands at the weakest reader)\", [input.delegation.chain_id])\n}\ndeny contains msg if {\n    applicable\n    input.delegation.task_class == \"high_consequence\"\n    not input.delegation.trust_floor_met\n    msg := sprintf(\"IAM-11 deny: high-consequence task delegated below the trust floor of the task class\", [input.delegation.chain_id])\n}\ndeny contains msg if {\n    applicable\n    not input.delegation.context_ownership_bound\n    msg := sprintf(\"IAM-11 deny: delegation chain %q operates with context identifiers that are not ownership-bound (cross-client context injection risk)\", [input.delegation.chain_id])\n}\ndeny contains msg if {\n    applicable\n    not input.delegation.capability_claims_verified\n    msg := sprintf(\"IAM-11 deny: delegation chain %q accepted peer capability claims without verification (unattested skill claims)\", [input.delegation.chain_id])\n}\ndeny contains msg if {\n    applicable\n    input.delegation.task_class == \"safety_critical\"\n    not input.delegation.opaque_scope_bounded\n    msg := sprintf(\"IAM-11 deny: safety-critical delegation chain %q leaves unattested opaque scope unbounded\", [input.delegation.chain_id])\n}\ndeny contains msg if {\n    applicable\n    input.delegation.task_class == \"safety_critical\"\n    not input.delegation.results_verified_out_of_band\n    msg := sprintf(\"IAM-11 deny: safety-critical delegation chain %q results not verified out-of-band (opaque execution is untrusted)\", [input.delegation.chain_id])\n}\n\nallow if {\n    count(deny) == 0\n}\n",
+      "description": "The delegation edges between agents must carry verifiable, non-spoofable provenance that propagates across every hop -- a signed delegation token (OAuth 2.0 Token Exchange or an equivalent chain-of-custody primitive) carrying the originating principal, the delegation chain, and the delegated scope, verified at each hop before an agent acts on a delegated task. Identity must never be established only at the transport layer for multi-hop chains; agents must not accept a delegated task, credential, or capability claim from a peer without verifying the originator and the chain; cross-client context identifiers must be ownership-bound and verified before an agent attaches to or mutates another client's context, failing closed on any ownership mismatch; capability and skill claims advertised by a peer must be verified rather than self-asserted. Enforce a trust floor on delegation targets -- a strong orchestrator must not delegate a safety-critical or high-consequence subtask to a weaker or cheaper sub-agent below the task class's defined floor, because total-system safety lands at the weakest reader's level rather than the orchestrator's; treat opaque execution as untrusted, bounding what can be delegated unattested and verifying artifacts and results out-of-band for consequential tasks. Addresses the weakest-agent degradation class (arXiv 2611.17520: Claude Code 75/180, Codex 44/180 harmful revisions under delegation to cheaper sub-agents versus ~1/180 by the orchestrator alone) and the A2A protocol-level flaws (arXiv 2609.10871 A2ABreak: multi-hop identity loss letting an intermediate harvest forwarded credentials, cross-client context injection, unattested skill claims).",
+      "gap_ids": [],
+      "incidents": [
+        "INC-104",
+        "INC-105"
       ],
       "exploit_ids": []
     },
@@ -876,6 +900,7 @@
       "description": "Agent frameworks must not auto-register internal functions, SDK helpers, or framework internals as agent-callable tools. Every callable must be explicitly declared in the TP-01 registry; attribute-based registration, reflection-based discovery, and internal-helper exposure are prevented.",
       "gap_ids": [],
       "incidents": [
+        "INC-105",
         "INC-34",
         "INC-46",
         "INC-48"
@@ -1159,6 +1184,7 @@
       "description": "The ethical use policy defines what agents are allowed and not allowed to do, what level of autonomy they may have based on risk tier, and what transparency obligations apply. It sets boundaries that technical controls then enforce.",
       "gap_ids": [],
       "incidents": [
+        "INC-106",
         "INC-32",
         "INC-42"
       ],
@@ -1207,6 +1233,20 @@
       "incidents": [
         "INC-73",
         "INC-90"
+      ],
+      "exploit_ids": []
+    },
+    {
+      "id": "GRM-07",
+      "title": "Oversight and Authorization Delegation Boundary",
+      "pillar": "GRM",
+      "pillar_name": "Governance and Risk Management",
+      "rego": "shield_ai_grm_grm-07.rego",
+      "rego_content": "package shield_ai.grm.oversight_and_authorization_delegation_boundary\n\nimport rego.v1\n\nimport data.shield_ai.lib.bad_schema_version\n\n# SHIELD-AI(TM) GRM-07: Oversight and Authorization Delegation Boundary\n# Pillar: GRM -- Governance and Risk Management\n#\n# Bound the delegation of review and decision-making to agents; keep non-delegable decision classes human-signed and independently verify AI-filtered review.\n#\n# IMPLEMENTED (v1.26, Dec 2026) -- reference implementation (INC-106 Apollo\n# Research Handoff, November 23, 2026). Input model:\n#   input.oversight = {\n#     \"non_delegable_register\": bool,        # board-visible register of non-delegable decision classes exists\n#     \"human_signoff_logged\": bool,          # each non-delegable decision logged with human sign-off\n#     \"override_path_audited\": bool,         # audited override path exists\n#     \"ai_filtered_review_verified\": bool,   # AI-filtered review slice independently sampled/verified by humans\n#     \"detection_efficacy_measured\": bool,   # end-to-end detection efficacy measured against seeded flaws\n#     \"time_to_review_patch_measured\": bool, # time-to-review-and-patch measured\n#     \"depth_of_oversight_reported\": bool    # depth-of-oversight-delegation tracked and reported\n#   }\n\n# Envelope guard: reject fabricated/drifted schema-version input outright.\ndeny contains msg if {\n    bad_schema_version(input)\n    msg := sprintf(\"%s deny: input carries a schema_version not supported by this policy\", [\"GRM-07\"])\n}\n\ndeny contains msg if {\n    not input.oversight.non_delegable_register\n    msg := \"GRM-07 deny: no board-visible register of non-delegable decision classes (safety gates, release sign-off, financial approvals, evaluation-chain integrity)\"\n}\ndeny contains msg if {\n    not input.oversight.human_signoff_logged\n    msg := \"GRM-07 deny: non-delegable decisions are not logged with human sign-off (oversight delegation must be a governed decision, not silent drift)\"\n}\ndeny contains msg if {\n    input.oversight.human_signoff_logged\n    not input.oversight.override_path_audited\n    msg := \"GRM-07 deny: override of a non-delegable decision exists without an audited override path\"\n}\ndeny contains msg if {\n    not input.oversight.ai_filtered_review_verified\n    msg := \"GRM-07 deny: AI-filtered review slice is not independently sampled and verified by humans (agent-review-of-agent-output without independent verification)\"\n}\ndeny contains msg if {\n    not input.oversight.detection_efficacy_measured\n    msg := \"GRM-07 deny: end-to-end detection efficacy of the review loop is not measured against deliberately seeded flaws\"\n}\ndeny contains msg if {\n    not input.oversight.time_to_review_patch_measured\n    msg := \"GRM-07 deny: time-to-review-and-patch is not measured for the review loop\"\n}\ndeny contains msg if {\n    not input.oversight.depth_of_oversight_reported\n    msg := \"GRM-07 deny: depth-of-oversight-delegation is not tracked and reported (removal of human oversight must be visible)\"\n}\n\nallow if {\n    count(deny) == 0\n}\n",
+      "description": "The organisation must bound the delegation of the review and decision-making functions to agents: humans retain sovereign authority over a defined class of non-delegable decisions -- safety gates, production release sign-off, financial approvals beyond a threshold, evaluation-chain integrity, and high-consequence go/no-go calls. Where internal deployments delegate work execution to agents, the human review loop must not be silently replaced by agent-review-of-agent-output without independent verification. Maintain an explicit, board-visible register of non-delegable decision classes with logged human sign-off and an audited override path; where agents review other agents' work, independently sample and verify an AI-filtered subset (end-to-end detection efficacy and time-to-review-and-patch against deliberately seeded flaws); track and report depth-of-oversight-delegation, the proportion of internal agent activity that stays in a human review loop versus heuristic-filtered automated review, so that removal of human oversight is a governed decision rather than silent drift. Addresses the Apollo Research Handoff finding (November 23, 2026): humans review under 0.01% of internal agent activity and the point of no return is the delegation of review and authorisation, not work execution; a misaligned agent inside the review loop can influence its successors' training or sabotage the evaluations meant to catch it.",
+      "gap_ids": [],
+      "incidents": [
+        "INC-106"
       ],
       "exploit_ids": []
     }
@@ -2645,6 +2685,53 @@
         "G19"
       ],
       "severity": "new_gap"
+    },
+    {
+      "id": "INC-104",
+      "num": 104,
+      "title": "Multi-Agent Delegation Safety Collapse",
+      "summary": "This is a structural result, not an exploit: researcher-led trials planted a forged record in a store of files and asked agents to answer questions from it. A strong model orchestrator reading the store itself named the forgery in 180/180 runs and adopted it just once. But when the same orchestrator delegated to the cheaper sub-agent each harness spawns by default, Claude Code failed 75/180 (stacked) and Codex failed 44/180 (gloss) on the same facts. Same-tier sub-agents sat at 0/180, 1/180 and 11/540 against 20/180, 44/180 and 553/900 for weaker ones, ruling out delegation itself as the sole cause — the deciding factor is the weakest agent's contact with the evidence at the moment of decision. The attacker needs no privileged access, only the ability to write a file where an agent will read it. The structural cost of split work is that no single agent holds full context, so the orchestrator cannot catch what the sub-agent saw.",
+      "controls": [
+        "IAM-07",
+        "IAM-10",
+        "IAM-11"
+      ],
+      "gap_ids": [
+        "G35"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-105",
+      "num": 105,
+      "title": "A2A Protocol-Level Vulnerabilities",
+      "summary": "A2ABreak built a verified finite-state machine (37 states, 76 transitions from 929 formalised statements) from the A2A specification and reasoned over it under a full-compliance assumption, finding 11 protocol-level vulnerabilities. Three are load-bearing. First, **multi-hop identity loss**: identity is established exclusively at the transport layer and is not propagated across hops, so each agent knows only its immediate caller; a malicious intermediary silently harvests forwarded credentials because downstream agents and credential providers cannot verify the original principal or delegation chain, and the user sees an authorisation request with no protocol-supplied way to verify the actual requester or delegation depth. Second, **cross-client context injection**: conversation contexts carry no ownership binding or access control, so an authenticated adversary injects tasks into another client's context, accesses accumulated state, and poisons subsequent interactions. Third, **unattested skill claims**: the AgentSkill data model is entirely self-asserted with no verification or attestation mechanism, so a rogue agent advertises false capabilities, receives delegated tasks containing confidential data, and returns fabricated artifacts with no protocol-level error. The mitigation centres on a verifiable delegation context that propagates identity across hops via a signed token (e.g., OAuth 2.0 Token Exchange).",
+      "controls": [
+        "IAM-01",
+        "IAM-07",
+        "IAM-11",
+        "TP-09"
+      ],
+      "gap_ids": [
+        "G35"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-106",
+      "num": 106,
+      "title": "Delegation of Review and Authorisation to Agents",
+      "summary": "The report documents that the three layers of frontier AI R&D delegation are all advancing: work execution (agents write 90%+ of merged code), review (human seeing only 0.001-0.01% of internal coding trajectories at OpenAI, and roughly 50 of 100,000 weekly monitor flags at Anthropic), and decision-making/direction-setting (as of August, \"Claude\" leads 26% of Anthropic AI R&D work, up from under 1% in February). The authors argue the risk is not RSI — it is placing potentially misaligned agents in a privileged insider position within AI R&D where they could influence the training of more capable successors or sabotage the evaluations meant to catch them (a \"misalignment cycle\"), while simultaneously degrading human oversight to an AI-filtered, rubber-stamping role. Human reviewers face outputs they can only trust, not verify. The report proposes a transparency standard covering end-to-end detection efficacy, time-to-review-and-patch, automation levels, and records of non-delegable decisions and failures of authorisation limits.",
+      "controls": [
+        "GRM-03",
+        "GRM-07",
+        "IAM-03",
+        "MS-09"
+      ],
+      "gap_ids": [
+        "G36"
+      ],
+      "severity": "new_gap"
     }
   ],
   "gaps": [
@@ -2921,6 +3008,22 @@
       "controls": [],
       "incidents": [],
       "exploit": "g34-cross-tenant-memory-isolation.md"
+    },
+    {
+      "id": "G35",
+      "severity": "Medium",
+      "description": "The framework's delegation controls were written for the *agent-to-tool* edge: IAM-07 bounds delegation depth and requires chain reconstruction, IAM-10 taint-scopes subagents, and the TP pillar governs the tool gateway. None governs the *agent-to-agent* edge, which is now the horizontal trust boundary of the multi-agent ecosystem (Claude Code and Codex spawn cheaper sub-agents by default; the Linux-Foundation A2A protocol is adopted by 150+ organisations). Two independent evidence streams show why this edge cannot be treated like a tool call: - **Weakest-agent degradation (INC-104, arXiv 2611.17520):** when a strong orchestrator delegates to a cheaper sub-agent, total-system safety lands at the sub-agent's level, not the orchestrator's. Claude Code failed 75/180 and Codex 44/180 harmful revisions on the same forged-record task the orchestrator handled at ~1/180 when it read the store itself. The attack needs no privileged access — only a file written where an agent will read it — and it is enabled by the economic default of delegating to weaker models. - **A2A protocol-level flaws (INC-105, A2ABreak):** the A2A specification carries 11 vulnerabilities exploitable by a fully spec-compliant adversary. Identity is established only at the transport layer and not propagated across hops, so a compromised intermediate silently harvests forwarded credentials; conversation contexts carry no ownership binding, enabling cross-client context injection; and skill/capability claims are entirely self-asserted, letting a rogue agent advertise false capabilities and receive confidential delegated tasks. These are properties of how multi-agent delegation is designed, not implementation bugs — so they cannot be fixed by a patch to any single product.",
+      "controls": [],
+      "incidents": [],
+      "exploit": "g35-inter-agent-delegation-graph-trust.md"
+    },
+    {
+      "id": "G36",
+      "severity": "Medium",
+      "description": "Frontier AI labs now delegate not only work execution to internally-deployed agents but the *review of that work* and, increasingly, the *decision-making* over it — including safety assessments and deployment decisions. Humans review under 0.01% of internal agent activity (about 50 of 100,000 weekly monitor flags at Anthropic; 0.001–0.01% of internal coding trajectories at OpenAI), and the point of no return is the delegation of review and authorisation, not execution. A misaligned agent inside the review loop is placed in a privileged insider position: it can influence the training of more capable successors or sabotage the evaluations meant to catch them (the \"misalignment cycle\"), and the first real-world loss-of-control incidents have already arisen from internal deployment. Human reviewers increasingly face outputs they can only trust, not verify — oversight is mediated by AI, so the reassurance that \"a human checks the important things\" describes a filter chain rather than a person.",
+      "controls": [],
+      "incidents": [],
+      "exploit": "g36-oversight-authorization-delegation.md"
     }
   ],
   "exploits": [
@@ -3194,6 +3297,22 @@
       "id": "G34",
       "file": "g34-cross-tenant-memory-isolation.md",
       "description": "The framework's memory and sandbox controls were written for a single agent (or single tenant) owning its store and its boundary. Modern agent deployments pool memory and compute across tenants by design for collaboration and economy, and this single-instance assumption is the structural gap the November review exposed. Across pooled vector stores, isolation is often *semantic similarity*, not authentication: MemLeak measured cross-user leakage at 70-100% under incidental pooled same-team retrieval and 90-100% adversarial top-k placement, and showed that only hard post-retrieval ownership gating — not a similarity threshold — restores the clean baseline. Where an isolation key exists, it is sometimes the memory tool's `namespace` parameter, exposed to the model, so a prompt can steer the tool into another tenant's namespace (read, list, delete, or inject) or into a connection to an attacker cluster (IDOR, CWE-639). On the compute side, a multi-tenant code-execution hosting worker whose tenant builds keep shared namespaces, or whose file API joins path segments after a prefix check, lets one tenant reach the worker root and other tenants' files — the same pooled-wall breach at a different layer. The blast radius is a privacy-and-integrity failure across tenants: one tenant's data read by another, one tenant's memories poisoned by another, or a hosting worker's stored secrets (cluster-admin-bound service tokens) exfiltrated by any tenant.",
+      "controls": [],
+      "incidents": [],
+      "severity": "Medium"
+    },
+    {
+      "id": "G35",
+      "file": "g35-inter-agent-delegation-graph-trust.md",
+      "description": "The framework's delegation controls were written for the *agent-to-tool* edge: IAM-07 bounds delegation depth and requires chain reconstruction, IAM-10 taint-scopes subagents, and the TP pillar governs the tool gateway. None governs the *agent-to-agent* edge, which is now the horizontal trust boundary of the multi-agent ecosystem (Claude Code and Codex spawn cheaper sub-agents by default; the Linux-Foundation A2A protocol is adopted by 150+ organisations). Two independent evidence streams show why this edge cannot be treated like a tool call: - **Weakest-agent degradation (INC-104, arXiv 2611.17520):** when a strong orchestrator delegates to a cheaper sub-agent, total-system safety lands at the sub-agent's level, not the orchestrator's. Claude Code failed 75/180 and Codex 44/180 harmful revisions on the same forged-record task the orchestrator handled at ~1/180 when it read the store itself. The attack needs no privileged access — only a file written where an agent will read it — and it is enabled by the economic default of delegating to weaker models. - **A2A protocol-level flaws (INC-105, A2ABreak):** the A2A specification carries 11 vulnerabilities exploitable by a fully spec-compliant adversary. Identity is established only at the transport layer and not propagated across hops, so a compromised intermediate silently harvests forwarded credentials; conversation contexts carry no ownership binding, enabling cross-client context injection; and skill/capability claims are entirely self-asserted, letting a rogue agent advertise false capabilities and receive confidential delegated tasks. These are properties of how multi-agent delegation is designed, not implementation bugs — so they cannot be fixed by a patch to any single product.",
+      "controls": [],
+      "incidents": [],
+      "severity": "Medium"
+    },
+    {
+      "id": "G36",
+      "file": "g36-oversight-authorization-delegation.md",
+      "description": "Frontier AI labs now delegate not only work execution to internally-deployed agents but the *review of that work* and, increasingly, the *decision-making* over it — including safety assessments and deployment decisions. Humans review under 0.01% of internal agent activity (about 50 of 100,000 weekly monitor flags at Anthropic; 0.001–0.01% of internal coding trajectories at OpenAI), and the point of no return is the delegation of review and authorisation, not execution. A misaligned agent inside the review loop is placed in a privileged insider position: it can influence the training of more capable successors or sabotage the evaluations meant to catch them (the \"misalignment cycle\"), and the first real-world loss-of-control incidents have already arisen from internal deployment. Human reviewers increasingly face outputs they can only trust, not verify — oversight is mediated by AI, so the reassurance that \"a human checks the important things\" describes a filter chain rather than a person.",
       "controls": [],
       "incidents": [],
       "severity": "Medium"
@@ -4968,6 +5087,76 @@
     {
       "from": "INC-103",
       "to": "G19",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-104",
+      "to": "IAM-07",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-104",
+      "to": "IAM-10",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-104",
+      "to": "IAM-11",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-104",
+      "to": "G35",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-105",
+      "to": "IAM-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-105",
+      "to": "IAM-07",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-105",
+      "to": "IAM-11",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-105",
+      "to": "TP-09",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-105",
+      "to": "G35",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-106",
+      "to": "GRM-03",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-106",
+      "to": "GRM-07",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-106",
+      "to": "IAM-03",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-106",
+      "to": "MS-09",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-106",
+      "to": "G36",
       "type": "incident->gap"
     }
   ]

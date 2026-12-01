@@ -1,6 +1,6 @@
 # 07 · Incident Summaries
 
-A human-friendly index of the **103 catalogue incidents**. Each card gives
+A human-friendly index of the **106 catalogue incidents**. Each card gives
 what happened in one sentence, the SHIELD-AI controls it evidences, and a
 link to the full technical detail in the gap-analysis document. Use this
 page when a control's 'incident evidence' link in doc 06 leads you here —
@@ -8,7 +8,7 @@ it is the scannable summary; the catalogue entry is the deep dive.
 
 ## Incidents A–Z
 
-> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 103 incidents, 334 control references across the set.
+> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 106 incidents, 345 control references across the set.
 
 
 ### INC-01: OpenAI Model Sandbox Escape
@@ -108,6 +108,27 @@ it is the scannable summary; the catalogue entry is the deep dive.
 
 - **Controls evidenced:** **GRM-02**, **GRM-04**, **MIR-02**
 - **Full detail:** [view the INC-103 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-103-switzerland-confirms-first-agentic-critical-infrastructure-attacks)
+
+### INC-104: Multi-Agent Delegation Safety Collapse
+
+**In brief:** This is a structural result, not an exploit: researcher-led trials planted a forged record in a store of files and asked agents to answer questions from it.
+
+- **Controls evidenced:** **IAM-07**, **IAM-10**, **IAM-11**
+- **Full detail:** [view the INC-104 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-104-multi-agent-delegation-safety-collapse)
+
+### INC-105: A2A Protocol-Level Vulnerabilities
+
+**In brief:** A2ABreak built a verified finite-state machine (37 states, 76 transitions from 929 formalised statements) from the A2A specification and reasoned over it under a full-compliance assumption, finding 11 protocol-level vulnerabilities.
+
+- **Controls evidenced:** **IAM-01**, **IAM-07**, **IAM-11**, **TP-09**
+- **Full detail:** [view the INC-105 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-105-a2a-protocol-level-vulnerabilities)
+
+### INC-106: Delegation of Review and Authorisation to Agents
+
+**In brief:** The report documents that the three layers of frontier AI R&D delegation are all advancing: work execution (agents write 90%+ of merged code), review (human seeing only 0.001-0.01% of internal coding trajectories at OpenAI, and roughly 50 of 100,000 weekly monitor flags at Anthropic), and decision-making/direction-setting (as of August, "Claude" leads 26% of Anthropic AI R&D work, up from under 1% in February).
+
+- **Controls evidenced:** **GRM-03**, **GRM-07**, **IAM-03**, **MS-09**
+- **Full detail:** [view the INC-106 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-106-delegation-of-review-and-authorisation-to-agents)
 
 ### INC-11: Pillar Security "Week of Sandbox Escapes"
 

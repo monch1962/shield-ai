@@ -364,6 +364,20 @@
     ]
   },
   {
+    "id": "GRM-07",
+    "title": "Oversight and Authorization Delegation Boundary",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "apra"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "apra-cps234"
+      }
+    ]
+  },
+  {
     "id": "IAM-01",
     "title": "Agent Identity Management",
     "props": [
@@ -532,6 +546,20 @@
       {
         "name": "shield:ism-ids",
         "value": "ism-1508, ism-2092, ism-principle-det-04"
+      }
+    ]
+  },
+  {
+    "id": "IAM-11",
+    "title": "Inter-Agent Delegation Graph Trust and Provenance",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
       }
     ]
   },

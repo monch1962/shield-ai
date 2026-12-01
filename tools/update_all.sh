@@ -57,11 +57,11 @@ import json, os
 schema_doc = json.load(open("assets/shield-ai-control-schema.json", encoding="utf-8"))
 schema = schema_doc.get("controls", schema_doc)
 # shield_ai_lib.rego is an auxiliary shared registry, not a control policy,
-# so it is excluded from the control count (69 controls -> 70 .rego files).
+# so it is excluded from the control count (71 controls -> 72 .rego files).
 rego = len([f for f in os.listdir("policies")
             if f.endswith(".rego") and f != "shield_ai_lib.rego"])
-print(f"  schema={len(schema)} rego={rego} (expect 69)")
-if len(schema) != 69 or rego != 69:
+print(f"  schema={len(schema)} rego={rego} (expect 71)")
+if len(schema) != 71 or rego != 71:
     raise SystemExit(1)
 EOF
 

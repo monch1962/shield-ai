@@ -2,13 +2,13 @@
 title: "SHIELD-AI(TM): Implementation Architecture"
 subtitle: "Deployable Components for a SHIELD-AI Implementation"
 author: "Security Architecture Practice"
-date: "November 30, 2026"
-abstract: "The deployable component model for implementing the SHIELD-AI framework: what to build, deploy, and configure to realise the 69 controls across 7 pillars, presented with a complete set of diagrams and explanatory text. Covers the component inventory, reference architecture, policy decision points, request flows, telemetry and incident response pipeline, network boundary model, deployment topologies, the component-to-control mapping matrix, and the L1-L4 maturity mapping."
+date: "December 1, 2026"
+abstract: "The deployable component model for implementing the SHIELD-AI framework: what to build, deploy, and configure to realise the 71 controls across 7 pillars, presented with a complete set of diagrams and explanatory text. Covers the component inventory, reference architecture, policy decision points, request flows, telemetry and incident response pipeline, network boundary model, deployment topologies, the component-to-control mapping matrix, and the L1-L4 maturity mapping."
 ---
 
 # Introduction
 
-The SHIELD-AI framework (see `framework/shield-ai-framework.md`) defines seven security pillars and 69 controls. Controls must be realised as **deployable components** -- concrete infrastructure, services, and policy artifacts that an organisation builds and runs. This document is the full reference for that component model: it names each component, explains what it does, which controls it implements, and how it deploys, and it provides a complete set of diagrams.
+The SHIELD-AI framework (see `framework/shield-ai-framework.md`) defines seven security pillars and 71 controls. Controls must be realised as **deployable components** -- concrete infrastructure, services, and policy artifacts that an organisation builds and runs. This document is the full reference for that component model: it names each component, explains what it does, which controls it implements, and how it deploys, and it provides a complete set of diagrams.
 
 This document is written for:
 
@@ -22,7 +22,7 @@ This document is written for:
 - **Section 1** -- the component inventory (what exists and what each component does)
 - **Sections 2-6** -- the reference architecture, policy decision points, request flows, telemetry pipeline, and network boundaries (the "how it fits together" view)
 - **Section 7** -- deployment topologies and the container-orchestration hardening baseline
-- **Section 8** -- the component-to-control mapping matrix for all 69 controls
+- **Section 8** -- the component-to-control mapping matrix for all 71 controls
 - **Section 9** -- the maturity mapping (which components deploy at L1-L4)
 - **Section 10** -- the delivery methodology (the phases used to implement the model)
 - **Appendix A** -- the policy-as-code stub inventory shipped in this repository
@@ -33,18 +33,18 @@ The diagrams are maintained as SVG files in `assets/diagrams/` and regenerated b
 
 # 1. Component Inventory
 
-An implementation of SHIELD-AI is composed of eight deployable component groups. Each group realises a defined subset of the 69 controls and maps to one or more zones of the reference architecture (Section 2).
+An implementation of SHIELD-AI is composed of eight deployable component groups. Each group realises a defined subset of the 71 controls and maps to one or more zones of the reference architecture (Section 2).
 
 | # | Component Group | What it Deploys | Primary Controls |
 |---|-----------------|-----------------|------------------|
 | 1 | Agent runtime and sandbox | Container/VM execution environment: read-only rootfs, seccomp/AppArmor, NetworkPolicy, resource quotas, fail-closed sandbox attestation | EE-01..EE-08 |
-| 2 | Model gateway and guardrails | Inference proxy with output guardrails, redaction, adversarial test harness, model registry integration | MS-01..MS-12 |
-| 3 | Identity plane | Agent identities (SPIFFE/SPIRE or service accounts), just-in-time credentials, delegation chain enforcement | IAM-01..IAM-09 |
-| 4 | Data and RAG security layer | Classification pipeline, attribute-based access control at retrieval, field-level redaction, memory sanitisation | DS-01..DS-07 |
-| 5 | Tool gateway / sidecar proxy | Tool registry, MCP gateway, schema validation, rate limiting, tool output validation, dispatch provenance verification, dependency-install provenance | TP-01..TP-15 |
+| 2 | Model gateway and guardrails | Inference proxy with output guardrails, redaction, adversarial test harness, model registry integration | MS-01..MS-15 |
+| 3 | Identity plane | Agent identities (SPIFFE/SPIRE or service accounts), just-in-time credentials, delegation chain enforcement | IAM-01..IAM-11 |
+| 4 | Data and RAG security layer | Classification pipeline, attribute-based access control at retrieval, field-level redaction, memory sanitisation | DS-01..DS-08 |
+| 5 | Tool gateway / sidecar proxy | Tool registry, MCP gateway, schema validation, rate limiting, tool output validation, dispatch provenance verification, dependency-install provenance | TP-01..TP-16 |
 | 6 | Policy decision points (OPA) | Policy-as-code engine evaluating Rego assertions on every agent action | IAM, DS, TP, GRM |
 | 7 | Telemetry and SIEM pipeline | Structured agent events (OTLP), behavioural anomaly detection, prompt audit log, forensic store | MIR-01..MIR-06 |
-| 8 | Compliance and governance console | Continuous control testing, regulatory mapping, board dashboard, AI risk register | GRM-01..GRM-06 |
+| 8 | Compliance and governance console | Continuous control testing, regulatory mapping, board dashboard, AI risk register | GRM-01..GRM-07 |
 
 ## 1.1 Agent Runtime and Sandbox (Group 1)
 
@@ -128,7 +128,7 @@ The reference architecture is organised into five zones:
 
 **Zone 4 - Data Plane.** The RAG security layer classifies, redacts, and applies ABAC at retrieval. Memory stores are per-agent scoped with retention and sanitisation. Training data governance tracks lineage and consent.
 
-**Zone 5 - Observability and Governance.** Agent telemetry flows to the SIEM with anomaly detection, then to incident response and reporting triggers (SOCI/APRA/NDB), and to the compliance console that continuously tests the 69 controls.
+**Zone 5 - Observability and Governance.** Agent telemetry flows to the SIEM with anomaly detection, then to incident response and reporting triggers (SOCI/APRA/NDB), and to the compliance console that continuously tests the 71 controls.
 
 ---
 
@@ -226,7 +226,7 @@ The pipeline has three stages:
 - SOC dashboards show live posture and agent activity
 - IR playbooks cover prompt-injection containment, model rollback, and tool revocation (MIR-04)
 - Mandatory reporting triggers pre-populate SOCI 12-hour, APRA 72-hour, and NDB notifications (MIR-05)
-- The compliance dashboard maps findings to all 69 controls with per-pillar maturity (GRM-06)
+- The compliance dashboard maps findings to all 71 controls with per-pillar maturity (GRM-06)
 
 The correlation ID ties every event to the originating user session, giving investigators a single reconstructable audit trail per request chain.
 
@@ -363,17 +363,17 @@ The repository ships per-control Rego policy stubs in `policies/`, generated by 
 
 | Pillar | Stubs shipped | Coverage |
 |--------|---------------|----------|
-| MS | MS-01..MS-12 | Model security controls (incl. perception-fidelity MS-09, memory-store integrity MS-10, operational data-stream integrity MS-11, MCP discovery-metadata integrity MS-12) |
-| IAM | IAM-01..IAM-09 | Identity and access controls (incl. multi-tenant isolation IAM-09) |
-| DS | DS-01..DS-07 | Data security controls (incl. artifact publication control DS-07) |
-| TP | TP-01..TP-15 | Tool and pipeline controls (incl. inbound control-plane protection TP-10, browser/content-rendering isolation TP-11, dispatch provenance verification TP-12) |
+| MS | MS-01..MS-15 | Model security controls (incl. perception-fidelity MS-09, memory-store integrity MS-10, operational data-stream integrity MS-11, MCP discovery-metadata integrity MS-12, cross-tenant memory isolation MS-15) |
+| IAM | IAM-01..IAM-11 | Identity and access controls (incl. multi-tenant isolation IAM-09, inter-agent delegation trust IAM-11) |
+| DS | DS-01..DS-08 | Data security controls (incl. artifact publication control DS-07, destination egress inventory DS-08) |
+| TP | TP-01..TP-16 | Tool and pipeline controls (incl. inbound control-plane protection TP-10, browser/content-rendering isolation TP-11, dispatch provenance verification TP-12, tool-connection launch-path integrity TP-16) |
 | MIR | MIR-01..MIR-06 | Core monitoring controls |
-| GRM | GRM-01..GRM-06 | Core governance controls |
+| GRM | GRM-01..GRM-07 | Core governance controls (incl. oversight delegation boundary GRM-07) |
 | EE | EE-01..EE-08 | Execution Environment controls (incl. evaluation-harness isolation EE-08) |
 
-**Status:** all 69 controls have shipped stubs (v1.25), generated by `tools/generate_control_schema.py --rego`. The decision points in Section 3 define the interfaces these stubs must satisfy.
+**Status:** all 71 controls have shipped stubs (v1.26), generated by `tools/generate_control_schema.py --rego`. The decision points in Section 3 define the interfaces these stubs must satisfy.
 
 ---
 
-*SHIELD-AI v1.25 -- November 30, 2026*
+*SHIELD-AI v1.26 -- December 1, 2026*
 *Authored by the Security Architecture Practice*

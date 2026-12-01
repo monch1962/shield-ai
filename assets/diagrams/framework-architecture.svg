@@ -21,7 +21,7 @@
     <text x="330.0" y="406" text-anchor="middle" class="cap">MS-01 -> MS-15</text><line x1="330" y1="392" x2="330" y2="382" stroke="#1a3a6b" stroke-width="1.5" marker-end="url(#a)"/><rect x="200.0" y="329" width="260" height="45" rx="6" fill="#ffffff" stroke="#1a3a6b" stroke-width="1.5"/>
     <text x="330.0" y="346.5" text-anchor="middle" class="label" font-weight="bold">P2  IDENTITY &amp; ACCESS</text>
     <text x="330.0" y="361.5" text-anchor="middle" class="sm">ISM | E8 | PSPF</text>
-    <text x="330.0" y="343" text-anchor="middle" class="cap">IAM-01 -> IAM-10</text><line x1="330" y1="329" x2="330" y2="319" stroke="#1a3a6b" stroke-width="1.5" marker-end="url(#a)"/><rect x="200.0" y="266" width="260" height="45" rx="6" fill="#ffffff" stroke="#1a3a6b" stroke-width="1.5"/>
+    <text x="330.0" y="343" text-anchor="middle" class="cap">IAM-01 -> IAM-11</text><line x1="330" y1="329" x2="330" y2="319" stroke="#1a3a6b" stroke-width="1.5" marker-end="url(#a)"/><rect x="200.0" y="266" width="260" height="45" rx="6" fill="#ffffff" stroke="#1a3a6b" stroke-width="1.5"/>
     <text x="330.0" y="283.5" text-anchor="middle" class="label" font-weight="bold">P3  DATA SECURITY</text>
     <text x="330.0" y="298.5" text-anchor="middle" class="sm">Privacy Act | PSPF</text>
     <text x="330.0" y="280" text-anchor="middle" class="cap">DS-01 -> DS-08</text><line x1="330" y1="266" x2="330" y2="256" stroke="#1a3a6b" stroke-width="1.5" marker-end="url(#a)"/><rect x="200.0" y="203" width="260" height="45" rx="6" fill="#ffffff" stroke="#1a3a6b" stroke-width="1.5"/>
@@ -33,5 +33,5 @@
     <text x="330.0" y="154" text-anchor="middle" class="cap">MIR-01 -> MIR-06</text><line x1="330" y1="140" x2="330" y2="130" stroke="#1a3a6b" stroke-width="1.5" marker-end="url(#a)"/><rect x="200.0" y="77" width="260" height="45" rx="6" fill="#ffffff" stroke="#1a3a6b" stroke-width="1.5"/>
     <text x="330.0" y="94.5" text-anchor="middle" class="label" font-weight="bold">P6  GOVERNANCE &amp; RISK (GRM)</text>
     <text x="330.0" y="109.5" text-anchor="middle" class="sm">APRA CPS 234 | PSPF | Privacy Act | NIST AI RMF</text>
-    <text x="330.0" y="91" text-anchor="middle" class="cap">GRM-01 -> GRM-06</text><line x1="330" y1="510" x2="330" y2="500" stroke="#1a3a6b" stroke-width="1.5" marker-end="url(#a)"/><text x="330" y="512" text-anchor="middle" class="sm" font-style="italic">Foundation (P7 EE) >> Oversight (P6 GRM) -- each pillar depends on those below it</text>
+    <text x="330.0" y="91" text-anchor="middle" class="cap">GRM-01 -> GRM-07</text><line x1="330" y1="510" x2="330" y2="500" stroke="#1a3a6b" stroke-width="1.5" marker-end="url(#a)"/><text x="330" y="512" text-anchor="middle" class="sm" font-style="italic">Foundation (P7 EE) >> Oversight (P6 GRM) -- each pillar depends on those below it</text>
 </svg>

@@ -6,7 +6,7 @@ control **contributes to / overlaps**. It is **not** a satisfaction or equivalen
 ISM control covers far more than agentic AI. The overlay is maintained by hand in
 `data/ism_crosswalk.json` and regenerated into this view at each cycle.
 
-- Controls mapped: **69** of 69
+- Controls mapped: **69** of 71
 - Controls with at least one ISM reference: **67**
 - Controls with no single direct ISM anchor: **2** (they are agentic-AI-specific)
 - Distinct ISM controls cited: **101**

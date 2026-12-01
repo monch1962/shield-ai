@@ -1,14 +1,14 @@
 # SHIELD-AI Policy-as-Code
 
-This directory ships the framework's 69 controls as OPA/Rego policies with
+This directory ships the framework's 71 controls as OPA/Rego policies with
 deny-override assertions and per-control test vectors. Every control is
 implemented — none ship as stubs. The demo bundle in `demo/` is a reduced,
 self-contained subset for prospects; the full control set lives here.
 
-## Status (v1.25, November 30, 2026)
+## Status (v1.26, December 1, 2026)
 
-**All 69 controls implemented with deny-override assertions and per-control
-test vectors.** 348 OPA tests pass (`opa test policies
+**All 71 controls implemented with deny-override assertions and per-control
+test vectors.** 366 OPA tests pass (`opa test policies
 policies/tests demo/policies demo/tests`). Coverage by pillar:
 
 | Pillar | Controls |

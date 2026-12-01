@@ -2,7 +2,7 @@
 title: "SHIELD-AI(TM) Assessment Guide -- Consultant's Field Manual"
 subtitle: "Pillar & Control Breakdown with Assessment Methodology"
 author: "Security Architecture Practice"
-date: "November 30, 2026"
+date: "December 1, 2026"
 ---
 
 # Introduction
@@ -902,6 +902,41 @@ For managed agent platforms (Langflow, Bedrock AgentCore, Agent-as-a-Service), t
 | L4 | Continuous tenant-isolation verification; automated blocking of any cross-tenant access attempt; platform CVE monitoring. |
 
 **Regulatory Mapping:** NIST AI RMF (PROTECT -- PR.AC), EU AI Act (Art. 15(b)), ISO 42001 (Clause 8.4), ISM (Guidelines for System Management).
+
+---
+
+### IAM-11: Inter-Agent Delegation Graph Trust and Provenance
+
+**Explanation**
+When an agent delegates a task to another agent — a sub-agent, a peer, or a remote agent reached over an agent-to-agent protocol such as A2A — the delegation edge itself is a security boundary that carries identity, credentials, and capability. The delegation must carry verifiable, non-spoofable provenance that survives every hop: a signed chain-of-custody token carrying the originating principal, the chain, and the delegated scope, verified at each hop before the delegated task is acted on. Identity must never be established only at the transport layer for multi-hop chains, because a malicious intermediary can then silently harvest forwarded credentials. Cross-client context identifiers must be ownership-bound and verified before an agent attaches to or mutates another client's context, failing closed on mismatch. Capability and skill claims advertised by a peer must be verified rather than self-asserted. The organisation must also enforce a trust floor on delegation targets: a strong orchestrator must not hand a safety-critical subtask to a weaker or cheaper sub-agent below the task class's defined floor, because total-system safety lands at the weakest reader's level, not the orchestrator's.
+
+**Key Assessment Questions**
+
+1. Does every delegation across an agent boundary carry a signed chain-of-custody token verified at each hop?
+2. Is identity ever established only at the transport layer for multi-hop chains, allowing an intermediary to harvest forwarded credentials?
+3. Are cross-client context identifiers ownership-bound and verified before an agent attaches to or mutates another client's context, failing closed on mismatch?
+4. Are capability and skill claims advertised by peer agents verified rather than self-asserted?
+5. Is a trust floor enforced on delegation targets so safety-critical subtasks are never handed to sub-agents below the task class's defined floor?
+6. Is opaque delegation bounded (unattested scope) with out-of-band result verification for consequential tasks?
+7. Are delegate-edges audited with the same granularity as tool calls?
+
+**Artifacts to Examine**
+
+- Delegation chain / chain-of-custody token implementation and verification logs
+- Inter-agent context ownership and capability-claim verification configuration
+- Trust-floor policy for delegation targets (task class to minimum model/sub-agent capability mapping)
+- Delegation audit records and out-of-band verification results
+
+**Maturity Indicators**
+
+| Level | Indicator |
+|-------|-----------|
+| L1 | Agents delegate at will with no cross-hop provenance; identity is hop-local. |
+| L2 | Delegation logs captured; depth bounded; no trust floor. |
+| L3 | Signed chain-of-custody tokens verified at each hop; ownership-bound context IDs; capability claims verified; trust floor enforced for safety-critical task classes. |
+| L4 | Continuous provable-provenance verification across the delegation graph; automated blocking of below-floor or unverified delegations; delegation failures treated as incidents. |
+
+**Regulatory Mapping:** NIST AI RMF (GOVERN -- GV.AC), EU AI Act (Art. 14(b)), ISO 42001 (Clause 8.4), ISM (Guidelines for System Management).
 
 ---
 
@@ -2224,6 +2259,40 @@ Board and executive reporting provides a standardised dashboard and report that 
 
 ---
 
+### GRM-07: Oversight and Authorization Delegation Boundary
+
+**Explanation**
+The organisation must bound the delegation of the *review* and *decision-making* functions to agents, because frontier deployments now delegate not just work execution but the review and authorisation of that work — with humans reviewing under 0.01% of internal agent activity (Apollo Research Handoff, November 2026). Humans retain sovereign authority over a defined class of non-delegable decisions: safety gates, production release sign-off, financial approvals beyond a threshold, evaluation-chain integrity, and high-consequence go/no-go calls. Where internal deployments delegate work execution to agents, the human review loop must not be silently replaced by agent-review-of-agent-output without independent verification. The organisation tracks and reports depth-of-oversight-delegation so that removal of human oversight is a governed decision, not silent drift.
+
+**Key Assessment Questions**
+
+1. Is there a documented, board-visible register of non-delegable decision classes?
+2. Does each non-delegable decision require a logged human sign-off, with an audited override path?
+3. Where agents review agents' work, is an AI-filtered subset independently sampled and verified by humans?
+4. Is end-to-end detection efficacy and time-to-review-and-patch measured against deliberately seeded flaws?
+5. Is depth-of-oversight-delegation (the proportion of agent activity that stays in a human review loop versus heuristic-filtered automated review) tracked and reported?
+6. Does security policy/boundary configuration live in a tier that the agents under review, and their delegates, cannot write?
+
+**Artifacts to Examine**
+
+- Non-delegable decision register and audit log of human sign-offs and overrides
+- Independent verification programme for AI-filtered review (sampling, seeded-flaw testing)
+- Depth-of-oversight-delegation measurement and reporting
+- Policy tiering/sign-off architecture (delegates cannot write the policy they are reviewed by)
+
+**Maturity Indicators**
+
+| Level | Indicator |
+|-------|-----------|
+| L1 | No review/authorisation delegation controls; human oversight assumed without verification. |
+| L2 | Non-delegable decision classes documented; ad-hoc human review of agent output. |
+| L3 | Board-visible non-delegable register with logged sign-offs; independent sampling of AI-filtered review; oversight-depth reported. |
+| L4 | Continuous end-to-end detection-efficacy measurement; automated alerting on exceeded depth-of-oversight thresholds; policy-tiers delegates cannot write. |
+
+**Regulatory Mapping:** EU AI Act (Art. 14 -- Human Oversight), NIST AI RMF (GOVERN -- GV.AC), APRA CPS 234 (s.2 -- Board accountability).
+
+---
+
 # Section 7: Execution Environment (EE)
 
 ## Pillar Overview
@@ -2532,7 +2601,7 @@ Before arriving on site:
 
 ### Phase 2: Control Assessment (Weeks 1-2)
 
-For each of the 69 controls:
+For each of the 71 controls:
 
 1. **Interview** -- meet with the primary stakeholder(s) for the control's pillar. Ask the Key Assessment Questions listed in this guide.
 2. **Evidence collection** -- request the Artifacts to Examine. Score each artifact on a 1-5 scale:
@@ -2740,7 +2809,7 @@ For each of the 69 controls:
 
 # Appendix: Assessment Checklist Summary
 
-Use this quick-reference during the assessment to ensure all 69 controls have been evaluated:
+Use this quick-reference during the assessment to ensure all 71 controls have been evaluated:
 
 | # | Control | Assessed | Score (1-5) | Maturity (L1-L4) | Key Artifact Obtained | Notes |
 |---|---------|----------|-------------|-------------------|----------------------|-------|
@@ -2765,6 +2834,7 @@ Use this quick-reference during the assessment to ensure all 69 controls have be
 | 19 | IAM-07: Delegation chain enforcement | ? | | | | |
 | 20 | IAM-08: Credential scope narrowing | ? | | | | |
 | 21 | IAM-09: Multi-tenant isolation | ? | | | | |
+| 22 | IAM-11: Inter-agent delegation trust | ? | | | | |
 | 22 | DS-01: Data classification | ? | | | | |
 | 23 | DS-02: Inference protection | ? | | | | |
 | 24 | DS-03: Memory sanitisation | ? | | | | |
@@ -2799,6 +2869,7 @@ Use this quick-reference during the assessment to ensure all 69 controls have be
 | 53 | GRM-04: Third-party AI risk | ? | | | | |
 | 54 | GRM-05: Regulatory mapping | ? | | | | |
 | 55 | GRM-06: Board reporting | ? | | | | |
+| 56 | GRM-07: Oversight delegation boundary | ? | | | | |
 | 56 | EE-01: Execution boundary enforcement | ? | | | | |
 | 57 | EE-02: Infrastructure API access control | ? | | | | |
 | 58 | EE-03: Resource usage limiting | ? | | | | |
@@ -2822,7 +2893,7 @@ Use this quick-reference during the assessment to ensure all 69 controls have be
 
 ---
 
-*SHIELD-AI Assessment Guide v1.25 -- November 30, 2026 (aligned to framework v1.25)*
-*Version history: v1.0 July 2026 (initial release); refreshed for framework v1.8 August 2026 (60 controls); refreshed for framework v1.9 August 31, 2026 (61 controls, TP-13); refreshed for framework v1.10 September 1, 2026 (62 controls, TP-14; FF-01/FF-06/FF-07 adopted into Section 8 methodology and Phase 2 evidence collection)*; refreshed for framework v1.11 September 7, 2026 (62 controls, MS-08/EE-07 guidance extensions); refreshed for framework v1.12 September 19, 2026 (63 controls, TP-15; EE-01/TP-06/EE-07 guidance extensions); refreshed for framework v1.14 September 25, 2026 (63 controls; MS-08/EE-08/GRM-04 guidance extensions for INC-60..INC-62); refreshed for framework v1.15 September 28, 2026 (63 controls; EE-08/EE-05/TP-15 guidance extensions for INC-64..INC-65); refreshed for framework v1.16 October 5, 2026 (63 controls; TP-14/MS-11/EE-07 guidance extensions for INC-66..INC-69); refreshed for framework v1.17 October 1, 2026 (67 controls; MS-13/MS-14/DS-08/IAM-10 new, G28-G32); refreshed for framework v1.18 October 5, 2026 (67 controls; TP-15/MS-08/EE-07 guidance extensions for INC-74..INC-76); refreshed for framework v1.19 October 12, 2026 (67 controls; EE-07/MS-08 guidance extensions for INC-77..INC-78); refreshed for framework v1.20 November 7, 2026 (69 controls; MS-15/TP-16 new for G33/G34; EE-01/MS-09/MS-13/TP-15 guidance extensions for INC-79..INC-84; FF-02/FF-03/FF-04/FF-05 adopted into Section 8 and Phase 2); refreshed for framework v1.21 November 8, 2026 (69 controls; TP-16/MS-08/TP-15 guidance extensions for INC-85..INC-90); refreshed for framework v1.22 November 9, 2026 (69 controls; TP-15/MS-10/TP-16 guidance extensions for INC-91..INC-92); refreshed for framework v1.23 November 16, 2026 (69 controls; MS-08/TP-15 guidance extensions for INC-93..INC-96); refreshed for framework v1.24 November 23, 2026 (69 controls; DS-08/MS-13/EE-01 guidance extensions for INC-97..INC-99); refreshed for framework v1.25 November 30, 2026 (69 controls; MS-08/MS-09/MS-13/TP-15/TP-16/EE-01/EE-08 guidance extensions for INC-100..INC-103)
+*SHIELD-AI Assessment Guide v1.26 -- December 1, 2026 (aligned to framework v1.26)*
+*Version history: v1.0 July 2026 (initial release); refreshed for framework v1.8 August 2026 (60 controls); refreshed for framework v1.9 August 31, 2026 (61 controls, TP-13); refreshed for framework v1.10 September 1, 2026 (62 controls, TP-14; FF-01/FF-06/FF-07 adopted into Section 8 methodology and Phase 2 evidence collection)*; refreshed for framework v1.11 September 7, 2026 (62 controls, MS-08/EE-07 guidance extensions); refreshed for framework v1.12 September 19, 2026 (63 controls, TP-15; EE-01/TP-06/EE-07 guidance extensions); refreshed for framework v1.14 September 25, 2026 (63 controls; MS-08/EE-08/GRM-04 guidance extensions for INC-60..INC-62); refreshed for framework v1.15 September 28, 2026 (63 controls; EE-08/EE-05/TP-15 guidance extensions for INC-64..INC-65); refreshed for framework v1.16 October 5, 2026 (63 controls; TP-14/MS-11/EE-07 guidance extensions for INC-66..INC-69); refreshed for framework v1.17 October 1, 2026 (67 controls; MS-13/MS-14/DS-08/IAM-10 new, G28-G32); refreshed for framework v1.18 October 5, 2026 (67 controls; TP-15/MS-08/EE-07 guidance extensions for INC-74..INC-76); refreshed for framework v1.19 October 12, 2026 (67 controls; EE-07/MS-08 guidance extensions for INC-77..INC-78); refreshed for framework v1.20 November 7, 2026 (69 controls; MS-15/TP-16 new for G33/G34; EE-01/MS-09/MS-13/TP-15 guidance extensions for INC-79..INC-84; FF-02/FF-03/FF-04/FF-05 adopted into Section 8 and Phase 2); refreshed for framework v1.21 November 8, 2026 (69 controls; TP-16/MS-08/TP-15 guidance extensions for INC-85..INC-90); refreshed for framework v1.22 November 9, 2026 (69 controls; TP-15/MS-10/TP-16 guidance extensions for INC-91..INC-92); refreshed for framework v1.23 November 16, 2026 (69 controls; MS-08/TP-15 guidance extensions for INC-93..INC-96); refreshed for framework v1.24 November 23, 2026 (69 controls; DS-08/MS-13/EE-01 guidance extensions for INC-97..INC-99); refreshed for framework v1.25 November 30, 2026 (69 controls; MS-08/MS-09/MS-13/TP-15/TP-16/EE-01/EE-08 guidance extensions for INC-100..INC-103); refreshed for framework v1.26 December 1, 2026 (71 controls; IAM-11 and GRM-07 new for G35/G36; delegation-trust and oversight-delegation guidance for INC-104..INC-106)
 *For use by SHIELD-AI Practitioners and Assessors*
 *Security Architecture Practice*

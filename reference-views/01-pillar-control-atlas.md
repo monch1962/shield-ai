@@ -56,6 +56,7 @@ the foundation).
 | IAM-08 | Credential scope narrowing |
 | IAM-09 | Multi-tenant agent platform isolation |
 | IAM-10 | Taint-tracked least-privilege subagent scoping |
+| IAM-11 | Inter-agent delegation graph trust and provenance |
 
 ### DS — Data Security
 
@@ -112,6 +113,7 @@ the foundation).
 | GRM-04 | Third-party AI risk management |
 | GRM-05 | Regulatory mapping and compliance reporting |
 | GRM-06 | Board and executive reporting |
+| GRM-07 | Oversight and authorization delegation boundary |
 
 ## Signal for architects
 

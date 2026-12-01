@@ -4,7 +4,7 @@
 
 A sovereign Australian framework for securing agentic AI systems, designed for Australian enterprises and government bodies. Mapped to all relevant Australian regulatory frameworks and independent of cloud providers, LLMs, and industry verticals.
 
-**Current version:** [v1.25](CHANGELOG.md) (November 30, 2026) — 69 controls, 103 incidents, 34 gaps
+**Current version:** [v1.26](CHANGELOG.md) (December 1, 2026) — 71 controls, 106 incidents, 36 gaps
 
 ---
 
@@ -21,7 +21,7 @@ shield-ai/
 │   ├── shield-ai-tooling-map.md               Tools/processes covering all controls
 │   ├── shield-ai-deep-review-*.md             Monthly deep-review records (2026-08, 2026-09, 2026-11)
 │   └── shield-ai-reference-architecture-walkthrough.md
-├── assessment-guide/     Consultant's field manual (7 pillars × 69 controls)
+├── assessment-guide/     Consultant's field manual (7 pillars × 71 controls)
 ├── presentations/        Slide decks + static deliverables
 │   ├── business-deck/         14-slide business decision-maker deck
 │   ├── technical-deck/        27-slide technical SME deck
@@ -35,8 +35,8 @@ shield-ai/
 │   ├── aware-super/       Aware Super production-AI briefing
 │   ├── nbn/               NBN Co national-infrastructure briefing
 │   └── retailer/          Retail-sector briefing
-├── exploits/             Novel AI exploit catalog (G1–G34, one entry per type)
-├── policies/             Policy-as-code controls (69 Rego/OPA, deny-override)
+├── exploits/             Novel AI exploit catalog (G1–G36, one entry per type)
+├── policies/             Policy-as-code controls (71 Rego/OPA, deny-override)
 ├── case-studies/         Sanitised field-validation records
 ├── reference-impl/       Milestone 2: runnable Go sidecar + OPA + telemetry
 ├── demo/                 Demo policies + OPA inputs/tests + docker-compose
@@ -48,7 +48,7 @@ shield-ai/
 ## Framework at a Glance
 
 - **7 Pillars:** Model Security (MS) · Identity & Access (IAM) · Data Security (DS) · Tool & Pipeline Security (TP) · Monitoring & Incident Response (MIR) · Governance & Risk Management (GRM) · Execution Environment (EE)
-- **69 Controls** across all pillars, each with implementation guidance, maturity indicators and regulatory mappings, shipping as executable Rego deny-override policy with test vectors (see `policies/`).
+- **71 Controls** across all pillars, each with implementation guidance, maturity indicators and regulatory mappings, shipping as executable Rego deny-override policy with test vectors (see `policies/`).
 - **4 Maturity Levels:** L1 (Initial) → L2 (Managed) → L3 (Defined) → L4 (Optimised)
 - **Regulatory Alignment:** ISM, Essential Eight, SOCI Act, APRA CPS 234, PSPF, Privacy Act 1988, OWASP LLM Top 10 v2, NIST AI RMF, EU AI Act, ISO/IEC 42001, Google SAIF, MITRE ATLAS, AU Mandatory Guardrails (proposed)
 
@@ -56,16 +56,16 @@ shield-ai/
 
 - **[Framework](framework/shield-ai-framework.md)** — principles, pillars, control mappings, emerging-trends coverage (2026–2029)
 - **[Implementation Architecture](framework/shield-ai-implementation-architecture.md)** — deployable component model with full SVG diagram set
-- **[Gap Analysis](framework/shield-ai-gap-analysis.md)** — sandbox-escape incident research driving framework evolution (v1.25, 103 incidents, 34 gaps)
+- **[Gap Analysis](framework/shield-ai-gap-analysis.md)** — sandbox-escape incident research driving framework evolution (v1.26, 106 incidents, 36 gaps)
 - **[Watchlist](framework/shield-ai-watchlist.md)** — components under active monitoring; rebuilt and replaced each monthly deep-review cycle
-- **[Novel AI Exploit Catalog](exploits/README.md)** — one entry per exploit type (G1–G34) mapped to covering controls
-- **[Tooling and Process Map](framework/shield-ai-tooling-map.md)** — tools and processes covering all 69 controls, with L1–L4 adoption roadmap
+- **[Novel AI Exploit Catalog](exploits/README.md)** — one entry per exploit type (G1–G36) mapped to covering controls
+- **[Tooling and Process Map](framework/shield-ai-tooling-map.md)** — tools and processes covering all 71 controls, with L1–L4 adoption roadmap
 - **[Assessment Guide](assessment-guide/shield-ai-assessment-guide.md)** — consultant's field manual with per-control assessment questions, artifacts, maturity indicators
 - **[Control Schema](assets/shield-ai-control-schema.json)** — machine-readable control definitions for tooling and automation
-- **[Policy-as-Code](policies/)** — the 69 controls as executable deny-override Rego policies with test vectors (see `policies/README.md`)
+- **[Policy-as-Code](policies/)** — the 71 controls as executable deny-override Rego policies with test vectors (see `policies/README.md`)
 - **[Case Studies](case-studies/README.md)** — sanitised field-validation records
 - **[Field Findings](framework/shield-ai-field-findings.md)** — lessons staged for the next framework cycle
-- **[Changelog](CHANGELOG.md)** — full release history (v1.1 → v1.23)
+- **[Changelog](CHANGELOG.md)** — full release history (v1.1 → v1.26)
 
 ## How to View Slides
 

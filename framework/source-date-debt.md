@@ -28,3 +28,4 @@ that pool to 100% while keeping every date verifiable — no date was invented.
 
 | INC | first_seen (CHANGELOG) | why no parseable `Month D, YYYY` | action |
 |-----|------------------------|-----------------------------------|--------|
+| INC-104 | December 1, 2026 | source blockquote states only "November 2026" for arXiv 2611.17520, with no day published | add the arXiv submission day to the blockquote once the primary source exposes it |

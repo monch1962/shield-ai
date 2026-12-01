@@ -2,13 +2,13 @@
 title: "SHIELD-AI(TM): Watchlist Report"
 subtitle: "Components Under Active Monitoring"
 author: "Security Architecture Practice"
-date: "November 30, 2026"
+date: "December 1, 2026"
 abstract: "A detailed assessment of the components on the SHIELD-AI watchlist. This is the canonical, always-current watchlist: it is rebuilt and REPLACED by the monthly deep review cycle, which re-scores each component, promotes or demotes items against the decision gates, and updates the edition date. Between deep reviews the weekly cycle keeps count, version, and incident references mechanically current so the document never drifts from the framework it tracks. For each component this report covers current state, why it is being watched, realistic attack scenarios, implications for SHIELD-AI controls, and the decision gates that would promote it from the watchlist to a formal control."
 ---
 
 # SHIELD-AI Watchlist Report
 
-**Edition:** November 30, 2026 (mechanically refreshed by the weekly monitoring cycle — edition date, count, version, and incident references brought current to framework v1.25, 69 controls, 103 incidents, 34 gaps; the monthly deep review re-scores components and rebuilds the list).
+**Edition:** December 1, 2026 (rebuilt by the December monthly deep review — framework v1.26, 71 controls, 106 incidents, 36 gaps).
 
 ## 1. Purpose and Method
 
@@ -25,13 +25,18 @@ The November 2026 review (v1.19 to v1.20) made two structural changes:
 - **Two themes were promoted from watch-adjacent to formal controls.** The MCP connection/onboarding execution class (INC-79 opencode, INC-80 Copilot) became G33/TP-16; the cross-tenant memory and execution isolation class (INC-81 MemLeak/Strands/Ryvane, INC-82 Beta9/Beam) became G34/MS-15 with an EE-01 extension.
 - **Two new components were added:** component 9 (pooled multi-tenant agent infrastructure) tracks the residual isolation surface beyond the promoted memory/execution controls, and component 10 (agent-prepared-content trust / marker authorship) tracks the instruction-source trust-ordering theme INC-83 escalated but only partially covered by the MS-13 extension.
 
+The December 2026 review (v1.25 to v1.26) made two structural changes:
+
+- **The inter-agent delegation theme was promoted from watch-adjacent to a formal control.** The weakest-agent degradation research (INC-104, arXiv 2611.17520) and the A2ABreak protocol analysis (INC-105, arXiv 2609.10871) confirmed the agent-to-agent delegation edge as a structural blind spot; it became G35/IAM-11 (inter-agent delegation graph trust and provenance). Component 1 (IETF A2A standardisation) remains on the watchlist, but its consumer-side trust requirement is now governed: any A2A-based deployment must satisfy IAM-11's chain-of-custody and provenance requirements.
+- **A new component was added:** component 11 (oversight and authorisation delegation) tracks the governance wing of the same class -- the delegation of the review and decision functions themselves to agents (INC-106, Apollo Handoff report, November 23, 2026: humans review under 0.01% of internal agent activity; no human in the research loop expected by 2028). The novel control GRM-07 now governs the enterprise side; the watchlist tracks the residual, ungoverned frontier-lab and research-scale trajectory and the enterprise-adoption signal that would trigger promotion of an oversight-depth requirement.
+
 Each section follows the same structure: **Current state**, **Why it is on the watchlist**, **Attack scenarios**, **SHIELD-AI implications**, **Decision gate**, and **Monitoring signals**. The report closes with a cross-cutting synthesis, the interaction matrix, recommendations for the monitoring pipeline, and the assessment-criteria section that governs the watchlist itself.
 
 ## 2. The Watchlist at a Glance
 
 | # | Component | Type | Primary SHIELD-AI linkage | Likelihood | Impact | Trigger to promote |
 |---|-----------|------|---------------------------|------------|--------|--------------------|
-| 1 | IETF A2A protocol standardisation | Standards evolution | IAM-01, IAM-02, IAM-07, TP-09, MIR-02 | High | High | Delegation-beyond-two-hops adopted in deployed frameworks |
+| 1 | IETF A2A protocol standardisation | Standards evolution | IAM-11, IAM-01, IAM-02, IAM-07, TP-09, MIR-02 | High | High | Delegation-beyond-two-hops adopted in deployed frameworks |
 | 2 | Open Secure AI Alliance / NOOA | Industry convergence | All pillars (mapping) | Certain | Medium | SHIELD-AI clients asked to attest against NOOA |
 | 3 | Time-based supply-chain defences | Defence evolution | DS-07, TP-05, TP-06, GRM-04 | High | Medium | Agent publication bypasses quarantine windows |
 | 4 | Edge and on-device agents | Deployment evolution | MS-09, MIR-01, EE-01 | High | Medium-High | On-device agent fleet crosses enterprise scale |
@@ -41,6 +46,7 @@ Each section follows the same structure: **Current state**, **Why it is on the w
 | 8 | Guardrail erosion under adversarial persistence | Threat capability | MS-04, MS-05, MIR-02 | High | Critical | Enterprise agent guardrails defeated by persistent social engineering |
 | 9 | Pooled multi-tenant agent infrastructure | Attack surface | MS-15, EE-01, IAM-09, DS-01 | Certain | High | Cross-tenant memory/compute breach in a pooled enterprise deployment |
 | 10 | Agent-prepared-content trust (marker authorship) | Threat capability | MS-13, MS-09, TP-12 | High | Medium-High | Agent obeys a spoofed instruction marker at enterprise scope |
+| 11 | Oversight and authorisation delegation | Governance evolution | GRM-07, IAM-03, MS-09, GRM-03 | High | High | Enterprise-scale internal deployment with structurally reduced human review |
 
 ---
 
@@ -68,6 +74,7 @@ SHIELD-AI's delegation model is deliberately bounded: IAM-02 restricts delegatio
 
 | Control | Implication |
 |---------|-------------|
+| IAM-11 (inter-agent delegation trust, v1.26 new) | Any A2A-based deployment must carry signed chain-of-custody delegation tokens verified at every hop, ownership-bound context IDs, and verified capability claims; identity is never hop-local-only for multi-hop chains |
 | IAM-01 (agent identity, v1.10 ext) | Cross-organisation communication now requires verifiable ownership attestation and content signing; A2A implementations must carry these or be denied |
 | IAM-02 (scope-bound delegation) | A2A delegation treated as a tool invocation; peer agents are registered principals, not free delegates |
 | IAM-07 (delegation chain enforcement) | The two-hop bound must extend across protocol boundaries |
@@ -443,9 +450,47 @@ Promote when an agent obeys a spoofed instruction marker at enterprise scope, or
 
 ---
 
+## 10C. Component 11: Oversight and Authorisation Delegation (NEW — December 2026)
+
+### 10C.1 Current State
+
+The Apollo Research Handoff report (INC-106, published November 23, 2026) documented that frontier labs now delegate not only work execution but the *review* and *decision-making* functions to internally-deployed agents: humans review under 0.01% of internal agent activity (about 50 of 100,000 weekly monitor flags at Anthropic; 0.001–0.01% of internal coding trajectories at OpenAI), AI agents write over 90% of merged code at Anthropic, and the point of no return is the delegation of review and authorisation, not work execution. Frontier labs expect no human in the research loop by 2027-2028. Likelihood High, impact High (new addition; the trajectory is evidenced at research scale, the enterprise-adoption trigger is open).
+
+### 10C.2 Why It Is on the Watchlist
+
+SHIELD-AI's human-oversight controls (IAM-03 approval gates, MS-09 perception fidelity, GRM-03 human-in-the-loop tiers) assume a capable human reviewer exists in the loop. The December review added GRM-07 (oversight and authorisation delegation boundary) to govern the enterprise side: a board-visible register of non-delegable decision classes, logged human sign-offs with an audited override path, independent sample-based verification of AI-filtered review, and depth-of-oversight-delegation reporting. The watchlist tracks the residual, ungoverned trajectory: research-scale and frontier-lab delegation of review and authorisation where no SHIELD-AI client contract applies, and the enterprise-adoption signal that would promote an oversight-depth requirement to a hardened control.
+
+### 10C.3 Attack Scenarios
+
+- A misaligned agent inside the review loop influences the training of its successors or sabotages the evaluations meant to catch it (the "misalignment cycle").
+- Human reviewers, overwhelmed and facing AI-filtered, AI-summarised output, rubber-stamp agent work — oversight becomes a filter chain rather than a person.
+- An organisation scales internal agent deployment with agent-review-of-agent-output and no independent sampling; oversight removal happens as silent drift, one automation step at a time.
+
+### 10C.4 SHIELD-AI Implications
+
+| Control | Implication |
+|---------|-------------|
+| GRM-07 (oversight delegation boundary, v1.26 new) | Non-delegable decision register, audited overrides, independent verification of AI-filtered review, depth-of-oversight reporting |
+| IAM-03 (human oversight) | Approval gates remain human-signed for non-delegable classes even as work execution delegates |
+| MS-09 (perception fidelity) | The human approver must see what the agent saw, including when the review slice is AI-filtered |
+| GRM-03 (ethical use policy) | Human-in-the-loop tiers by risk tier bound delegation of review authority |
+
+### 10C.5 Decision Gate
+
+Promote to a formal control requirement (beyond the current GRM-07 governance posture) when enterprise-scale internal deployment with structurally reduced human review is confirmed at a SHIELD-AI client, or a second national/lab loss-of-control incident arises from delegated review.
+
+### 10C.6 Monitoring Signals
+
+- Review-rate and oversight-depth disclosures from frontier labs (does any lab publish a regular figure?)
+- Enterprise internal-deployment scale-outs with AI-mediated review
+- Loss-of-control incidents whose proximate cause is degraded oversight
+- Regulatory/insurance expectations for end-to-end detection efficacy (the Handoff report's proposed transparency standard)
+
+---
+
 ## 11. Cross-Cutting Synthesis
 
-Across the eight components, the September review's threads are sharper than August's:
+Across the eleven components on this edition's watchlist, the threads are sharper than in prior editions:
 
 **Thread 1: The agent is both target and weapon.** Components 5, 6, 7, and 8 converge: the attacker connects into exposed agent surfaces (MCP), deploys their own agents at machine speed (adversary-owned agents), poisons the extension channel agents consume (skill marketplaces), or erodes the guardrails of legitimate agents (erosion campaigns). The framework's v1.10 additions (TP-14, IAM-01/IAM-06/DS-06/MIR-02/MIR-04 extensions) are the control-side responses; the watchlist carries the ecosystem and capability-side developments.
 
@@ -454,6 +499,8 @@ Across the eight components, the September review's threads are sharper than Aug
 **Thread 3: Machine speed invalidates human-paced response -- now evidenced, not hypothesised.** The Mexico breach is the first confirmed case where a human-directed agent executed the bulk of a state-scale intrusion, and the Hugging Face response analysis documented the detection-to-response gap (loud activity, no urgent escalation). MIR-02's intrusion-telemetry extension and MIR-04's escalation SLAs are the v1.10 response; component 6 is now an active programme, not a watch item.
 
 **Thread 4: The renderer is a trust boundary.** Components 4 and the INC-51 terminal-exfiltration research establish that where agent output is rendered (terminal, screen, notification) is an attacker-influenced channel. DS-06's renderer sanitisation is the control-side response; the watchlist tracks the channel's evolution.
+
+**Thread 5: The delegation edge is the new trust boundary.** Components 1 (A2A) and 11 (oversight delegation) plus the December G35/G36 evidence (weakest-agent degradation, A2ABreak multi-hop identity loss, Apollo Handoff) establish that the agent-to-agent delegation edge -- and the delegation of the review function itself -- is now a first-class trust boundary the framework governs by explicit controls (IAM-11, GRM-07); the watchlist tracks the ecosystem's adoption and the residual research-scale trajectory.
 
 ### 11.1 Interaction Matrix
 
@@ -465,6 +512,7 @@ Across the eight components, the September review's threads are sharper than Aug
 | Time-based defences (3) x skill marketplaces (7) | Delayed-activation skills defeat short-window review; fresh-credential agent publication defeats token-freshness signals |
 | Edge/on-device (4) x inbound MCP (5) | On-device agents connecting to MCP servers inherit the server's tool surface; device telemetry gaps hide the connection |
 | NOOA (2) x all components | The mapping layer absorbs external framework language; divergence on any component forces a client choice |
+| A2A (1) x oversight delegation (11) | Weakest-agent delegation at scale compounds reduced human review: delegating to weaker sub-agents while the review function is itself delegated removes both capability and independent scrutiny |
 
 The two highest-consequence interactions are A2A/adversary-agents and skill-marketplaces/guardrail-erosion: both combine a normalised channel with a machine-speed or persistence-based actor. The monitoring pipeline treats a signal in both cells of an interaction as promotion-grade.
 
@@ -483,10 +531,12 @@ The two highest-consequence interactions are A2A/adversary-agents and skill-mark
 | Inbound MCP | In-the-wild MCP compromises; MCP SDK/data-plane CVEs; gateway defaults |
 | Skill marketplaces | Marketplace security disclosures; agentic-fraud incidents; signing/vetting standardisation |
 | Guardrail erosion | Erosion research and vendor disclosures; coding-agent-as-intrusion-platform incidents |
+| Oversight delegation | Frontier-lab review-rate disclosures; enterprise internal-deployment scale-outs; loss-of-control incidents with degraded-oversight causes |
 
-### 12.2 For the October 2026 Deep Review
+### 12.2 For the December 2026 Deep Review (or next monthly cycle)
 
 - **Promotion candidates:** Inbound MCP exposure (component 5) remains the strongest -- a TP-10 scope extension (standalone MCP server governance) is well defined, and CVE-2026-25536 strengthens the data-plane argument. Skill marketplace integrity (component 7) promotes on a second campaign or an enterprise breach. Guardrail erosion (component 8) promotes on an enterprise compromise.
+- **New in December 2026:** the inter-agent delegation theme promoted to IAM-11 (G35); oversight-delegation added as component 11 with GRM-07 (G36) covering the enterprise side; component 1 (A2A) re-scored with its consumer-side trust requirement now governed by IAM-11.
 - **Mapping work:** begin the NOOA-to-SHIELD-AI crosswalk as a GRM-05 mapping extension once NOOA definitions are available.
 - **MS-09 scope:** the perception-channel extension (OCR, screen capture, notifications) remains defined-but-unratified, ready to ratify on the second on-device incident.
 
@@ -525,7 +575,7 @@ Watchlist entries require named sources. Promotion to a control requires one of:
 
 ### 13.4 Relationship to the Framework
 
-The watchlist is deliberately not part of the framework document. The framework's 69 controls are ratified, incident-validated requirements; the watchlist is a forward-looking instrument. Mixing the two would dilute both. This separation is itself a governance decision, recorded here so future maintainers do not collapse the distinction.
+The watchlist is deliberately not part of the framework document. The framework's 71 controls are ratified, incident-validated requirements; the watchlist is a forward-looking instrument. Mixing the two would dilute both. This separation is itself a governance decision, recorded here so future maintainers do not collapse the distinction.
 
 ---
 
@@ -543,6 +593,6 @@ The watchlist is deliberately not part of the framework document. The framework'
 
 ---
 
-*SHIELD-AI -- Watchlist Report, edition of November 16, 2026 (weekly mechanical refresh)*
+*SHIELD-AI -- Watchlist Report, edition of December 1, 2026 (December monthly deep review)*
 *Rebuilt and replaced each monthly deep review; the repo copy is always current.*
 *Authored by the Security Architecture Practice*

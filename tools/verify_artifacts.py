@@ -28,9 +28,9 @@ os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from control_metadata import control_count_text, pillar_ranges
 
-EXPECTED_VERSION = "v1.25"
-EXPECTED_COUNT = 69
-EXPECTED_EDITION = "November 30, 2026"
+EXPECTED_VERSION = "v1.26"
+EXPECTED_COUNT = 71
+EXPECTED_EDITION = "December 1, 2026"
 CONTROL_ID = re.compile(r"^\- (MS|IAM|DS|TP|MIR|GRM|EE)-[0-9]+")
 
 failures = []
@@ -115,7 +115,7 @@ def main():
     for doc, markers in [
         ("framework/shield-ai-framework.pdf", ["MS-12", "TP-12", "TP-13", f"{EXPECTED_COUNT} controls"]),
         ("framework/shield-ai-gap-analysis.pdf", ["INC-44", "MS-12", "TP-13"]),
-        ("framework/shield-ai-implementation-architecture.pdf", ["MS-01..MS-12", "TP-01..TP-15"]),
+        ("framework/shield-ai-implementation-architecture.pdf", ["MS-01..MS-15", "TP-01..TP-16"]),
         ("framework/shield-ai-tooling-map.pdf", [f"{EXPECTED_COUNT} controls"]),
         ("assessment-guide/shield-ai-assessment-guide.pdf", [f"{EXPECTED_COUNT} controls"]),
         ("presentations/what-is-shield-ai.pdf", [f"{EXPECTED_COUNT} controls"]),

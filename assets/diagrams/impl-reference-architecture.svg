@@ -69,7 +69,7 @@
   <rect x="620" y="330" width="230" height="90" rx="6" fill="#ffffff" stroke="#1a3a6b" stroke-width="1.5"/>
     <text x="735.0" y="379.0" text-anchor="middle" class="label" font-size="12" font-weight="bold">Identity Plane</text>
     <text x="735.0" y="397.0" text-anchor="middle" class="sm">SPIFFE/SPIRE, JIT creds, delegation</text>
-    <text x="735.0" y="347" text-anchor="middle" class="cap">IAM-01..10</text>
+    <text x="735.0" y="347" text-anchor="middle" class="cap">IAM-01..11</text>
   <rect x="880" y="330" width="220" height="90" rx="6" fill="#ffffff" stroke="#1a3a6b" stroke-width="1.5"/>
     <text x="990.0" y="369.0" text-anchor="middle" class="label" font-size="12" font-weight="bold">External Tools / APIs</text>
     <text x="990.0" y="387.0" text-anchor="middle" class="sm">databases, SaaS, code exec (sandboxed)</text>

@@ -6,9 +6,9 @@ to a Rego policy in `policies/` (`shield_ai_{pillar}_{control}.rego`) that is
 evaluated by the OPA test suite — so a control is only considered verified when
 its policy holds.
 
-This view is derived from the policy files themselves: **69** implemented
-policies (**69/69** marked IMPLEMENTED), 
-**302** deny rules across the suite.
+This view is derived from the policy files themselves: **71** implemented
+policies (**71/71** marked IMPLEMENTED), 
+**319** deny rules across the suite.
 
 ![Control outcome diagram](../assets/diagrams/control-outcomes-diagram.svg)
 
@@ -68,6 +68,7 @@ policies (**69/69** marked IMPLEMENTED),
 | **IAM-08** | Verify that credential scope narrowing holds under agent action | `shield_ai_iam_iam-08.rego` | 4 (✓) | (none) | - |
 | **IAM-09** | Verify that multi-tenant agent platform isolation holds under agent action | `shield_ai_iam_iam-09.rego` | 3 (✓) | (none) | - |
 | **IAM-10** | Verify that taint-tracked least-privilege subagent scoping holds under agent action | `shield_ai_iam_iam-10.rego` | 8 (✓) | L4 | NIST AI RMF: PROTECT (PR.AC); OWASP: LLM08 (Excessive Agency); EU AI Act: Art. 14(b) |
+| **IAM-11** | Verify that inter-agent delegation graph trust and provenance holds under agent action | `shield_ai_iam_iam-11.rego` | 9 (✓) | (none) | - |
 
 ## DS — Data Security
 
@@ -124,6 +125,7 @@ policies (**69/69** marked IMPLEMENTED),
 | **GRM-04** | Verify that third-party ai risk management holds under agent action | `shield_ai_grm_grm-04.rego` | 4 (✓) | (none) | - |
 | **GRM-05** | Verify that regulatory mapping and compliance reporting holds under agent action | `shield_ai_grm_grm-05.rego` | 3 (✓) | (none) | - |
 | **GRM-06** | Verify that board and executive reporting holds under agent action | `shield_ai_grm_grm-06.rego` | 3 (✓) | (none) | - |
+| **GRM-07** | Verify that oversight and authorization delegation boundary holds under agent action | `shield_ai_grm_grm-07.rego` | 8 (✓) | (none) | - |
 
 ## Reading the table
 

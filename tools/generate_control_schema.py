@@ -1339,6 +1339,34 @@ reg("GRM-06", "Board and Executive Reporting", "GRM",
               "NIST AI RMF": "GOVERN (GV.OV)"},
     tags=["CPS234", "NIST"])
 
+reg("GRM-07", "Oversight and Authorization Delegation Boundary", "GRM",
+    "The organisation must bound the delegation of the review and decision-making functions to agents: humans retain sovereign authority over a defined class of non-delegable decisions -- safety gates, production release sign-off, financial approvals beyond a threshold, evaluation-chain integrity, and high-consequence go/no-go calls. Where internal deployments delegate work execution to agents, the human review loop must not be silently replaced by agent-review-of-agent-output without independent verification. Maintain an explicit, board-visible register of non-delegable decision classes with logged human sign-off and an audited override path; where agents review other agents' work, independently sample and verify an AI-filtered subset (end-to-end detection efficacy and time-to-review-and-patch against deliberately seeded flaws); track and report depth-of-oversight-delegation, the proportion of internal agent activity that stays in a human review loop versus heuristic-filtered automated review, so that removal of human oversight is a governed decision rather than silent drift. Addresses the Apollo Research Handoff finding (November 23, 2026): humans review under 0.01% of internal agent activity and the point of no return is the delegation of review and authorisation, not work execution; a misaligned agent inside the review loop can influence its successors' training or sabotage the evaluations meant to catch it.",
+    "Bound the delegation of review and decision-making to agents; keep non-delegable decision classes human-signed and independently verify AI-filtered review.",
+    [
+        "No review/authorisation delegation controls; human oversight assumed without verification.",
+        "Non-delegable decision classes documented; ad-hoc human review of agent output.",
+        "Board-visible non-delegable register with logged human sign-offs; independent sampling of AI-filtered review; oversight-depth reported.",
+        "Continuous end-to-end detection-efficacy measurement; automated alerting on exceeded depth-of-oversight thresholds; policy tiers delegates cannot write.",
+    ],
+    [
+        "Is there a documented, board-visible register of non-delegable decision classes?",
+        "Does each non-delegable decision require a logged human sign-off, with an audited override path?",
+        "Where agents review agents' work, is an AI-filtered subset independently sampled and verified by humans?",
+        "Is end-to-end detection efficacy and time-to-review-and-patch measured against deliberately seeded flaws?",
+        "Is depth-of-oversight-delegation tracked and reported?",
+        "Does security policy/boundary configuration live in a tier that the agents under review, and their delegates, cannot write?",
+    ],
+    [
+        "Non-delegable decision register and audit log of human sign-offs and overrides",
+        "Independent verification programme for AI-filtered review (sampling, seeded-flaw testing)",
+        "Depth-of-oversight-delegation measurement and reporting",
+        "Policy tiering/sign-off architecture (delegates cannot write the policy they are reviewed by)",
+    ],
+    mappings={"EU AI Act": "Art. 14 -- Human Oversight",
+              "NIST AI RMF": "GOVERN (GV.AC)",
+              "APRA CPS 234": "s.2 -- Board accountability"},
+    tags=["human-oversight", "delegation", "governance"])
+
 
 
 # ============================================
@@ -1660,6 +1688,32 @@ reg("IAM-10", "Taint-Tracked Least-Privilege Subagent Scoping", "IAM",
     ],
     {"NIST AI RMF": "PROTECT (PR.AC)", "OWASP": "LLM08 (Excessive Agency)", "EU AI Act": "Art. 14(b)", "ISM": "Guidelines for System Management"},
     ["taint-tracking", "least-privilege", "external-input", "subagent-scope"])
+
+reg("IAM-11", "Inter-Agent Delegation Graph Trust and Provenance", "IAM",
+    "The delegation edges between agents must carry verifiable, non-spoofable provenance that propagates across every hop -- a signed delegation token (OAuth 2.0 Token Exchange or an equivalent chain-of-custody primitive) carrying the originating principal, the delegation chain, and the delegated scope, verified at each hop before an agent acts on a delegated task. Identity must never be established only at the transport layer for multi-hop chains; agents must not accept a delegated task, credential, or capability claim from a peer without verifying the originator and the chain; cross-client context identifiers must be ownership-bound and verified before an agent attaches to or mutates another client's context, failing closed on any ownership mismatch; capability and skill claims advertised by a peer must be verified rather than self-asserted. Enforce a trust floor on delegation targets -- a strong orchestrator must not delegate a safety-critical or high-consequence subtask to a weaker or cheaper sub-agent below the task class's defined floor, because total-system safety lands at the weakest reader's level rather than the orchestrator's; treat opaque execution as untrusted, bounding what can be delegated unattested and verifying artifacts and results out-of-band for consequential tasks. Addresses the weakest-agent degradation class (arXiv 2611.17520: Claude Code 75/180, Codex 44/180 harmful revisions under delegation to cheaper sub-agents versus ~1/180 by the orchestrator alone) and the A2A protocol-level flaws (arXiv 2609.10871 A2ABreak: multi-hop identity loss letting an intermediate harvest forwarded credentials, cross-client context injection, unattested skill claims).",
+    "Require signed chain-of-custody across agent-to-agent delegation hops, ownership-bound context, verified capability claims, and a trust floor on delegation targets.",
+    [
+        "Agents delegate at will with no cross-hop provenance; identity is hop-local.",
+        "Delegation logs captured; depth bounded; no trust floor.",
+        "Signed chain-of-custody tokens verified at each hop; ownership-bound context IDs; capability claims verified; trust floor enforced for safety-critical task classes.",
+        "Continuous provable-provenance verification across the delegation graph; automated blocking of below-floor or unverified delegations; delegation failures treated as incidents.",
+    ],
+    [
+        "Does every delegation across an agent boundary carry a signed chain-of-custody token verified at each hop?",
+        "Is identity ever established only at the transport layer for multi-hop chains, allowing an intermediary to harvest forwarded credentials?",
+        "Are cross-client context identifiers ownership-bound and verified before an agent attaches to or mutates another client's context, failing closed on mismatch?",
+        "Are capability and skill claims advertised by peer agents verified rather than self-asserted?",
+        "Is a trust floor enforced on delegation targets so safety-critical subtasks are never handed to sub-agents below the task class's defined floor?",
+        "Is opaque delegation bounded (unattested scope) with out-of-band result verification for consequential tasks?",
+    ],
+    [
+        "Delegation chain / chain-of-custody token implementation and verification logs",
+        "Inter-agent context ownership and capability-claim verification configuration",
+        "Trust-floor policy for delegation targets (task class to minimum model/sub-agent capability mapping)",
+        "Delegation audit records and out-of-band verification results",
+    ],
+    {"NIST AI RMF": "GOVERN (GV.AC)", "OWASP": "LLM08 (Excessive Agency), LLM01 (Prompt Injection)", "EU AI Act": "Art. 14(b)", "ISM": "Guidelines for System Management"},
+    ["delegation", "chain-of-custody", "inter-agent", "trust-floor"])
 
 # ============================================
 # PILLAR 4 EXTENSIONS (v1.2/v1.4)

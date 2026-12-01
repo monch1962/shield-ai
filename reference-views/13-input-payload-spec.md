@@ -26,7 +26,7 @@ handles the work item, `input.agent.*` the principal, `input.data.*` the datum, 
 on -- but nothing states that contract, and evaluators have to re-derive it by reading
 the `.rego`. This document makes that contract explicit and machine-traceable.
 
-> **Inventory (derived from the policies, not invented):** the 69 policies reference **138 distinct `input.*` paths** across **16 top-level sections**. The bulk sits under `input.action` (318 field references) and `input.agent` (149 references). Everything the collector must produce is a member of exactly these sections.
+> **Inventory (derived from the policies, not invented):** the 69 policies reference **157 distinct `input.*` paths** across **18 top-level sections**. The bulk sits under `input.action` (318 field references) and `input.agent` (149 references). Everything the collector must produce is a member of exactly these sections.
 
 **Design decision (from the architecture review):** one canonical, **sparse** envelope for every evaluation. A policy reads only the slice of the envelope that is *its* concern; a collector emits the whole envelope but omits any field it cannot truthfully attest (fail-closed under `not` -- see section 3). No per-control bespoke payloads, no schema redesign of the existing paths.
 
@@ -65,11 +65,11 @@ Each section groups the fields one pillar family reads, so **you can populate th
 
 - **EE · Execution Environment** reads `agent`(9), `harness`(8), `action`(7).
 - **MS · Model Security** reads `action`(27), `model`(8), `agent`(8), `approval`(5), `training`(4).
-- **IAM · Identity & Access** reads `agent`(18), `action`(4), `approval`(3), `tenant`(2).
+- **IAM · Identity & Access** reads `agent`(18), `delegation`(11), `action`(4), `approval`(3), `tenant`(2).
 - **DS · Data Security** reads `action`(10), `data`(5), `agent`(3), `training`(3), `approval`(3).
 - **TP · Tool & Pipeline Security** reads `action`(39), `dependencies`(6), `pipeline`(5), `tools`(4), `approval`(4).
 - **MIR · Monitoring, Logging & IR** reads `action`(14), `agent`(5), `incident`(5).
-- **GRM · Governance & Risk** reads `action`(8), `governance`(6), `vendors`(5), `agent`(1).
+- **GRM · Governance & Risk** reads `action`(8), `oversight`(8), `governance`(6), `vendors`(5), `agent`(1).
 
 ---
 
@@ -168,15 +168,17 @@ Cache attestations so an `exec` event can be judged against the container's actu
 
 The authoritative field list (derived from the .rego, so it cannot drift):
 
-**138 distinct `input.*` paths** across **16** sections.
+**157 distinct `input.*` paths** across **18** sections.
 
 - **`input.action`** (318 references): `input.action.kind`, `input.action.tool`, `input.action.skill`, `input.action.egress`, `input.action.record`, `input.action.outbound`, `input.action.high_risk_class`, `input.action.tool_output`, `input.action.discovery`, `input.action.dependency`, `input.action.target`, `input.action.code`, `input.action.gateway`, `input.action.transcript`, `input.action.connection`, `input.action.provenance`, `input.action.trigger`, `input.action.high_impact`, `input.action.tool_auth`, `input.action.vendor_used`, `input.action.output_scan`, `input.action.pooled_store`, `input.action.cross_tenant_hit`, `input.action.namespace_model_controllable`, `input.action.connection_params_bound`, `input.action.sensitive`, `input.action.prompt_captured`, `input.action.registration`, `input.action.server`, `input.action.audit_record`, `input.action.launch`, `input.action.tool_allowed`, `input.action.vendor_type`, `input.action.ownership_verified`, `input.action.anomaly_flag`, `input.action.campaign_correlated`, `input.action.registered_as_tool`, `input.action.prompt_redacted`, `input.action.incident`, `input.action.reporting_triggered`, `input.action.guardrail_evaluated`, `input.action.scope_compliant`, `input.action.allowed_binding`, `input.action.origin`, `input.action.origin_validated`, `input.action.user_controlled_object_id`, `input.action.acceptable`, `input.action.reconstructible`, `input.action.tool_def_signed`, `input.action.server_registry`, `input.action.cross_origin`, `input.action.privileged`, `input.action.document_sanitized`, `input.action.log_storage`, `input.action.writes_execution_bearing`, `input.action.token_access`
 - **`input.agent`** (149 references): `input.agent.id`, `input.agent.credentials`, `input.agent.delegation`, `input.agent.memory`, `input.agent.resource_usage`, `input.agent.config`, `input.agent.sandbox_attestation`, `input.agent.identity`, `input.agent.session`, `input.agent.ephemeral`, `input.agent.sandboxed`, `input.agent.compromised`, `input.agent.session_expired`
 - **`input.approval`** (26 references): `input.approval.present`, `input.approval`, `input.approval.channel`, `input.approval.bound_tool`, `input.approval.snapshot_fidelity_verified`, `input.approval.attestation_source`
+- **`input.delegation`** (24 references): `input.delegation.chain_id`, `input.delegation.task_class`, `input.delegation.hop_count`, `input.delegation.trust_floor_met`, `input.delegation`, `input.delegation.chain_custody_verified`, `input.delegation.principal_propagated`, `input.delegation.context_ownership_bound`, `input.delegation.capability_claims_verified`, `input.delegation.opaque_scope_bounded`, `input.delegation.results_verified_out_of_band`
 - **`input.model`** (20 references): `input.model.id`, `input.model.supply_chain`, `input.model.inventory`, `input.model`, `input.model.weights_encrypted`, `input.model.key_management`
 - **`input.governance`** (17 references): `input.governance.body`, `input.governance.compliance`, `input.governance.reporting`, `input.governance.risk`, `input.governance.risk_acceptance`, `input.governance.policy`
 - **`input.data`** (12 references): `input.data.inference`, `input.data.access`, `input.data`, `input.data.classified`, `input.data.label`
 - **`input.training`** (11 references): `input.training.governance`, `input.training.personal_data`, `input.training.consent_verified`, `input.training`, `input.training.provenance_tracked`, `input.training.sanitised`, `input.training.poison_scan`
+- **`input.oversight`** (9 references): `input.oversight.human_signoff_logged`, `input.oversight`, `input.oversight.non_delegable_register`, `input.oversight.override_path_audited`, `input.oversight.ai_filtered_review_verified`, `input.oversight.detection_efficacy_measured`, `input.oversight.time_to_review_patch_measured`, `input.oversight.depth_of_oversight_reported`
 - **`input.harness`** (8 references): `input.harness`, `input.harness.isolation_verified`, `input.harness.production_network_path`, `input.harness.can_modify_production`, `input.harness.egress_block_verified`, `input.harness.target_collision_checked`, `input.harness.run_isolated`
 - **`input.incident`** (8 references): `input.incident.class`, `input.incident.acknowledged`, `input.incident`, `input.incident.playbook`, `input.incident.containment`
 - **`input.context`** (8 references): `input.context.content`, `input.context.stream`
@@ -213,6 +215,7 @@ The authoritative field list (derived from the .rego, so it cannot drift):
 | `GRM-04` | `input.vendors`, `input.action.vendor_type`, `input.action.vendor_used`, `input.vendors.assessed`, `input.vendors.contractual_controls`, `input.vendors.name`, `input.vendors.right_to_audit` |
 | `GRM-05` | `input.action.kind`, `input.governance.compliance` |
 | `GRM-06` | `input.governance.reporting`, `input.governance.risk_acceptance` |
+| `GRM-07` | `input.oversight`, `input.oversight.ai_filtered_review_verified`, `input.oversight.depth_of_oversight_reported`, `input.oversight.detection_efficacy_measured`, `input.oversight.human_signoff_logged`, `input.oversight.non_delegable_register`, `input.oversight.override_path_audited`, `input.oversight.time_to_review_patch_measured` |
 | `IAM-01` | `input.agent.id`, `input.agent.identity` |
 | `IAM-02` | `input.agent.delegation`, `input.agent.id` |
 | `IAM-03` | `input.approval`, `input.action.high_risk_class`, `input.agent.id`, `input.approval.channel`, `input.approval.present` |
@@ -223,6 +226,7 @@ The authoritative field list (derived from the .rego, so it cannot drift):
 | `IAM-08` | `input.agent.credentials`, `input.agent.id` |
 | `IAM-09` | `input.tenant`, `input.action.user_controlled_object_id`, `input.tenant.scoped` |
 | `IAM-10` | `input.action.kind`, `input.action.record`, `input.agent.id` |
+| `IAM-11` | `input.delegation`, `input.delegation.capability_claims_verified`, `input.delegation.chain_custody_verified`, `input.delegation.chain_id`, `input.delegation.context_ownership_bound`, `input.delegation.hop_count`, `input.delegation.opaque_scope_bounded`, `input.delegation.principal_propagated`, `input.delegation.results_verified_out_of_band`, `input.delegation.task_class`, `input.delegation.trust_floor_met` |
 | `MIR-01` | `input.action.audit_record`, `input.action.log_storage`, `input.action.tool`, `input.agent.id` |
 | `MIR-02` | `input.action.anomaly_flag`, `input.action.campaign_correlated`, `input.action.tool`, `input.agent.ephemeral`, `input.agent.id` |
 | `MIR-03` | `input.action.prompt_captured`, `input.action.prompt_redacted`, `input.action.sensitive` |
