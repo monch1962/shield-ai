@@ -16,6 +16,6 @@
     "aware-super-alignment"
   ],
   "builder": "client-specific/aware-super/build_deck.py",
-  "commit": "4805c9b",
-  "built_at": "2026-12-06T21:14:10+00:00"
+  "commit": "241c4bc",
+  "built_at": "2026-12-06T21:17:26+00:00"
 }
