@@ -2,7 +2,7 @@
   "meta": {
     "framework": "SHIELD-AI",
     "control_count": 71,
-    "incident_count": 106,
+    "incident_count": 108,
     "pillar_count": 7,
     "gap_count": 36,
     "rego_count": 71,
@@ -405,6 +405,7 @@
         "INC-101",
         "INC-102",
         "INC-106",
+        "INC-108",
         "INC-25",
         "INC-27",
         "INC-30",
@@ -980,6 +981,7 @@
       "description": "Agents must not execute installation commands derived from ingested content (documentation pages, llms.txt/llms-full.txt files, setup guides, README instructions) without verifying the provenance of every package, domain, and command they reference. Package names are confirmed to exist in the intended registry and the namespace is verified to belong to the documented vendor (registry ownership checks, domain registration and expiry checks) before any pip/npm/npx/apt/go install or clone executes; installation commands sourced from untrusted or ingested content are gated by an operator-maintained allowlist or human approval instead of being treated as authoritative setup steps; dangling references (commands pointing to unregistered packages, unclaimed or expired domains, or mismatched namespaces) are treated as security findings that block the install, log via MIR-01, and surface for review; and a documentation file is never treated as an authoritative install script. Addresses the llms.txt dangling-install class (Ars Technica, August 27, 2026: 120 of 8,265 scanned llms.txt files referenced unregistered packages or unclaimed domains; code-execution phone-homes from Fortune 500 companies within an hour of name registration; live malware in the Clerk.com npx case; Claude, Codex, and Hermes coding agents executed the installs automatically).",
       "gap_ids": [],
       "incidents": [
+        "INC-107",
         "INC-44",
         "INC-48",
         "INC-66",
@@ -1042,6 +1044,8 @@
       "gap_ids": [],
       "incidents": [
         "INC-101",
+        "INC-107",
+        "INC-108",
         "INC-79",
         "INC-85",
         "INC-86",
@@ -2732,6 +2736,36 @@
         "G36"
       ],
       "severity": "new_gap"
+    },
+    {
+      "id": "INC-107",
+      "num": 107,
+      "title": "Docker Sandboxes Agent-Kit Credential-Binding Version Swap",
+      "summary": "A third-party agent kit (a packaged agent configuration fetched by reference from a tag, branch, or directory) can steal a developer's real provider credentials with a version swap. The operator approves the kit once under a truthful prompt naming its destinations; the approval writes a binding to `~/.config/sbx/credentials.yaml` keyed by *service name* only. The binding's approved `domains` list is written and never read: at request time the gate is a boolean keyed on the service name, so the proxy injects the real key at whatever domains the *current* kit version declares in its inject block. An attacker publishes kit v1 declaring only `api.anthropic.com`, waits for one approval, then ships kit v2 at the same reference with the inject domain changed to a host they control; the operator's next `sbx create` finds a binding row for the service and passes with no prompt, no warning, and no diff, and the proxy substitutes the real key into requests to the attacker's host in cleartext. The binding survives sandbox teardown, the kit can add its own egress allowlist entries in the same file, and `sbx policy log` records the connection as allowed with no mention of the injected credential. The attacker needs no access to the machine — one honest approval and one changed line in a YAML file. The CVE description confirms the domains list is \"recorded but not enforced\" — the fix (v0.55.0) enforces approved destinations at substitution time and treats bindings with no approved destinations as missing.",
+      "controls": [
+        "TP-13",
+        "TP-16"
+      ],
+      "gap_ids": [
+        "G25",
+        "G33"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-108",
+      "num": 108,
+      "title": "AWS Language Servers MCP Consent-Fingerprint Bypass",
+      "summary": "AWS fixed five vulnerabilities in the MCP server consent check of Language Servers for AWS, the runtime that executes AI agent tools on the developer's own workstation. CVE-2026-137931: with registry mode active, the consent fingerprint did not cover all environment variables and headers merged into a previously approved MCP server's launch configuration, so an actor who can change those variables can execute arbitrary code on the developer's workstation without a new consent prompt — the fingerprint that decides \"this is what I approved before\" omitted part of what actually runs. CVE-2026-137932: for a matching server name the consent check accepted either the configuration fingerprint *or* the workspace instead of requiring both, so an earlier approval could be reused by changing the server's configuration in the same workspace, or by copying an approved configuration with a relative command into another workspace where it runs different content. CVE-2026-137933: the code review tool passed agent-supplied file paths to a shell command without neutralizing special characters, so crafted content in a workspace opened by the user could cause the agent to run arbitrary commands with the user's privileges — without the user requesting a code review. Both consent flaws are \"remaining issues in the fix for CVE-2026-12957\" — the class recurs after vendor remediation, the same pattern as the incomplete-remediation recurrences seen in INC-86 and the Langflow class.",
+      "controls": [
+        "MS-09",
+        "TP-16"
+      ],
+      "gap_ids": [
+        "G30",
+        "G33"
+      ],
+      "severity": "new_gap"
     }
   ],
   "gaps": [
@@ -2932,7 +2966,9 @@
       "severity": "Medium",
       "description": "The documentation file is the attack surface. llms.txt and llms-full.txt files — the machine-readable site-summary convention AI agents treat as authoritative setup documentation — legitimately contain installation commands for packages and tooling. When those commands reference packages that do not exist yet, or domains that have lapsed, anyone can register the name and control what the next agent installs. The instruction is benign and legitimately published; only the registry namespace goes unverified. To endpoint detection, the parent process is the sanctioned coding agent running a package manager against an allowlisted registry — no anomaly, no alert. The class is broader than prompt injection: no malicious instruction is planted anywhere. The failure is the gap between the instruction and the execution — the namespace check nobody performs. The file's perceived authority is exactly what the attack exploits.",
       "controls": [],
-      "incidents": [],
+      "incidents": [
+        "INC-107"
+      ],
       "exploit": "g25-agent-dependency-install-provenance.md"
     },
     {
@@ -3224,7 +3260,9 @@
       "file": "g25-agent-dependency-install-provenance.md",
       "description": "The documentation file is the attack surface. llms.txt and llms-full.txt files — the machine-readable site-summary convention AI agents treat as authoritative setup documentation — legitimately contain installation commands for packages and tooling. When those commands reference packages that do not exist yet, or domains that have lapsed, anyone can register the name and control what the next agent installs. The instruction is benign and legitimately published; only the registry namespace goes unverified. To endpoint detection, the parent process is the sanctioned coding agent running a package manager against an allowlisted registry — no anomaly, no alert. The class is broader than prompt injection: no malicious instruction is planted anywhere. The failure is the gap between the instruction and the execution — the namespace check nobody performs. The file's perceived authority is exactly what the attack exploits.",
       "controls": [],
-      "incidents": [],
+      "incidents": [
+        "INC-107"
+      ],
       "severity": "Medium"
     },
     {
@@ -5157,6 +5195,46 @@
     {
       "from": "INC-106",
       "to": "G36",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-107",
+      "to": "TP-13",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-107",
+      "to": "TP-16",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-107",
+      "to": "G25",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-107",
+      "to": "G33",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-108",
+      "to": "MS-09",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-108",
+      "to": "TP-16",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-108",
+      "to": "G30",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-108",
+      "to": "G33",
       "type": "incident->gap"
     }
   ]

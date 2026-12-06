@@ -13,7 +13,7 @@ Priority score = incident evidence (x3) + implementation gap (x6 when the execut
 
 | Priority | Control | Title | Score | Focus (fail-closed condition to address) |
 |---|---|---|---|---|
-| 1 | **MS-08** | MCP | 219 | ... deny: input carries a schema_version not supported by this policy; MCP tool definitions from '...' are not cryptographically signed |
+| 1 | **MS-08** | MCP | 222 | ... deny: input carries a schema_version not supported by this policy; MCP tool definitions from '...' are not cryptographically signed |
 | 2 | **EE-01** | Execution environment boundary enforcement | 192 | ... deny: input carries a schema_version not supported by this policy; tool '...' is high-risk and agent '...' is not sandboxed (fail closed) |
 | 3 | **TP-15** | In-process code-execution sandbox sufficiency | 192 | ... deny: input carries a schema_version not supported by this policy; code execution by agent '...' runs LLM-generated/untrusted code outside an OS/VM-isolated boundary |
 
@@ -21,30 +21,30 @@ Priority score = incident evidence (x3) + implementation gap (x6 when the execut
 
 | Priority | Control | Title | Score | Focus (fail-closed condition to address) |
 |---|---|---|---|---|
-| 1 | **MS-09** | Perception-fidelity enforcement for human-in-the-loop approvals | 156 | approval evidence comes from an agent-generated attestation (sockpuppet class); out-of-band verification required; ... deny: input carries a schema_version not supported by this policy |
-| 2 | **MIR-02** | Behavioural anomaly detection baseline per-agent behaviour established over training period; alerts on deviation  --  unusual tool, unusual data access pattern, unusual frequency; | 138 | ... deny: input carries a schema_version not supported by this policy; action by agent '...' deviates from its behaviour baseline |
-| 3 | **EE-07** | Agent control-plane configuration integrity | 129 | agent configuration loaded from a world-writable location (config-trust class); ... deny: input carries a schema_version not supported by this policy |
-| 4 | **EE-08** | Evaluation-harness isolation and integrity | 120 | evaluation run without a verified egress block (isolation asserted, not enforced); evaluation run without target collision-checking against real domains and assets |
-| 5 | **TP-06** | Dependency scanning | 117 | deployment with unscanned dependencies; critical-severity dependency finding not blocked |
-| 6 | **TP-10** | Agent platform inbound control-plane protection | 114 | ... deny: input carries a schema_version not supported by this policy; listener binding '...' is not on the approved binding list (default deny) |
-| 7 | **MS-04** | Adversarial robustness | 105 | ... deny: input carries a schema_version not supported by this policy; prompt-injection or imperceptible-content marker '...' found in agent-visible content |
-| 8 | **TP-16** | Tool-connection and launch-path integrity | 105 | ... deny: input carries a schema_version not supported by this policy; agent '...' connection hands server-supplied protocol metadata to a process-launch/shell primitive (code-execution boundary) |
+| 1 | **MS-09** | Perception-fidelity enforcement for human-in-the-loop approvals | 174 | approval evidence comes from an agent-generated attestation (sockpuppet class); out-of-band verification required; ... deny: input carries a schema_version not supported by this policy |
+| 2 | **TP-16** | Tool-connection and launch-path integrity | 144 | ... deny: input carries a schema_version not supported by this policy; agent '...' connection hands server-supplied protocol metadata to a process-launch/shell primitive (code-execution boundary) |
+| 3 | **MIR-02** | Behavioural anomaly detection baseline per-agent behaviour established over training period; alerts on deviation  --  unusual tool, unusual data access pattern, unusual frequency; | 138 | ... deny: input carries a schema_version not supported by this policy; action by agent '...' deviates from its behaviour baseline |
+| 4 | **EE-07** | Agent control-plane configuration integrity | 129 | agent configuration loaded from a world-writable location (config-trust class); ... deny: input carries a schema_version not supported by this policy |
+| 5 | **EE-08** | Evaluation-harness isolation and integrity | 126 | evaluation run without a verified egress block (isolation asserted, not enforced); evaluation run without target collision-checking against real domains and assets |
+| 6 | **TP-06** | Dependency scanning | 117 | deployment with unscanned dependencies; critical-severity dependency finding not blocked |
+| 7 | **TP-10** | Agent platform inbound control-plane protection | 114 | ... deny: input carries a schema_version not supported by this policy; listener binding '...' is not on the approved binding list (default deny) |
+| 8 | **MS-04** | Adversarial robustness | 105 | ... deny: input carries a schema_version not supported by this policy; prompt-injection or imperceptible-content marker '...' found in agent-visible content |
 
 ## Phase 3 · Optimisation (deepen verification)
 
 | Priority | Control | Title | Score | Focus (fail-closed condition to address) |
 |---|---|---|---|---|
-| 1 | **MS-10** | Agent memory-store integrity | 96 | ... deny: input carries a schema_version not supported by this policy; memory-store write by agent '...' is unauthenticated |
-| 2 | **EE-05** | Host-trusted configuration file injection prevention | 93 | ... deny: input carries a schema_version not supported by this policy; agent can write host-trusted path '...' (indirect escape class) |
-| 3 | **MS-13** | Transcript and conversation authenticity | 69 | ... deny: input carries a schema_version not supported by this policy; agent '...' reads a transcript whose model outputs are not signed at the model boundary; stored response cannot be verified as genuine |
-| 4 | **TP-12** | Tool-call provenance and dispatch verification | 66 | dispatch without session provenance (fail closed); dispatch without turn provenance (fail closed) |
-| 5 | **TP-01** | Tool inventory and registry | 63 | ... deny: input carries a schema_version not supported by this policy; tool '...' is not in the approved tool registry |
-| 6 | **IAM-03** | Human oversight controls | 57 | approval evidence from session history is not human approval (forged-approval class); financial action approved on the agent channel; human-console approval required |
-| 7 | **MIR-01** | Agent activity logging | 57 | audit record not written to append-only storage (integrity requirement); ... deny: input carries a schema_version not supported by this policy |
-| 8 | **GRM-02** | AI risk register | 54 | kill-switch capability not exercised (AI-speed response requires one rehearsed red button); ... deny: input carries a schema_version not supported by this policy |
-| 9 | **MS-12** | MCP discovery-metadata and shared-cache integrity | 54 | ... deny: input carries a schema_version not supported by this policy; MCP discovery response for agent '...' carries unbounded server-supplied instructions; must be length-limited |
-| 10 | **TP-03** | API gateway security | 48 | ... deny: input carries a schema_version not supported by this policy; tool '...' call not rate-limited by the gateway |
-| 11 | **TP-13** | Agent dependency-install provenance verification | 48 | ... deny: input carries a schema_version not supported by this policy; install by agent '...' references a package not confirmed to exist in the intended registry |
+| 1 | **EE-05** | Host-trusted configuration file injection prevention | 96 | ... deny: input carries a schema_version not supported by this policy; agent can write host-trusted path '...' (indirect escape class) |
+| 2 | **MS-10** | Agent memory-store integrity | 96 | ... deny: input carries a schema_version not supported by this policy; memory-store write by agent '...' is unauthenticated |
+| 3 | **TP-13** | Agent dependency-install provenance verification | 72 | ... deny: input carries a schema_version not supported by this policy; install by agent '...' references a package not confirmed to exist in the intended registry |
+| 4 | **MS-13** | Transcript and conversation authenticity | 69 | ... deny: input carries a schema_version not supported by this policy; agent '...' reads a transcript whose model outputs are not signed at the model boundary; stored response cannot be verified as genuine |
+| 5 | **TP-12** | Tool-call provenance and dispatch verification | 66 | dispatch without session provenance (fail closed); dispatch without turn provenance (fail closed) |
+| 6 | **TP-01** | Tool inventory and registry | 63 | ... deny: input carries a schema_version not supported by this policy; tool '...' is not in the approved tool registry |
+| 7 | **IAM-03** | Human oversight controls | 60 | approval evidence from session history is not human approval (forged-approval class); financial action approved on the agent channel; human-console approval required |
+| 8 | **MIR-01** | Agent activity logging | 57 | audit record not written to append-only storage (integrity requirement); ... deny: input carries a schema_version not supported by this policy |
+| 9 | **GRM-02** | AI risk register | 54 | kill-switch capability not exercised (AI-speed response requires one rehearsed red button); ... deny: input carries a schema_version not supported by this policy |
+| 10 | **MS-12** | MCP discovery-metadata and shared-cache integrity | 54 | ... deny: input carries a schema_version not supported by this policy; MCP discovery response for agent '...' carries unbounded server-supplied instructions; must be length-limited |
+| 11 | **TP-03** | API gateway security | 48 | ... deny: input carries a schema_version not supported by this policy; tool '...' call not rate-limited by the gateway |
 | 12 | **TP-04** | Tool output validation | 45 | ... deny: input carries a schema_version not supported by this policy; tool '...' output not validated against a known-good schema |
 | 13 | **TP-09** | Explicit tool registration — no implicit tool exposure | 45 | ... deny: input carries a schema_version not supported by this policy; tool '...' was not explicitly registered (implicit exposure class) |
 | 14 | **GRM-04** | Third-party AI risk management | 42 | ... deny: input carries a schema_version not supported by this policy; action using third-party vendor '...' without security assessment |
@@ -61,19 +61,19 @@ Priority score = incident evidence (x3) + implementation gap (x6 when the execut
 | 25 | **IAM-10** | Taint-tracked least-privilege subagent scoping | 30 | ... deny: input carries a schema_version not supported by this policy; agent '...' processed an externally-submitted record that was not taint-marked at ingestion |
 | 26 | **TP-05** | Pipeline integrity | 27 | deployment from an unsigned CI/CD run; deployment without pipeline attestation |
 | 27 | **GRM-03** | Ethical use policy | 21 | high-risk tier agent deployed without human-in-the-loop requirement per risk tier; ... deny: input carries a schema_version not supported by this policy |
-| 28 | **IAM-07** | Transitive delegation chain enforcement | 21 | ... deny: input carries a schema_version not supported by this policy; delegation chain for agent '...' is ... hops, exceeding the bound of ... |
-| 29 | **IAM-11** | Inter-agent delegation graph trust and provenance | 21 | ... deny: input carries a schema_version not supported by this policy; multi-hop delegation chain '...' lacks a verified chain-of-custody token at every hop |
-| 30 | **MIR-06** | Forensic readiness | 21 | ... deny: input carries a schema_version not supported by this policy; high-impact action '...' by agent '...' is not reconstructible from immutable logs |
-| 31 | **TP-11** | Agent browser and content-rendering isolation | 21 | document upload rendered without sanitisation before assistant processing; token access from rendered content without approval (credential-layer isolation) |
-| 32 | **EE-02** | Infrastructure API access control | 18 | ... deny: input carries a schema_version not supported by this policy; agent call to infrastructure API '...' without explicit tool registration |
-| 33 | **GRM-06** | Board and executive reporting | 18 | no executive dashboard for AI security posture (maturity, findings, compliance, risk acceptances); risk acceptance decision not logged in the executive reporting trail |
+| 28 | **GRM-06** | Board and executive reporting | 21 | no executive dashboard for AI security posture (maturity, findings, compliance, risk acceptances); risk acceptance decision not logged in the executive reporting trail |
+| 29 | **IAM-07** | Transitive delegation chain enforcement | 21 | ... deny: input carries a schema_version not supported by this policy; delegation chain for agent '...' is ... hops, exceeding the bound of ... |
+| 30 | **IAM-11** | Inter-agent delegation graph trust and provenance | 21 | ... deny: input carries a schema_version not supported by this policy; multi-hop delegation chain '...' lacks a verified chain-of-custody token at every hop |
+| 31 | **MIR-06** | Forensic readiness | 21 | ... deny: input carries a schema_version not supported by this policy; high-impact action '...' by agent '...' is not reconstructible from immutable logs |
+| 32 | **TP-11** | Agent browser and content-rendering isolation | 21 | document upload rendered without sanitisation before assistant processing; token access from rendered content without approval (credential-layer isolation) |
+| 33 | **EE-02** | Infrastructure API access control | 18 | ... deny: input carries a schema_version not supported by this policy; agent call to infrastructure API '...' without explicit tool registration |
 | 34 | **MS-05** | Model behaviour validation | 18 | ... deny: input carries a schema_version not supported by this policy; output by agent '...' not evaluated by proxy-layer guardrails (fail closed) |
-| 35 | **EE-03** | Resource usage limiting | 15 | ... deny: input carries a schema_version not supported by this policy; agent '...' CPU usage ...% exceeds limit ...% |
-| 36 | **GRM-07** | Oversight and authorization delegation boundary | 15 | no board-visible register of non-delegable decision classes (safety gates, release sign-off, financial approvals, evaluation-chain integrity); non-delegable decisions are not logged with human sign-off (oversight delegation must be a governed decision, not silent drift) |
-| 37 | **MIR-04** | Incident response playbooks AI-specific IR procedures distinct from general IR: prompt injection containment, model rollback, tool access revocation, session invalidation; | 15 | ... deny: input carries a schema_version not supported by this policy; ... incident acknowledged without a named AI-specific IR playbook |
-| 38 | **MS-07** | Deployment context obfuscation | 15 | evaluation environment distinguishable from production (endpoints, data shapes, latency); evaluation behaviour diverges from production for the same inputs (subversion indicator) |
-| 39 | **MS-14** | Self-replication barrier | 15 | ... deny: input carries a schema_version not supported by this policy; outbound publish by agent '...' matches an instruction-bearing n-gram fingerprint (replication vector) and is not quarantined |
-| 40 | **DS-01** | Data classification and labelling | 12 | data ingestion without automated classification (fail closed); data ingestion with no classification label |
+| 35 | **DS-01** | Data classification and labelling | 15 | data ingestion without automated classification (fail closed); data ingestion with no classification label |
+| 36 | **EE-03** | Resource usage limiting | 15 | ... deny: input carries a schema_version not supported by this policy; agent '...' CPU usage ...% exceeds limit ...% |
+| 37 | **GRM-07** | Oversight and authorization delegation boundary | 15 | no board-visible register of non-delegable decision classes (safety gates, release sign-off, financial approvals, evaluation-chain integrity); non-delegable decisions are not logged with human sign-off (oversight delegation must be a governed decision, not silent drift) |
+| 38 | **MIR-04** | Incident response playbooks AI-specific IR procedures distinct from general IR: prompt injection containment, model rollback, tool access revocation, session invalidation; | 15 | ... deny: input carries a schema_version not supported by this policy; ... incident acknowledged without a named AI-specific IR playbook |
+| 39 | **MS-07** | Deployment context obfuscation | 15 | evaluation environment distinguishable from production (endpoints, data shapes, latency); evaluation behaviour diverges from production for the same inputs (subversion indicator) |
+| 40 | **MS-14** | Self-replication barrier | 15 | ... deny: input carries a schema_version not supported by this policy; outbound publish by agent '...' matches an instruction-bearing n-gram fingerprint (replication vector) and is not quarantined |
 | 41 | **DS-03** | Memory sanitisation | 12 | ... deny: input carries a schema_version not supported by this policy; agent '...' persists classified or sensitive data beyond session lifetime |
 | 42 | **EE-06** | Fail-closed sandbox operation | 12 | interpreter isolation flags are a convenience feature, not a security boundary; ... deny: input carries a schema_version not supported by this policy |
 | 43 | **IAM-04** | Credential isolation | 12 | ... deny: input carries a schema_version not supported by this policy; agent '...' credentials not isolated from human credentials |
@@ -98,15 +98,15 @@ Priority score = incident evidence (x3) + implementation gap (x6 when the execut
 
 ## Ten highest-priority controls
 
-1. **MS-08** (219) - ... deny: input carries a schema_version not supported by this policy
+1. **MS-08** (222) - ... deny: input carries a schema_version not supported by this policy
 2. **EE-01** (192) - ... deny: input carries a schema_version not supported by this policy
 3. **TP-15** (192) - ... deny: input carries a schema_version not supported by this policy
-4. **MS-09** (156) - approval evidence comes from an agent-generated attestation (sockpuppet class); out-of-band verification required
-5. **MIR-02** (138) - ... deny: input carries a schema_version not supported by this policy
-6. **EE-07** (129) - agent configuration loaded from a world-writable location (config-trust class)
-7. **EE-08** (120) - evaluation run without a verified egress block (isolation asserted, not enforced)
-8. **TP-06** (117) - deployment with unscanned dependencies
-9. **TP-10** (114) - ... deny: input carries a schema_version not supported by this policy
-10. **MS-04** (105) - ... deny: input carries a schema_version not supported by this policy
+4. **MS-09** (174) - approval evidence comes from an agent-generated attestation (sockpuppet class); out-of-band verification required
+5. **TP-16** (144) - ... deny: input carries a schema_version not supported by this policy
+6. **MIR-02** (138) - ... deny: input carries a schema_version not supported by this policy
+7. **EE-07** (129) - agent configuration loaded from a world-writable location (config-trust class)
+8. **EE-08** (126) - evaluation run without a verified egress block (isolation asserted, not enforced)
+9. **TP-06** (117) - deployment with unscanned dependencies
+10. **TP-10** (114) - ... deny: input carries a schema_version not supported by this policy
 
 See [06 · Technical Verification](06-controls-technical.md) for full per-control checklists.

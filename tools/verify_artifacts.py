@@ -28,9 +28,9 @@ os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from control_metadata import control_count_text, pillar_ranges
 
-EXPECTED_VERSION = "v1.26"
+EXPECTED_VERSION = "v1.27"
 EXPECTED_COUNT = 71
-EXPECTED_EDITION = "December 1, 2026"
+EXPECTED_EDITION = "December 7, 2026"
 CONTROL_ID = re.compile(r"^\- (MS|IAM|DS|TP|MIR|GRM|EE)-[0-9]+")
 
 failures = []

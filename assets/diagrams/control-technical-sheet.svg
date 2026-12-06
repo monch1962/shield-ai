@@ -9,7 +9,7 @@
   </style>
   <text x="440.0" y="24" text-anchor="middle" class="title">SHIELD-AI: Control Technical Verification Field Guide</text>
     <text x="40" y="44" class="cap">Technical verification field guide</text>
-    <text x="40" y="60" class="label" font-weight="bold">71 controls · 319 deny rules · 403 control-incident links</text><text x="40" y="84" class="cap">Control</text>
+    <text x="40" y="60" class="label" font-weight="bold">71 controls · 319 deny rules · 409 control-incident links</text><text x="40" y="84" class="cap">Control</text>
     <text x="170" y="84" class="cap">Objective (what must hold)</text>
     <text x="470" y="84" class="cap">Verify via policy</text>
     <text x="590" y="84" class="cap">Policy file</text>
@@ -83,7 +83,7 @@
             <text x="170" y="478" class="sm">Perception-fidelity enforcement for human-in-the</text>
             <text x="470" y="478" class="sm">3 deny rules</text>
             <text x="590" y="478" class="sm">ms_ms-09</text>
-            <text x="780" y="478" class="sm">14 incidents</text><text x="40" y="498" class="sm" font-weight="bold" fill="#2563eb">MS-10</text>
+            <text x="780" y="478" class="sm">15 incidents</text><text x="40" y="498" class="sm" font-weight="bold" fill="#2563eb">MS-10</text>
             <text x="170" y="498" class="sm">Agent memory-store integrity</text>
             <text x="470" y="498" class="sm">3 deny rules</text>
             <text x="590" y="498" class="sm">ms_ms-10</text>
@@ -120,7 +120,7 @@
             <text x="170" y="690" class="sm">Human oversight controls</text>
             <text x="470" y="690" class="sm">4 deny rules</text>
             <text x="590" y="690" class="sm">iam_iam-03</text>
-            <text x="780" y="690" class="sm">8 incidents</text><text x="40" y="710" class="sm" font-weight="bold" fill="#059669">IAM-04</text>
+            <text x="780" y="690" class="sm">9 incidents</text><text x="40" y="710" class="sm" font-weight="bold" fill="#059669">IAM-04</text>
             <text x="170" y="710" class="sm">Credential isolation</text>
             <text x="470" y="710" class="sm">3 deny rules</text>
             <text x="590" y="710" class="sm">iam_iam-04</text>
@@ -238,7 +238,7 @@
             <text x="170" y="1334" class="sm">Agent dependency-install provenance verification</text>
             <text x="470" y="1334" class="sm">11 deny rules</text>
             <text x="590" y="1334" class="sm">tp_tp-13</text>
-            <text x="780" y="1334" class="sm">7 incidents</text><text x="40" y="1354" class="sm" font-weight="bold" fill="#7c3aed">TP-14</text>
+            <text x="780" y="1334" class="sm">8 incidents</text><text x="40" y="1354" class="sm" font-weight="bold" fill="#7c3aed">TP-14</text>
             <text x="170" y="1354" class="sm">Skill/plugin payload integrity and instruction-c</text>
             <text x="470" y="1354" class="sm">12 deny rules</text>
             <text x="590" y="1354" class="sm">tp_tp-14</text>
@@ -250,7 +250,7 @@
             <text x="170" y="1394" class="sm">Tool-connection and launch-path integrity</text>
             <text x="470" y="1394" class="sm">10 deny rules</text>
             <text x="590" y="1394" class="sm">tp_tp-16</text>
-            <text x="780" y="1394" class="sm">8 incidents</text><rect x="30" y="1420" width="820" height="142" rx="4" fill="#db2777" opacity="0.06"/>
+            <text x="780" y="1394" class="sm">9 incidents</text><rect x="30" y="1420" width="820" height="142" rx="4" fill="#db2777" opacity="0.06"/>
         <text x="40" y="1432" class="cap" fill="#db2777">MIR · Monitoring, Logging &amp; IR</text><text x="40" y="1446" class="sm" font-weight="bold" fill="#db2777">MIR-01</text>
             <text x="170" y="1446" class="sm">Agent activity logging</text>
             <text x="470" y="1446" class="sm">3 deny rules</text>
@@ -288,7 +288,7 @@
             <text x="170" y="1638" class="sm">Ethical use policy</text>
             <text x="470" y="1638" class="sm">4 deny rules</text>
             <text x="590" y="1638" class="sm">grm_grm-03</text>
-            <text x="780" y="1638" class="sm">4 incidents</text><text x="40" y="1658" class="sm" font-weight="bold" fill="#475569">GRM-04</text>
+            <text x="780" y="1638" class="sm">5 incidents</text><text x="40" y="1658" class="sm" font-weight="bold" fill="#475569">GRM-04</text>
             <text x="170" y="1658" class="sm">Third-party AI risk management</text>
             <text x="470" y="1658" class="sm">4 deny rules</text>
             <text x="590" y="1658" class="sm">grm_grm-04</text>
@@ -304,5 +304,5 @@
             <text x="170" y="1718" class="sm">Oversight and authorization delegation boundary</text>
             <text x="470" y="1718" class="sm">8 deny rules</text>
             <text x="590" y="1718" class="sm">grm_grm-07</text>
-            <text x="780" y="1718" class="sm">1 incidents</text><text x="440.0" y="1762" text-anchor="middle" class="sm" font-style="italic">Specialist sheet: objective, executable policy + verification depth, and incident evidence per SHIELD-AI control</text>
+            <text x="780" y="1718" class="sm">2 incidents</text><text x="440.0" y="1762" text-anchor="middle" class="sm" font-style="italic">Specialist sheet: objective, executable policy + verification depth, and incident evidence per SHIELD-AI control</text>
 </svg>

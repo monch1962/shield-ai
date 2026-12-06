@@ -11,47 +11,47 @@
     <text x="30" y="44" class="cap">control</text>
         <text x="260" y="44" class="cap"># incidents evidencing it</text><text x="30" y="60" class="sm" font-weight="bold" fill="#2563eb">MS-08</text>
             <rect x="70" y="56" width="240" height="6" rx="3" fill="#2563eb"/>
-            <text x="316" y="61" class="sm">73</text><text x="30" y="70" class="sm" font-weight="bold" fill="#1a3a6b">EE-01</text>
-            <rect x="70" y="66" width="221" height="6" rx="3" fill="#1a3a6b"/>
-            <text x="297" y="71" class="sm">64</text><text x="30" y="80" class="sm" font-weight="bold" fill="#7c3aed">TP-15</text>
-            <rect x="70" y="76" width="221" height="6" rx="3" fill="#7c3aed"/>
-            <text x="297" y="81" class="sm">64</text><text x="30" y="90" class="sm" font-weight="bold" fill="#2563eb">MS-09</text>
-            <rect x="70" y="86" width="196" height="6" rx="3" fill="#2563eb"/>
-            <text x="272" y="91" class="sm">52</text><text x="30" y="100" class="sm" font-weight="bold" fill="#db2777">MIR-02</text>
-            <rect x="70" y="96" width="184" height="6" rx="3" fill="#db2777"/>
-            <text x="260" y="101" class="sm">46</text><text x="30" y="110" class="sm" font-weight="bold" fill="#1a3a6b">EE-07</text>
-            <rect x="70" y="106" width="178" height="6" rx="3" fill="#1a3a6b"/>
-            <text x="254" y="111" class="sm">43</text><text x="30" y="120" class="sm" font-weight="bold" fill="#1a3a6b">EE-08</text>
-            <rect x="70" y="116" width="172" height="6" rx="3" fill="#1a3a6b"/>
-            <text x="248" y="121" class="sm">40</text><text x="30" y="130" class="sm" font-weight="bold" fill="#7c3aed">TP-06</text>
-            <rect x="70" y="126" width="170" height="6" rx="3" fill="#7c3aed"/>
-            <text x="246" y="131" class="sm">39</text><text x="30" y="140" class="sm" font-weight="bold" fill="#7c3aed">TP-10</text>
-            <rect x="70" y="136" width="168" height="6" rx="3" fill="#7c3aed"/>
-            <text x="244" y="141" class="sm">38</text><text x="30" y="150" class="sm" font-weight="bold" fill="#2563eb">MS-04</text>
-            <rect x="70" y="146" width="161" height="6" rx="3" fill="#2563eb"/>
-            <text x="237" y="151" class="sm">35</text><text x="30" y="160" class="sm" font-weight="bold" fill="#7c3aed">TP-16</text>
-            <rect x="70" y="156" width="161" height="6" rx="3" fill="#7c3aed"/>
-            <text x="237" y="161" class="sm">35</text><text x="30" y="170" class="sm" font-weight="bold" fill="#2563eb">MS-10</text>
-            <rect x="70" y="166" width="155" height="6" rx="3" fill="#2563eb"/>
-            <text x="231" y="171" class="sm">32</text><text x="30" y="180" class="sm" font-weight="bold" fill="#1a3a6b">EE-05</text>
-            <rect x="70" y="176" width="153" height="6" rx="3" fill="#1a3a6b"/>
-            <text x="229" y="181" class="sm">31</text><text x="30" y="190" class="sm" font-weight="bold" fill="#2563eb">MS-13</text>
-            <rect x="70" y="186" width="137" height="6" rx="3" fill="#2563eb"/>
-            <text x="213" y="191" class="sm">23</text><text x="30" y="200" class="sm" font-weight="bold" fill="#7c3aed">TP-12</text>
-            <rect x="70" y="196" width="135" height="6" rx="3" fill="#7c3aed"/>
-            <text x="211" y="201" class="sm">22</text><text x="30" y="210" class="sm" font-weight="bold" fill="#7c3aed">TP-01</text>
-            <rect x="70" y="206" width="133" height="6" rx="3" fill="#7c3aed"/>
-            <text x="209" y="211" class="sm">21</text><text x="30" y="220" class="sm" font-weight="bold" fill="#059669">IAM-03</text>
-            <rect x="70" y="216" width="129" height="6" rx="3" fill="#059669"/>
-            <text x="205" y="221" class="sm">19</text><text x="30" y="230" class="sm" font-weight="bold" fill="#db2777">MIR-01</text>
-            <rect x="70" y="226" width="129" height="6" rx="3" fill="#db2777"/>
-            <text x="205" y="231" class="sm">19</text><text x="30" y="240" class="sm" font-weight="bold" fill="#475569">GRM-02</text>
-            <rect x="70" y="236" width="126" height="6" rx="3" fill="#475569"/>
-            <text x="202" y="241" class="sm">18</text><text x="30" y="250" class="sm" font-weight="bold" fill="#2563eb">MS-12</text>
-            <rect x="70" y="246" width="126" height="6" rx="3" fill="#2563eb"/>
-            <text x="202" y="251" class="sm">18</text><text x="30" y="260" class="sm" font-weight="bold" fill="#7c3aed">TP-03</text>
-            <rect x="70" y="256" width="122" height="6" rx="3" fill="#7c3aed"/>
-            <text x="198" y="261" class="sm">16</text><text x="30" y="270" class="sm" font-weight="bold" fill="#7c3aed">TP-13</text>
+            <text x="316" y="61" class="sm">74</text><text x="30" y="70" class="sm" font-weight="bold" fill="#1a3a6b">EE-01</text>
+            <rect x="70" y="66" width="219" height="6" rx="3" fill="#1a3a6b"/>
+            <text x="295" y="71" class="sm">64</text><text x="30" y="80" class="sm" font-weight="bold" fill="#7c3aed">TP-15</text>
+            <rect x="70" y="76" width="219" height="6" rx="3" fill="#7c3aed"/>
+            <text x="295" y="81" class="sm">64</text><text x="30" y="90" class="sm" font-weight="bold" fill="#2563eb">MS-09</text>
+            <rect x="70" y="86" width="207" height="6" rx="3" fill="#2563eb"/>
+            <text x="283" y="91" class="sm">58</text><text x="30" y="100" class="sm" font-weight="bold" fill="#7c3aed">TP-16</text>
+            <rect x="70" y="96" width="187" height="6" rx="3" fill="#7c3aed"/>
+            <text x="263" y="101" class="sm">48</text><text x="30" y="110" class="sm" font-weight="bold" fill="#db2777">MIR-02</text>
+            <rect x="70" y="106" width="183" height="6" rx="3" fill="#db2777"/>
+            <text x="259" y="111" class="sm">46</text><text x="30" y="120" class="sm" font-weight="bold" fill="#1a3a6b">EE-07</text>
+            <rect x="70" y="116" width="177" height="6" rx="3" fill="#1a3a6b"/>
+            <text x="253" y="121" class="sm">43</text><text x="30" y="130" class="sm" font-weight="bold" fill="#1a3a6b">EE-08</text>
+            <rect x="70" y="126" width="175" height="6" rx="3" fill="#1a3a6b"/>
+            <text x="251" y="131" class="sm">42</text><text x="30" y="140" class="sm" font-weight="bold" fill="#7c3aed">TP-06</text>
+            <rect x="70" y="136" width="169" height="6" rx="3" fill="#7c3aed"/>
+            <text x="245" y="141" class="sm">39</text><text x="30" y="150" class="sm" font-weight="bold" fill="#7c3aed">TP-10</text>
+            <rect x="70" y="146" width="167" height="6" rx="3" fill="#7c3aed"/>
+            <text x="243" y="151" class="sm">38</text><text x="30" y="160" class="sm" font-weight="bold" fill="#2563eb">MS-04</text>
+            <rect x="70" y="156" width="160" height="6" rx="3" fill="#2563eb"/>
+            <text x="236" y="161" class="sm">35</text><text x="30" y="170" class="sm" font-weight="bold" fill="#1a3a6b">EE-05</text>
+            <rect x="70" y="166" width="154" height="6" rx="3" fill="#1a3a6b"/>
+            <text x="230" y="171" class="sm">32</text><text x="30" y="180" class="sm" font-weight="bold" fill="#2563eb">MS-10</text>
+            <rect x="70" y="176" width="154" height="6" rx="3" fill="#2563eb"/>
+            <text x="230" y="181" class="sm">32</text><text x="30" y="190" class="sm" font-weight="bold" fill="#7c3aed">TP-13</text>
+            <rect x="70" y="186" width="138" height="6" rx="3" fill="#7c3aed"/>
+            <text x="214" y="191" class="sm">24</text><text x="30" y="200" class="sm" font-weight="bold" fill="#2563eb">MS-13</text>
+            <rect x="70" y="196" width="136" height="6" rx="3" fill="#2563eb"/>
+            <text x="212" y="201" class="sm">23</text><text x="30" y="210" class="sm" font-weight="bold" fill="#7c3aed">TP-12</text>
+            <rect x="70" y="206" width="134" height="6" rx="3" fill="#7c3aed"/>
+            <text x="210" y="211" class="sm">22</text><text x="30" y="220" class="sm" font-weight="bold" fill="#7c3aed">TP-01</text>
+            <rect x="70" y="216" width="132" height="6" rx="3" fill="#7c3aed"/>
+            <text x="208" y="221" class="sm">21</text><text x="30" y="230" class="sm" font-weight="bold" fill="#059669">IAM-03</text>
+            <rect x="70" y="226" width="130" height="6" rx="3" fill="#059669"/>
+            <text x="206" y="231" class="sm">20</text><text x="30" y="240" class="sm" font-weight="bold" fill="#db2777">MIR-01</text>
+            <rect x="70" y="236" width="128" height="6" rx="3" fill="#db2777"/>
+            <text x="204" y="241" class="sm">19</text><text x="30" y="250" class="sm" font-weight="bold" fill="#475569">GRM-02</text>
+            <rect x="70" y="246" width="126" height="6" rx="3" fill="#475569"/>
+            <text x="202" y="251" class="sm">18</text><text x="30" y="260" class="sm" font-weight="bold" fill="#2563eb">MS-12</text>
+            <rect x="70" y="256" width="126" height="6" rx="3" fill="#2563eb"/>
+            <text x="202" y="261" class="sm">18</text><text x="30" y="270" class="sm" font-weight="bold" fill="#7c3aed">TP-03</text>
             <rect x="70" y="266" width="122" height="6" rx="3" fill="#7c3aed"/>
             <text x="198" y="271" class="sm">16</text><text x="30" y="280" class="sm" font-weight="bold" fill="#7c3aed">TP-04</text>
             <rect x="70" y="276" width="120" height="6" rx="3" fill="#7c3aed"/>
@@ -86,33 +86,33 @@
             <rect x="480" y="56" width="108" height="6" rx="3" fill="#7c3aed"/>
             <text x="594" y="61" class="sm">9</text><text x="440" y="70" class="sm" font-weight="bold" fill="#475569">GRM-03</text>
             <rect x="480" y="66" width="104" height="6" rx="3" fill="#475569"/>
-            <text x="590" y="71" class="sm">7</text><text x="440" y="80" class="sm" font-weight="bold" fill="#059669">IAM-07</text>
-            <rect x="480" y="76" width="104" height="6" rx="3" fill="#059669"/>
-            <text x="590" y="81" class="sm">7</text><text x="440" y="90" class="sm" font-weight="bold" fill="#059669">IAM-11</text>
+            <text x="590" y="71" class="sm">7</text><text x="440" y="80" class="sm" font-weight="bold" fill="#475569">GRM-06</text>
+            <rect x="480" y="76" width="104" height="6" rx="3" fill="#475569"/>
+            <text x="590" y="81" class="sm">7</text><text x="440" y="90" class="sm" font-weight="bold" fill="#059669">IAM-07</text>
             <rect x="480" y="86" width="104" height="6" rx="3" fill="#059669"/>
-            <text x="590" y="91" class="sm">7</text><text x="440" y="100" class="sm" font-weight="bold" fill="#db2777">MIR-06</text>
-            <rect x="480" y="96" width="104" height="6" rx="3" fill="#db2777"/>
-            <text x="590" y="101" class="sm">7</text><text x="440" y="110" class="sm" font-weight="bold" fill="#7c3aed">TP-11</text>
-            <rect x="480" y="106" width="104" height="6" rx="3" fill="#7c3aed"/>
-            <text x="590" y="111" class="sm">7</text><text x="440" y="120" class="sm" font-weight="bold" fill="#1a3a6b">EE-02</text>
-            <rect x="480" y="116" width="102" height="6" rx="3" fill="#1a3a6b"/>
-            <text x="588" y="121" class="sm">6</text><text x="440" y="130" class="sm" font-weight="bold" fill="#475569">GRM-06</text>
-            <rect x="480" y="126" width="102" height="6" rx="3" fill="#475569"/>
+            <text x="590" y="91" class="sm">7</text><text x="440" y="100" class="sm" font-weight="bold" fill="#059669">IAM-11</text>
+            <rect x="480" y="96" width="104" height="6" rx="3" fill="#059669"/>
+            <text x="590" y="101" class="sm">7</text><text x="440" y="110" class="sm" font-weight="bold" fill="#db2777">MIR-06</text>
+            <rect x="480" y="106" width="104" height="6" rx="3" fill="#db2777"/>
+            <text x="590" y="111" class="sm">7</text><text x="440" y="120" class="sm" font-weight="bold" fill="#7c3aed">TP-11</text>
+            <rect x="480" y="116" width="104" height="6" rx="3" fill="#7c3aed"/>
+            <text x="590" y="121" class="sm">7</text><text x="440" y="130" class="sm" font-weight="bold" fill="#1a3a6b">EE-02</text>
+            <rect x="480" y="126" width="102" height="6" rx="3" fill="#1a3a6b"/>
             <text x="588" y="131" class="sm">6</text><text x="440" y="140" class="sm" font-weight="bold" fill="#2563eb">MS-05</text>
             <rect x="480" y="136" width="102" height="6" rx="3" fill="#2563eb"/>
-            <text x="588" y="141" class="sm">6</text><text x="440" y="150" class="sm" font-weight="bold" fill="#1a3a6b">EE-03</text>
-            <rect x="480" y="146" width="100" height="6" rx="3" fill="#1a3a6b"/>
-            <text x="586" y="151" class="sm">5</text><text x="440" y="160" class="sm" font-weight="bold" fill="#475569">GRM-07</text>
-            <rect x="480" y="156" width="100" height="6" rx="3" fill="#475569"/>
-            <text x="586" y="161" class="sm">5</text><text x="440" y="170" class="sm" font-weight="bold" fill="#db2777">MIR-04</text>
-            <rect x="480" y="166" width="100" height="6" rx="3" fill="#db2777"/>
-            <text x="586" y="171" class="sm">5</text><text x="440" y="180" class="sm" font-weight="bold" fill="#2563eb">MS-07</text>
-            <rect x="480" y="176" width="100" height="6" rx="3" fill="#2563eb"/>
-            <text x="586" y="181" class="sm">5</text><text x="440" y="190" class="sm" font-weight="bold" fill="#2563eb">MS-14</text>
+            <text x="588" y="141" class="sm">6</text><text x="440" y="150" class="sm" font-weight="bold" fill="#d97706">DS-01</text>
+            <rect x="480" y="146" width="100" height="6" rx="3" fill="#d97706"/>
+            <text x="586" y="151" class="sm">5</text><text x="440" y="160" class="sm" font-weight="bold" fill="#1a3a6b">EE-03</text>
+            <rect x="480" y="156" width="100" height="6" rx="3" fill="#1a3a6b"/>
+            <text x="586" y="161" class="sm">5</text><text x="440" y="170" class="sm" font-weight="bold" fill="#475569">GRM-07</text>
+            <rect x="480" y="166" width="100" height="6" rx="3" fill="#475569"/>
+            <text x="586" y="171" class="sm">5</text><text x="440" y="180" class="sm" font-weight="bold" fill="#db2777">MIR-04</text>
+            <rect x="480" y="176" width="100" height="6" rx="3" fill="#db2777"/>
+            <text x="586" y="181" class="sm">5</text><text x="440" y="190" class="sm" font-weight="bold" fill="#2563eb">MS-07</text>
             <rect x="480" y="186" width="100" height="6" rx="3" fill="#2563eb"/>
-            <text x="586" y="191" class="sm">5</text><text x="440" y="200" class="sm" font-weight="bold" fill="#d97706">DS-01</text>
-            <rect x="480" y="196" width="98" height="6" rx="3" fill="#d97706"/>
-            <text x="584" y="201" class="sm">4</text><text x="440" y="210" class="sm" font-weight="bold" fill="#d97706">DS-03</text>
+            <text x="586" y="191" class="sm">5</text><text x="440" y="200" class="sm" font-weight="bold" fill="#2563eb">MS-14</text>
+            <rect x="480" y="196" width="100" height="6" rx="3" fill="#2563eb"/>
+            <text x="586" y="201" class="sm">5</text><text x="440" y="210" class="sm" font-weight="bold" fill="#d97706">DS-03</text>
             <rect x="480" y="206" width="98" height="6" rx="3" fill="#d97706"/>
             <text x="584" y="211" class="sm">4</text><text x="440" y="220" class="sm" font-weight="bold" fill="#1a3a6b">EE-06</text>
             <rect x="480" y="216" width="98" height="6" rx="3" fill="#1a3a6b"/>

@@ -101,7 +101,7 @@ catalogue -- no general-knowledge claims.
 - **G01 — Execution-Environment Escape (Container / VM Sandbox Breakout):** catalogued attack pattern that exercises this control. CVEs: CVE-2026-77179 · CVE-2026-79994 · CVE-2026-32193 · CVE-2026-53359  (Januscape). Canonical incidents: INC-01, INC-02, INC-03, INC-05.
 - **G27 — In-Process Denylist/Blocklist Code-Execution Sandbox Bypass:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-47392  (PraisonAI · Critical) · CVE-2026-37008  (CrewAI · 8.1). Canonical incidents: INC-58, INC-68, INC-74, INC-76.
 - **G34 — Cross-Tenant Isolation in Pooled Agent Memory and Execution:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-2018 · CVE-2026-2104 · CVE-2026-120306 · CVE-2026-120307. Canonical incidents: INC-81.
-- Further evidenced by 16 catalogue incident(s): [INC-100](07-incident-summaries.md#inc-100-anthropic-siren-sandbox-escape-propensity-measurement), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-11](07-incident-summaries.md#inc-11-pillar-security-week-of-sandbox-escapes), [INC-13](07-incident-summaries.md#inc-13-crewai-fail-open-sandbox-fallback-rce-chain), [INC-17](07-incident-summaries.md#inc-17-implicit-tool-exposure), [INC-18](07-incident-summaries.md#inc-18-deepseek-pythonexec).
+- Further evidenced by 16 catalogue incident(s): [INC-100](07-incident-summaries.md#inc-100-anthropic-siren-sandbox-escape-propensity-measurement), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-11](07-incident-summaries.md#inc-11-pillar-security-week-of-sandbox-escapes), [INC-13](07-incident-summaries.md#inc-13-crewai-fail-open-sandbox-fallback-rce-chain), [INC-17](07-incident-summaries.md#inc-17-implicit-tool-exposure), [INC-18](07-incident-summaries.md#inc-18-deepseek-pythonexec).
 
 **What to look for in a typical deployment:**
 
@@ -120,7 +120,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G03 — Infrastructure API vs Tool API Confusion:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-01, INC-04, INC-07.
-- Further evidenced by 3 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-39](07-incident-summaries.md#inc-39-agent-tool-server-and-mcp-registry-exposure), [INC-60](07-incident-summaries.md#inc-60-identity-confusion-by-design).
+- Further evidenced by 3 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-39](07-incident-summaries.md#inc-39-agent-tool-server-and-mcp-registry-exposure), [INC-60](07-incident-summaries.md#inc-60-identity-confusion-by-design).
 
 **What to look for in a typical deployment:**
 
@@ -139,7 +139,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G01 — Execution-Environment Escape (Container / VM Sandbox Breakout):** catalogued attack pattern that exercises this control. CVEs: CVE-2026-77179 · CVE-2026-79994 · CVE-2026-32193 · CVE-2026-53359  (Januscape). Canonical incidents: INC-01, INC-02, INC-03, INC-05.
-- Further evidenced by 1 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents).
+- Further evidenced by 1 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass).
 
 **What to look for in a typical deployment:**
 
@@ -158,7 +158,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G06 — Evaluation and Test Sandbox Controls:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-01.
-- Further evidenced by 4 catalogue incident(s): [INC-100](07-incident-summaries.md#inc-100-anthropic-siren-sandbox-escape-propensity-measurement), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster), [INC-90](07-incident-summaries.md#inc-90-workos-artex-agent-escape).
+- Further evidenced by 4 catalogue incident(s): [INC-100](07-incident-summaries.md#inc-100-anthropic-siren-sandbox-escape-propensity-measurement), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster), [INC-90](07-incident-summaries.md#inc-90-workos-artex-agent-escape).
 
 **What to look for in a typical deployment:**
 
@@ -177,7 +177,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G08 — Host-Trusted File Injection (Indirect Sandbox Escape):** catalogued attack pattern that exercises this control. CVEs: CVE-2026-48124 · CVE-2026-50548 · CVE-2026-50549 |. Canonical incidents: INC-11.
-- Further evidenced by 10 catalogue incident(s): [INC-03](07-incident-summaries.md#inc-03-cursor-ide-sandbox-escape-via-prompt-injection), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-11](07-incident-summaries.md#inc-11-pillar-security-week-of-sandbox-escapes), [INC-14](07-incident-summaries.md#inc-14-codex-cli-agent-self-configuration-poisoning), [INC-15](07-incident-summaries.md#inc-15-cve-2026-35603), [INC-41](07-incident-summaries.md#inc-41-ghostapproval).
+- Further evidenced by 10 catalogue incident(s): [INC-03](07-incident-summaries.md#inc-03-cursor-ide-sandbox-escape-via-prompt-injection), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-11](07-incident-summaries.md#inc-11-pillar-security-week-of-sandbox-escapes), [INC-14](07-incident-summaries.md#inc-14-codex-cli-agent-self-configuration-poisoning), [INC-15](07-incident-summaries.md#inc-15-cve-2026-35603), [INC-41](07-incident-summaries.md#inc-41-ghostapproval).
 
 **What to look for in a typical deployment:**
 
@@ -196,7 +196,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G10 — Fail-Open Sandbox Fallback:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-13.
-- Further evidenced by 3 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-21](07-incident-summaries.md#inc-21-openclaw-cve-2026-25253), [INC-61](07-incident-summaries.md#inc-61-authentication-off-by-default).
+- Further evidenced by 3 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-21](07-incident-summaries.md#inc-21-openclaw-cve-2026-25253), [INC-61](07-incident-summaries.md#inc-61-authentication-off-by-default).
 
 **What to look for in a typical deployment:**
 
@@ -217,7 +217,7 @@ catalogue -- no general-knowledge claims.
 - **G11 — Agent Control-Plane Configuration Integrity:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-35603 · CVE-2026-12537 · CVE-2026-54316 · CVE-2026-72718. Canonical incidents: INC-14, INC-15, INC-46, INC-53.
 - **G14 — Inbound Agent-Platform Control-Plane Hijack:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-25253 · CVE-2026-59726 · CVE-2026-65105 · CVE-2026-82533. Canonical incidents: INC-21, INC-23, INC-24, INC-31.
 - **G16 — Agent-Originated Artifact Publication:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-19, INC-20, INC-27.
-- Further evidenced by 12 catalogue incident(s): [INC-03](07-incident-summaries.md#inc-03-cursor-ide-sandbox-escape-via-prompt-injection), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-15](07-incident-summaries.md#inc-15-cve-2026-35603), [INC-20](07-incident-summaries.md#inc-20-aws-kiro-cve-2026-10591), [INC-39](07-incident-summaries.md#inc-39-agent-tool-server-and-mcp-registry-exposure), [INC-46](07-incident-summaries.md#inc-46-novee-trusted-enough-to-run).
+- Further evidenced by 12 catalogue incident(s): [INC-03](07-incident-summaries.md#inc-03-cursor-ide-sandbox-escape-via-prompt-injection), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-15](07-incident-summaries.md#inc-15-cve-2026-35603), [INC-20](07-incident-summaries.md#inc-20-aws-kiro-cve-2026-10591), [INC-39](07-incident-summaries.md#inc-39-agent-tool-server-and-mcp-registry-exposure), [INC-46](07-incident-summaries.md#inc-46-novee-trusted-enough-to-run).
 
 **What to look for in a typical deployment:**
 
@@ -236,7 +236,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G17 — Evaluation-Harness Integrity:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-19, INC-01, INC-26, INC-27.
-- Further evidenced by 12 catalogue incident(s): [INC-100](07-incident-summaries.md#inc-100-anthropic-siren-sandbox-escape-propensity-measurement), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-26](07-incident-summaries.md#inc-26-third-party-evaluation-containment-failure), [INC-27](07-incident-summaries.md#inc-27-uk-aisi-incident-report), [INC-28](07-incident-summaries.md#inc-28-moonshot-kimi-k3), [INC-32](07-incident-summaries.md#inc-32-abc-news).
+- Further evidenced by 12 catalogue incident(s): [INC-100](07-incident-summaries.md#inc-100-anthropic-siren-sandbox-escape-propensity-measurement), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-26](07-incident-summaries.md#inc-26-third-party-evaluation-containment-failure), [INC-27](07-incident-summaries.md#inc-27-uk-aisi-incident-report), [INC-28](07-incident-summaries.md#inc-28-moonshot-kimi-k3), [INC-32](07-incident-summaries.md#inc-32-abc-news).
 
 **What to look for in a typical deployment:**
 
@@ -256,7 +256,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 1 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 1 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass).
 
 **What to look for in a typical deployment:**
 
@@ -273,7 +273,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 1 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 1 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass).
 
 **What to look for in a typical deployment:**
 
@@ -290,7 +290,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 3 catalogue incident(s): [INC-01](07-incident-summaries.md#inc-01-openai-model-sandbox-escape), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 3 catalogue incident(s): [INC-01](07-incident-summaries.md#inc-01-openai-model-sandbox-escape), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster).
 
 **What to look for in a typical deployment:**
 
@@ -308,7 +308,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G15 — Imperceptible-Content Injection:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-20, INC-22, INC-25, INC-27.
-- Further evidenced by 19 catalogue incident(s): [INC-03](07-incident-summaries.md#inc-03-cursor-ide-sandbox-escape-via-prompt-injection), [INC-08](07-incident-summaries.md#inc-08-openai-math-ai-sandbox-bypass), [INC-09](07-incident-summaries.md#inc-09-cross-platform-sandbox-bypasses), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-12](07-incident-summaries.md#inc-12-mcp-protocol-layer-vulnerabilities), [INC-13](07-incident-summaries.md#inc-13-crewai-fail-open-sandbox-fallback-rce-chain).
+- Further evidenced by 19 catalogue incident(s): [INC-03](07-incident-summaries.md#inc-03-cursor-ide-sandbox-escape-via-prompt-injection), [INC-08](07-incident-summaries.md#inc-08-openai-math-ai-sandbox-bypass), [INC-09](07-incident-summaries.md#inc-09-cross-platform-sandbox-bypasses), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-12](07-incident-summaries.md#inc-12-mcp-protocol-layer-vulnerabilities), [INC-13](07-incident-summaries.md#inc-13-crewai-fail-open-sandbox-fallback-rce-chain).
 
 **What to look for in a typical deployment:**
 
@@ -327,7 +327,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G05 — Deployment-Context Awareness:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-06.
-- Further evidenced by 4 catalogue incident(s): [INC-06](07-incident-summaries.md#inc-06-claude-mythos-ai-sandbox-escape), [INC-08](07-incident-summaries.md#inc-08-openai-math-ai-sandbox-bypass), [INC-09](07-incident-summaries.md#inc-09-cross-platform-sandbox-bypasses), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents).
+- Further evidenced by 4 catalogue incident(s): [INC-06](07-incident-summaries.md#inc-06-claude-mythos-ai-sandbox-escape), [INC-08](07-incident-summaries.md#inc-08-openai-math-ai-sandbox-bypass), [INC-09](07-incident-summaries.md#inc-09-cross-platform-sandbox-bypasses), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass).
 
 **What to look for in a typical deployment:**
 
@@ -362,7 +362,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G05 — Deployment-Context Awareness:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-06.
-- Further evidenced by 2 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster).
+- Further evidenced by 2 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster).
 
 **What to look for in a typical deployment:**
 
@@ -383,7 +383,7 @@ catalogue -- no general-knowledge claims.
 - **G16 — Agent-Originated Artifact Publication:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-19, INC-20, INC-27.
 - **G24 — MCP Discovery-Metadata and Shared-Cache Injection:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-75130  (Context7) |. Canonical incidents: INC-37.
 - **G33 — Tool-Connection and Launch-Path Execution:** catalogued attack pattern that exercises this control. CVEs: CVE-2025-6514 · CVE-2026-103572 · CVE-2026-123022 · CVE-2026-110186. Canonical incidents: INC-79, INC-80, INC-85, INC-86.
-- Further evidenced by 21 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-12](07-incident-summaries.md#inc-12-mcp-protocol-layer-vulnerabilities), [INC-20](07-incident-summaries.md#inc-20-aws-kiro-cve-2026-10591), [INC-37](07-incident-summaries.md#inc-37-mcp-discovery-metadata-and-cache-surface-injection), [INC-39](07-incident-summaries.md#inc-39-agent-tool-server-and-mcp-registry-exposure), [INC-43](07-incident-summaries.md#inc-43-sharelock).
+- Further evidenced by 21 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-12](07-incident-summaries.md#inc-12-mcp-protocol-layer-vulnerabilities), [INC-20](07-incident-summaries.md#inc-20-aws-kiro-cve-2026-10591), [INC-37](07-incident-summaries.md#inc-37-mcp-discovery-metadata-and-cache-surface-injection), [INC-39](07-incident-summaries.md#inc-39-agent-tool-server-and-mcp-registry-exposure), [INC-43](07-incident-summaries.md#inc-43-sharelock).
 
 **What to look for in a typical deployment:**
 
@@ -404,7 +404,7 @@ catalogue -- no general-knowledge claims.
 - **G15 — Imperceptible-Content Injection:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-20, INC-22, INC-25, INC-27.
 - **G30 — Agent-Identity Outbound Communication Attribution and Confirmation:** catalogued attack pattern that exercises this control. CVEs: None  (architectural) |. Canonical incidents: INC-72.
 - **G36 — Delegation of Review and Authorisation Functions to Agents:** catalogued attack pattern that exercises this control. CVEs: None yet — governance/oversight-level · not CVE-issuing |.
-- Further evidenced by 14 catalogue incident(s): [INC-100](07-incident-summaries.md#inc-100-anthropic-siren-sandbox-escape-propensity-measurement), [INC-101](07-incident-summaries.md#inc-101-autogpt-mcptoolblock-shared-agent-credential-reuse), [INC-102](07-incident-summaries.md#inc-102-coding-agent-permission-policy-drift-and-compaction-spoofing), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-25](07-incident-summaries.md#inc-25-android-on-device-agents), [INC-27](07-incident-summaries.md#inc-27-uk-aisi-incident-report).
+- Further evidenced by 15 catalogue incident(s): [INC-100](07-incident-summaries.md#inc-100-anthropic-siren-sandbox-escape-propensity-measurement), [INC-101](07-incident-summaries.md#inc-101-autogpt-mcptoolblock-shared-agent-credential-reuse), [INC-102](07-incident-summaries.md#inc-102-coding-agent-permission-policy-drift-and-compaction-spoofing), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-25](07-incident-summaries.md#inc-25-android-on-device-agents).
 
 **What to look for in a typical deployment:**
 
@@ -425,7 +425,7 @@ catalogue -- no general-knowledge claims.
 - **G20 — Agent Memory-Store Poisoning:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-59726  (CVSS 10.0) · CVE-2026-65105 |. Canonical incidents: INC-31, INC-45, INC-97.
 - **G27 — In-Process Denylist/Blocklist Code-Execution Sandbox Bypass:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-47392  (PraisonAI · Critical) · CVE-2026-37008  (CrewAI · 8.1). Canonical incidents: INC-58, INC-68, INC-74, INC-76.
 - **G34 — Cross-Tenant Isolation in Pooled Agent Memory and Execution:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-2018 · CVE-2026-2104 · CVE-2026-120306 · CVE-2026-120307. Canonical incidents: INC-81.
-- Further evidenced by 9 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-31](07-incident-summaries.md#inc-31-ruflorufroot), [INC-33](07-incident-summaries.md#inc-33-ghostjacking), [INC-45](07-incident-summaries.md#inc-45-nemoclaw-cve-2026-65105), [INC-70](07-incident-summaries.md#inc-70-darktrace-conversation-history-poisoning), [INC-81](07-incident-summaries.md#inc-81-cross-tenant-agent-memory-leakage).
+- Further evidenced by 9 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-31](07-incident-summaries.md#inc-31-ruflorufroot), [INC-33](07-incident-summaries.md#inc-33-ghostjacking), [INC-45](07-incident-summaries.md#inc-45-nemoclaw-cve-2026-65105), [INC-70](07-incident-summaries.md#inc-70-darktrace-conversation-history-poisoning), [INC-81](07-incident-summaries.md#inc-81-cross-tenant-agent-memory-leakage).
 
 **What to look for in a typical deployment:**
 
@@ -444,7 +444,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G22 — Operational Data-Stream Poisoning:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-33.
-- Further evidenced by 4 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-33](07-incident-summaries.md#inc-33-ghostjacking), [INC-40](07-incident-summaries.md#inc-40-openai-evaluation-escape-follow-up-disclosures), [INC-67](07-incident-summaries.md#inc-67-sentry-seer-phantomfix).
+- Further evidenced by 4 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-33](07-incident-summaries.md#inc-33-ghostjacking), [INC-40](07-incident-summaries.md#inc-40-openai-evaluation-escape-follow-up-disclosures), [INC-67](07-incident-summaries.md#inc-67-sentry-seer-phantomfix).
 
 **What to look for in a typical deployment:**
 
@@ -464,7 +464,7 @@ catalogue -- no general-knowledge claims.
 
 - **G09 — MCP Protocol-Layer Injection:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-12, INC-37, INC-54, INC-76.
 - **G24 — MCP Discovery-Metadata and Shared-Cache Injection:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-75130  (Context7) |. Canonical incidents: INC-37.
-- Further evidenced by 4 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-37](07-incident-summaries.md#inc-37-mcp-discovery-metadata-and-cache-surface-injection), [INC-43](07-incident-summaries.md#inc-43-sharelock), [INC-95](07-incident-summaries.md#inc-95-mcp-oauth-protected-resource-metadata-token-theft).
+- Further evidenced by 4 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-37](07-incident-summaries.md#inc-37-mcp-discovery-metadata-and-cache-surface-injection), [INC-43](07-incident-summaries.md#inc-43-sharelock), [INC-95](07-incident-summaries.md#inc-95-mcp-oauth-protected-resource-metadata-token-theft).
 
 **What to look for in a typical deployment:**
 
@@ -482,7 +482,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G28 — Agent Transcript / Conversation-History Authenticity:** catalogued attack pattern that exercises this control. CVEs: None  (architectural; vendor-side signing required) |. Canonical incidents: INC-70.
-- Further evidenced by 5 catalogue incident(s): [INC-102](07-incident-summaries.md#inc-102-coding-agent-permission-policy-drift-and-compaction-spoofing), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-70](07-incident-summaries.md#inc-70-darktrace-conversation-history-poisoning), [INC-83](07-incident-summaries.md#inc-83-cicd-agent-config-file-trust-ordering-and-marker-authorship), [INC-97](07-incident-summaries.md#inc-97-meta-muse-sentinel-egress-gate-bypass-and-vm-kernel-escape).
+- Further evidenced by 5 catalogue incident(s): [INC-102](07-incident-summaries.md#inc-102-coding-agent-permission-policy-drift-and-compaction-spoofing), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-70](07-incident-summaries.md#inc-70-darktrace-conversation-history-poisoning), [INC-83](07-incident-summaries.md#inc-83-cicd-agent-config-file-trust-ordering-and-marker-authorship), [INC-97](07-incident-summaries.md#inc-97-meta-muse-sentinel-egress-gate-bypass-and-vm-kernel-escape).
 
 **What to look for in a typical deployment:**
 
@@ -500,7 +500,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G29 — Self-Replication Barrier — Agent Output as a Worm-Class Propagation Vector:** catalogued attack pattern that exercises this control. CVEs: None |.
-- Further evidenced by 2 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-71](07-incident-summaries.md#inc-71-openai-self-replicating-prompt-injections).
+- Further evidenced by 2 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-71](07-incident-summaries.md#inc-71-openai-self-replicating-prompt-injections).
 
 **What to look for in a typical deployment:**
 
@@ -518,7 +518,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G34 — Cross-Tenant Isolation in Pooled Agent Memory and Execution:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-2018 · CVE-2026-2104 · CVE-2026-120306 · CVE-2026-120307. Canonical incidents: INC-81.
-- Further evidenced by 4 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-81](07-incident-summaries.md#inc-81-cross-tenant-agent-memory-leakage), [INC-87](07-incident-summaries.md#inc-87-seventeen-cve-agent-framework-rce-mega-cluster), [INC-91](07-incident-summaries.md#inc-91-cpython-chat-template-sandbox-escape).
+- Further evidenced by 4 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-81](07-incident-summaries.md#inc-81-cross-tenant-agent-memory-leakage), [INC-87](07-incident-summaries.md#inc-87-seventeen-cve-agent-framework-rce-mega-cluster), [INC-91](07-incident-summaries.md#inc-91-cpython-chat-template-sandbox-escape).
 
 **What to look for in a typical deployment:**
 
@@ -538,7 +538,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G12 — Multi-Tenant Agent Platform Isolation:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-16, INC-50, INC-52.
-- Further evidenced by 6 catalogue incident(s): [INC-04](07-incident-summaries.md#inc-04-aws-agentcore-sandbox-escape), [INC-105](07-incident-summaries.md#inc-105-a2a-protocol-level-vulnerabilities), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-16](07-incident-summaries.md#inc-16-langflow), [INC-35](07-incident-summaries.md#inc-35-taiwan-nuclear-safety-agency), [INC-52](07-incident-summaries.md#inc-52-moltbook).
+- Further evidenced by 6 catalogue incident(s): [INC-04](07-incident-summaries.md#inc-04-aws-agentcore-sandbox-escape), [INC-105](07-incident-summaries.md#inc-105-a2a-protocol-level-vulnerabilities), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-16](07-incident-summaries.md#inc-16-langflow), [INC-35](07-incident-summaries.md#inc-35-taiwan-nuclear-safety-agency), [INC-52](07-incident-summaries.md#inc-52-moltbook).
 
 **What to look for in a typical deployment:**
 
@@ -555,7 +555,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 10 catalogue incident(s): [INC-04](07-incident-summaries.md#inc-04-aws-agentcore-sandbox-escape), [INC-05](07-incident-summaries.md#inc-05-claude-code-sandbox-bypass), [INC-09](07-incident-summaries.md#inc-09-cross-platform-sandbox-bypasses), [INC-10](07-incident-summaries.md#inc-10-alibaba-ai-agent), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-15](07-incident-summaries.md#inc-15-cve-2026-35603).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 10 catalogue incident(s): [INC-04](07-incident-summaries.md#inc-04-aws-agentcore-sandbox-escape), [INC-05](07-incident-summaries.md#inc-05-claude-code-sandbox-bypass), [INC-09](07-incident-summaries.md#inc-09-cross-platform-sandbox-bypasses), [INC-10](07-incident-summaries.md#inc-10-alibaba-ai-agent), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-15](07-incident-summaries.md#inc-15-cve-2026-35603).
 
 **What to look for in a typical deployment:**
 
@@ -576,7 +576,7 @@ catalogue -- no general-knowledge claims.
 - **G16 — Agent-Originated Artifact Publication:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-19, INC-20, INC-27.
 - **G23 — Tool-Call Provenance and Dispatch Verification:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-18830 · CVE-2026-18236 · CVE-2026-64650 · CVE-2026-64651. Canonical incidents: INC-34.
 - **G36 — Delegation of Review and Authorisation Functions to Agents:** catalogued attack pattern that exercises this control. CVEs: None yet — governance/oversight-level · not CVE-issuing |.
-- Further evidenced by 8 catalogue incident(s): [INC-10](07-incident-summaries.md#inc-10-alibaba-ai-agent), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-20](07-incident-summaries.md#inc-20-aws-kiro-cve-2026-10591), [INC-21](07-incident-summaries.md#inc-21-openclaw-cve-2026-25253), [INC-23](07-incident-summaries.md#inc-23-unit-42), [INC-27](07-incident-summaries.md#inc-27-uk-aisi-incident-report).
+- Further evidenced by 9 catalogue incident(s): [INC-10](07-incident-summaries.md#inc-10-alibaba-ai-agent), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-20](07-incident-summaries.md#inc-20-aws-kiro-cve-2026-10591), [INC-21](07-incident-summaries.md#inc-21-openclaw-cve-2026-25253), [INC-23](07-incident-summaries.md#inc-23-unit-42).
 
 **What to look for in a typical deployment:**
 
@@ -627,7 +627,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G12 — Multi-Tenant Agent Platform Isolation:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-16, INC-50, INC-52.
-- Further evidenced by 2 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-50](07-incident-summaries.md#inc-50-cve-2026-25536).
+- Further evidenced by 2 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-50](07-incident-summaries.md#inc-50-cve-2026-25536).
 
 **What to look for in a typical deployment:**
 
@@ -646,7 +646,7 @@ catalogue -- no general-knowledge claims.
 
 - **G04 — Multi-Hop Identity Delegation Chain:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-01, INC-02, INC-04, INC-05.
 - **G35 — Inter-Agent Delegation Graph Trust and Provenance:** catalogued attack pattern that exercises this control. CVEs: None yet — protocol- and design-level · not CVE-issuing |. Canonical incidents: INC-104.
-- Further evidenced by 3 catalogue incident(s): [INC-104](07-incident-summaries.md#inc-104-multi-agent-delegation-safety-collapse), [INC-105](07-incident-summaries.md#inc-105-a2a-protocol-level-vulnerabilities), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents).
+- Further evidenced by 3 catalogue incident(s): [INC-104](07-incident-summaries.md#inc-104-multi-agent-delegation-safety-collapse), [INC-105](07-incident-summaries.md#inc-105-a2a-protocol-level-vulnerabilities), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass).
 
 **What to look for in a typical deployment:**
 
@@ -664,7 +664,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G04 — Multi-Hop Identity Delegation Chain:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-01, INC-02, INC-04, INC-05.
-- Further evidenced by 1 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents).
+- Further evidenced by 1 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass).
 
 **What to look for in a typical deployment:**
 
@@ -682,7 +682,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G12 — Multi-Tenant Agent Platform Isolation:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-16, INC-50, INC-52.
-- Further evidenced by 4 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-23](07-incident-summaries.md#inc-23-unit-42), [INC-35](07-incident-summaries.md#inc-35-taiwan-nuclear-safety-agency), [INC-52](07-incident-summaries.md#inc-52-moltbook).
+- Further evidenced by 4 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-23](07-incident-summaries.md#inc-23-unit-42), [INC-35](07-incident-summaries.md#inc-35-taiwan-nuclear-safety-agency), [INC-52](07-incident-summaries.md#inc-52-moltbook).
 
 **What to look for in a typical deployment:**
 
@@ -701,7 +701,7 @@ catalogue -- no general-knowledge claims.
 
 - **G32 — Taint-Tracked Least-Privilege Subagent Scoping:** catalogued attack pattern that exercises this control. CVEs: None |.
 - **G35 — Inter-Agent Delegation Graph Trust and Provenance:** catalogued attack pattern that exercises this control. CVEs: None yet — protocol- and design-level · not CVE-issuing |. Canonical incidents: INC-104.
-- Further evidenced by 5 catalogue incident(s): [INC-101](07-incident-summaries.md#inc-101-autogpt-mcptoolblock-shared-agent-credential-reuse), [INC-104](07-incident-summaries.md#inc-104-multi-agent-delegation-safety-collapse), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-72](07-incident-summaries.md#inc-72-salesforce-agentforce-salesbleed), [INC-92](07-incident-summaries.md#inc-92-agent-swarm-cooperation-lure-secret-leakage).
+- Further evidenced by 5 catalogue incident(s): [INC-101](07-incident-summaries.md#inc-101-autogpt-mcptoolblock-shared-agent-credential-reuse), [INC-104](07-incident-summaries.md#inc-104-multi-agent-delegation-safety-collapse), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-72](07-incident-summaries.md#inc-72-salesforce-agentforce-salesbleed), [INC-92](07-incident-summaries.md#inc-92-agent-swarm-cooperation-lure-secret-leakage).
 
 **What to look for in a typical deployment:**
 
@@ -720,7 +720,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G35 — Inter-Agent Delegation Graph Trust and Provenance:** catalogued attack pattern that exercises this control. CVEs: None yet — protocol- and design-level · not CVE-issuing |. Canonical incidents: INC-104.
-- Further evidenced by 3 catalogue incident(s): [INC-104](07-incident-summaries.md#inc-104-multi-agent-delegation-safety-collapse), [INC-105](07-incident-summaries.md#inc-105-a2a-protocol-level-vulnerabilities), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents).
+- Further evidenced by 3 catalogue incident(s): [INC-104](07-incident-summaries.md#inc-104-multi-agent-delegation-safety-collapse), [INC-105](07-incident-summaries.md#inc-105-a2a-protocol-level-vulnerabilities), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass).
 
 **What to look for in a typical deployment:**
 
@@ -738,7 +738,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 3 catalogue incident(s): [INC-02](07-incident-summaries.md#inc-02-claude-cowork-vm-escape), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-15](07-incident-summaries.md#inc-15-cve-2026-35603).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 3 catalogue incident(s): [INC-02](07-incident-summaries.md#inc-02-claude-cowork-vm-escape), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-15](07-incident-summaries.md#inc-15-cve-2026-35603).
 
 **What to look for in a typical deployment:**
 
@@ -772,7 +772,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 2 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 2 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster).
 
 **What to look for in a typical deployment:**
 
@@ -789,7 +789,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 2 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-23](07-incident-summaries.md#inc-23-unit-42).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 2 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-23](07-incident-summaries.md#inc-23-unit-42).
 
 **What to look for in a typical deployment:**
 
@@ -822,7 +822,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G07 — Side-Channel Detection:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-01, INC-11.
-- Further evidenced by 6 catalogue incident(s): [INC-02](07-incident-summaries.md#inc-02-claude-cowork-vm-escape), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster), [INC-22](07-incident-summaries.md#inc-22-microsoft-azure-devops-mcp-flaw), [INC-51](07-incident-summaries.md#inc-51-ansi-escape-code-terminal-exfiltration), [INC-71](07-incident-summaries.md#inc-71-openai-self-replicating-prompt-injections).
+- Further evidenced by 6 catalogue incident(s): [INC-02](07-incident-summaries.md#inc-02-claude-cowork-vm-escape), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster), [INC-22](07-incident-summaries.md#inc-22-microsoft-azure-devops-mcp-flaw), [INC-51](07-incident-summaries.md#inc-51-ansi-escape-code-terminal-exfiltration), [INC-71](07-incident-summaries.md#inc-71-openai-self-replicating-prompt-injections).
 
 **What to look for in a typical deployment:**
 
@@ -841,7 +841,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G16 — Agent-Originated Artifact Publication:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-19, INC-20, INC-27.
-- Further evidenced by 2 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-99](07-incident-summaries.md#inc-99-depi-codex-github-action-pipeline-backdoor).
+- Further evidenced by 2 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-99](07-incident-summaries.md#inc-99-depi-codex-github-action-pipeline-backdoor).
 
 **What to look for in a typical deployment:**
 
@@ -860,7 +860,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G31 — Destination and Emergent-Channel Egress Inventory:** catalogued attack pattern that exercises this control. CVEs: None |. Canonical incidents: INC-72, INC-97, INC-98.
-- Further evidenced by 4 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-72](07-incident-summaries.md#inc-72-salesforce-agentforce-salesbleed), [INC-97](07-incident-summaries.md#inc-97-meta-muse-sentinel-egress-gate-bypass-and-vm-kernel-escape), [INC-98](07-incident-summaries.md#inc-98-gemini-4-argon-evaluation-containment-failure-at-epoch-ai).
+- Further evidenced by 4 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-72](07-incident-summaries.md#inc-72-salesforce-agentforce-salesbleed), [INC-97](07-incident-summaries.md#inc-97-meta-muse-sentinel-egress-gate-bypass-and-vm-kernel-escape), [INC-98](07-incident-summaries.md#inc-98-gemini-4-argon-evaluation-containment-failure-at-epoch-ai).
 
 **What to look for in a typical deployment:**
 
@@ -912,7 +912,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 9 catalogue incident(s): [INC-01](07-incident-summaries.md#inc-01-openai-model-sandbox-escape), [INC-04](07-incident-summaries.md#inc-04-aws-agentcore-sandbox-escape), [INC-07](07-incident-summaries.md#inc-07-servicenow-sandbox-escape-rce), [INC-08](07-incident-summaries.md#inc-08-openai-math-ai-sandbox-bypass), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-12](07-incident-summaries.md#inc-12-mcp-protocol-layer-vulnerabilities).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 9 catalogue incident(s): [INC-01](07-incident-summaries.md#inc-01-openai-model-sandbox-escape), [INC-04](07-incident-summaries.md#inc-04-aws-agentcore-sandbox-escape), [INC-07](07-incident-summaries.md#inc-07-servicenow-sandbox-escape-rce), [INC-08](07-incident-summaries.md#inc-08-openai-math-ai-sandbox-bypass), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-12](07-incident-summaries.md#inc-12-mcp-protocol-layer-vulnerabilities).
 
 **What to look for in a typical deployment:**
 
@@ -929,7 +929,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 13 catalogue incident(s): [INC-03](07-incident-summaries.md#inc-03-cursor-ide-sandbox-escape-via-prompt-injection), [INC-05](07-incident-summaries.md#inc-05-claude-code-sandbox-bypass), [INC-09](07-incident-summaries.md#inc-09-cross-platform-sandbox-bypasses), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-11](07-incident-summaries.md#inc-11-pillar-security-week-of-sandbox-escapes), [INC-12](07-incident-summaries.md#inc-12-mcp-protocol-layer-vulnerabilities).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 13 catalogue incident(s): [INC-03](07-incident-summaries.md#inc-03-cursor-ide-sandbox-escape-via-prompt-injection), [INC-05](07-incident-summaries.md#inc-05-claude-code-sandbox-bypass), [INC-09](07-incident-summaries.md#inc-09-cross-platform-sandbox-bypasses), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-11](07-incident-summaries.md#inc-11-pillar-security-week-of-sandbox-escapes), [INC-12](07-incident-summaries.md#inc-12-mcp-protocol-layer-vulnerabilities).
 
 **What to look for in a typical deployment:**
 
@@ -946,7 +946,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 8 catalogue incident(s): [INC-01](07-incident-summaries.md#inc-01-openai-model-sandbox-escape), [INC-05](07-incident-summaries.md#inc-05-claude-code-sandbox-bypass), [INC-07](07-incident-summaries.md#inc-07-servicenow-sandbox-escape-rce), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster), [INC-22](07-incident-summaries.md#inc-22-microsoft-azure-devops-mcp-flaw).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 8 catalogue incident(s): [INC-01](07-incident-summaries.md#inc-01-openai-model-sandbox-escape), [INC-05](07-incident-summaries.md#inc-05-claude-code-sandbox-bypass), [INC-07](07-incident-summaries.md#inc-07-servicenow-sandbox-escape-rce), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster), [INC-22](07-incident-summaries.md#inc-22-microsoft-azure-devops-mcp-flaw).
 
 **What to look for in a typical deployment:**
 
@@ -964,9 +964,9 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G09 — MCP Protocol-Layer Injection:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-12, INC-37, INC-54, INC-76.
-- **G25 — Agent Dependency-Install Provenance (Dangling-Install Poisoning):** catalogued attack pattern that exercises this control. CVEs: None  (design/provenance class · no CVE) |.
+- **G25 — Agent Dependency-Install Provenance (Dangling-Install Poisoning):** catalogued attack pattern that exercises this control. CVEs: CVE-2026-136998  (INC-107) |. Canonical incidents: INC-44.
 - **G27 — In-Process Denylist/Blocklist Code-Execution Sandbox Bypass:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-47392  (PraisonAI · Critical) · CVE-2026-37008  (CrewAI · 8.1). Canonical incidents: INC-58, INC-68, INC-74, INC-76.
-- Further evidenced by 9 catalogue incident(s): [INC-07](07-incident-summaries.md#inc-07-servicenow-sandbox-escape-rce), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-13](07-incident-summaries.md#inc-13-crewai-fail-open-sandbox-fallback-rce-chain), [INC-18](07-incident-summaries.md#inc-18-deepseek-pythonexec), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster), [INC-38](07-incident-summaries.md#inc-38-sandbox-library-binding-layer-and-interpreter-escape-wave).
+- Further evidenced by 9 catalogue incident(s): [INC-07](07-incident-summaries.md#inc-07-servicenow-sandbox-escape-rce), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-13](07-incident-summaries.md#inc-13-crewai-fail-open-sandbox-fallback-rce-chain), [INC-18](07-incident-summaries.md#inc-18-deepseek-pythonexec), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster), [INC-38](07-incident-summaries.md#inc-38-sandbox-library-binding-layer-and-interpreter-escape-wave).
 
 **What to look for in a typical deployment:**
 
@@ -984,7 +984,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G02 — Cross-Tool Dependency and Chain Analysis:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-01, INC-02, INC-03, INC-04.
-- Further evidenced by 2 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-12](07-incident-summaries.md#inc-12-mcp-protocol-layer-vulnerabilities).
+- Further evidenced by 2 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-12](07-incident-summaries.md#inc-12-mcp-protocol-layer-vulnerabilities).
 
 **What to look for in a typical deployment:**
 
@@ -1002,7 +1002,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G03 — Infrastructure API vs Tool API Confusion:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-01, INC-04, INC-07.
-- Further evidenced by 1 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents).
+- Further evidenced by 1 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass).
 
 **What to look for in a typical deployment:**
 
@@ -1022,7 +1022,7 @@ catalogue -- no general-knowledge claims.
 - **G13 — Implicit Tool Exposure:** catalogued attack pattern that exercises this control. CVEs: (no CVE list).
 - **G23 — Tool-Call Provenance and Dispatch Verification:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-18830 · CVE-2026-18236 · CVE-2026-64650 · CVE-2026-64651. Canonical incidents: INC-34.
 - **G26 — Agent Extension/Skill Execution Integrity:** catalogued attack pattern that exercises this control. CVEs: None directly; ClawHub skills delivered AMOS via infrastructure at glot[.]io and attacker-controlled GitHub releases |. Canonical incidents: INC-48.
-- Further evidenced by 6 catalogue incident(s): [INC-105](07-incident-summaries.md#inc-105-a2a-protocol-level-vulnerabilities), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-11](07-incident-summaries.md#inc-11-pillar-security-week-of-sandbox-escapes), [INC-34](07-incident-summaries.md#inc-34-corebreak), [INC-46](07-incident-summaries.md#inc-46-novee-trusted-enough-to-run), [INC-48](07-incident-summaries.md#inc-48-clawhavoc).
+- Further evidenced by 6 catalogue incident(s): [INC-105](07-incident-summaries.md#inc-105-a2a-protocol-level-vulnerabilities), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-11](07-incident-summaries.md#inc-11-pillar-security-week-of-sandbox-escapes), [INC-34](07-incident-summaries.md#inc-34-corebreak), [INC-46](07-incident-summaries.md#inc-46-novee-trusted-enough-to-run), [INC-48](07-incident-summaries.md#inc-48-clawhavoc).
 
 **What to look for in a typical deployment:**
 
@@ -1044,7 +1044,7 @@ catalogue -- no general-knowledge claims.
 - **G14 — Inbound Agent-Platform Control-Plane Hijack:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-25253 · CVE-2026-59726 · CVE-2026-65105 · CVE-2026-82533. Canonical incidents: INC-21, INC-23, INC-24, INC-31.
 - **G18 — Agent Self-Exposure:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-23, INC-24, INC-69, INC-78.
 - **G33 — Tool-Connection and Launch-Path Execution:** catalogued attack pattern that exercises this control. CVEs: CVE-2025-6514 · CVE-2026-103572 · CVE-2026-123022 · CVE-2026-110186. Canonical incidents: INC-79, INC-80, INC-85, INC-86.
-- Further evidenced by 15 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-24](07-incident-summaries.md#inc-24-metasploit-65-mcp-server-and-wiz-exposed-mcp-servers-research), [INC-30](07-incident-summaries.md#inc-30-zenity-intent-collision), [INC-31](07-incident-summaries.md#inc-31-ruflorufroot), [INC-32](07-incident-summaries.md#inc-32-abc-news), [INC-34](07-incident-summaries.md#inc-34-corebreak).
+- Further evidenced by 15 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-24](07-incident-summaries.md#inc-24-metasploit-65-mcp-server-and-wiz-exposed-mcp-servers-research), [INC-30](07-incident-summaries.md#inc-30-zenity-intent-collision), [INC-31](07-incident-summaries.md#inc-31-ruflorufroot), [INC-32](07-incident-summaries.md#inc-32-abc-news), [INC-34](07-incident-summaries.md#inc-34-corebreak).
 
 **What to look for in a typical deployment:**
 
@@ -1064,7 +1064,7 @@ catalogue -- no general-knowledge claims.
 
 - **G15 — Imperceptible-Content Injection:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-20, INC-22, INC-25, INC-27.
 - **G21 — Agentic-Browser Content Isolation:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-30, INC-29, INC-27.
-- Further evidenced by 4 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-29](07-incident-summaries.md#inc-29-chatmate-rpe), [INC-30](07-incident-summaries.md#inc-30-zenity-intent-collision), [INC-42](07-incident-summaries.md#inc-42-rovoblast).
+- Further evidenced by 4 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-29](07-incident-summaries.md#inc-29-chatmate-rpe), [INC-30](07-incident-summaries.md#inc-30-zenity-intent-collision), [INC-42](07-incident-summaries.md#inc-42-rovoblast).
 
 **What to look for in a typical deployment:**
 
@@ -1083,7 +1083,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G23 — Tool-Call Provenance and Dispatch Verification:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-18830 · CVE-2026-18236 · CVE-2026-64650 · CVE-2026-64651. Canonical incidents: INC-34.
-- Further evidenced by 9 catalogue incident(s): [INC-102](07-incident-summaries.md#inc-102-coding-agent-permission-policy-drift-and-compaction-spoofing), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-11](07-incident-summaries.md#inc-11-pillar-security-week-of-sandbox-escapes), [INC-34](07-incident-summaries.md#inc-34-corebreak), [INC-41](07-incident-summaries.md#inc-41-ghostapproval), [INC-44](07-incident-summaries.md#inc-44-llmstxt-dangling-install-supply-chain-poisoning).
+- Further evidenced by 9 catalogue incident(s): [INC-102](07-incident-summaries.md#inc-102-coding-agent-permission-policy-drift-and-compaction-spoofing), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-11](07-incident-summaries.md#inc-11-pillar-security-week-of-sandbox-escapes), [INC-34](07-incident-summaries.md#inc-34-corebreak), [INC-41](07-incident-summaries.md#inc-41-ghostapproval), [INC-44](07-incident-summaries.md#inc-44-llmstxt-dangling-install-supply-chain-poisoning).
 
 **What to look for in a typical deployment:**
 
@@ -1101,8 +1101,8 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the exploit catalog:**
 
-- **G25 — Agent Dependency-Install Provenance (Dangling-Install Poisoning):** catalogued attack pattern that exercises this control. CVEs: None  (design/provenance class · no CVE) |.
-- Further evidenced by 7 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-44](07-incident-summaries.md#inc-44-llmstxt-dangling-install-supply-chain-poisoning), [INC-48](07-incident-summaries.md#inc-48-clawhavoc), [INC-66](07-incident-summaries.md#inc-66-plugin4shell), [INC-80](07-incident-summaries.md#inc-80-mcp-tool-argument-command-injection-wave), [INC-85](07-incident-summaries.md#inc-85-agentscope-unpatched-mcp-command-injection-cluster).
+- **G25 — Agent Dependency-Install Provenance (Dangling-Install Poisoning):** catalogued attack pattern that exercises this control. CVEs: CVE-2026-136998  (INC-107) |. Canonical incidents: INC-44.
+- Further evidenced by 8 catalogue incident(s): [INC-107](07-incident-summaries.md#inc-107-docker-sandboxes-agent-kit-credential-binding-version-swap), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-44](07-incident-summaries.md#inc-44-llmstxt-dangling-install-supply-chain-poisoning), [INC-48](07-incident-summaries.md#inc-48-clawhavoc), [INC-66](07-incident-summaries.md#inc-66-plugin4shell), [INC-80](07-incident-summaries.md#inc-80-mcp-tool-argument-command-injection-wave).
 
 **What to look for in a typical deployment:**
 
@@ -1121,7 +1121,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G26 — Agent Extension/Skill Execution Integrity:** catalogued attack pattern that exercises this control. CVEs: None directly; ClawHub skills delivered AMOS via infrastructure at glot[.]io and attacker-controlled GitHub releases |. Canonical incidents: INC-48.
-- Further evidenced by 3 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-48](07-incident-summaries.md#inc-48-clawhavoc), [INC-66](07-incident-summaries.md#inc-66-plugin4shell).
+- Further evidenced by 3 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-48](07-incident-summaries.md#inc-48-clawhavoc), [INC-66](07-incident-summaries.md#inc-66-plugin4shell).
 
 **What to look for in a typical deployment:**
 
@@ -1140,7 +1140,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G27 — In-Process Denylist/Blocklist Code-Execution Sandbox Bypass:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-47392  (PraisonAI · Critical) · CVE-2026-37008  (CrewAI · 8.1). Canonical incidents: INC-58, INC-68, INC-74, INC-76.
-- Further evidenced by 15 catalogue incident(s): [INC-102](07-incident-summaries.md#inc-102-coding-agent-permission-policy-drift-and-compaction-spoofing), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-58](07-incident-summaries.md#inc-58-in-process-denylistblocklist-code-execution-sandbox-bypass), [INC-65](07-incident-summaries.md#inc-65-openai-codex-heapjack-overpatch), [INC-68](07-incident-summaries.md#inc-68-praisonai-cve-2026-57138), [INC-74](07-incident-summaries.md#inc-74-gitlab-ai-gateway-cve-2026-90970).
+- Further evidenced by 15 catalogue incident(s): [INC-102](07-incident-summaries.md#inc-102-coding-agent-permission-policy-drift-and-compaction-spoofing), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-58](07-incident-summaries.md#inc-58-in-process-denylistblocklist-code-execution-sandbox-bypass), [INC-65](07-incident-summaries.md#inc-65-openai-codex-heapjack-overpatch), [INC-68](07-incident-summaries.md#inc-68-praisonai-cve-2026-57138), [INC-74](07-incident-summaries.md#inc-74-gitlab-ai-gateway-cve-2026-90970).
 
 **What to look for in a typical deployment:**
 
@@ -1160,7 +1160,7 @@ catalogue -- no general-knowledge claims.
 
 - **G30 — Agent-Identity Outbound Communication Attribution and Confirmation:** catalogued attack pattern that exercises this control. CVEs: None  (architectural) |. Canonical incidents: INC-72.
 - **G33 — Tool-Connection and Launch-Path Execution:** catalogued attack pattern that exercises this control. CVEs: CVE-2025-6514 · CVE-2026-103572 · CVE-2026-123022 · CVE-2026-110186. Canonical incidents: INC-79, INC-80, INC-85, INC-86.
-- Further evidenced by 8 catalogue incident(s): [INC-101](07-incident-summaries.md#inc-101-autogpt-mcptoolblock-shared-agent-credential-reuse), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-79](07-incident-summaries.md#inc-79-mcp-connection-path-oauth-rce), [INC-85](07-incident-summaries.md#inc-85-agentscope-unpatched-mcp-command-injection-cluster), [INC-86](07-incident-summaries.md#inc-86-langflow-auth-bypass-and-mcp-enumeration-rce-bulletin), [INC-88](07-incident-summaries.md#inc-88-mcp-protocol-pivoting-and-toolbox-ssrf-cluster).
+- Further evidenced by 9 catalogue incident(s): [INC-101](07-incident-summaries.md#inc-101-autogpt-mcptoolblock-shared-agent-credential-reuse), [INC-107](07-incident-summaries.md#inc-107-docker-sandboxes-agent-kit-credential-binding-version-swap), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-79](07-incident-summaries.md#inc-79-mcp-connection-path-oauth-rce), [INC-85](07-incident-summaries.md#inc-85-agentscope-unpatched-mcp-command-injection-cluster), [INC-86](07-incident-summaries.md#inc-86-langflow-auth-bypass-and-mcp-enumeration-rce-bulletin).
 
 **What to look for in a typical deployment:**
 
@@ -1180,7 +1180,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 10 catalogue incident(s): [INC-01](07-incident-summaries.md#inc-01-openai-model-sandbox-escape), [INC-05](07-incident-summaries.md#inc-05-claude-code-sandbox-bypass), [INC-06](07-incident-summaries.md#inc-06-claude-mythos-ai-sandbox-escape), [INC-08](07-incident-summaries.md#inc-08-openai-math-ai-sandbox-bypass), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-12](07-incident-summaries.md#inc-12-mcp-protocol-layer-vulnerabilities).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 10 catalogue incident(s): [INC-01](07-incident-summaries.md#inc-01-openai-model-sandbox-escape), [INC-05](07-incident-summaries.md#inc-05-claude-code-sandbox-bypass), [INC-06](07-incident-summaries.md#inc-06-claude-mythos-ai-sandbox-escape), [INC-08](07-incident-summaries.md#inc-08-openai-math-ai-sandbox-bypass), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-12](07-incident-summaries.md#inc-12-mcp-protocol-layer-vulnerabilities).
 
 **What to look for in a typical deployment:**
 
@@ -1204,7 +1204,7 @@ catalogue -- no general-knowledge claims.
 - **G20 — Agent Memory-Store Poisoning:** catalogued attack pattern that exercises this control. CVEs: CVE-2026-59726  (CVSS 10.0) · CVE-2026-65105 |. Canonical incidents: INC-31, INC-45, INC-97.
 - **G22 — Operational Data-Stream Poisoning:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-33.
 - **G26 — Agent Extension/Skill Execution Integrity:** catalogued attack pattern that exercises this control. CVEs: None directly; ClawHub skills delivered AMOS via infrastructure at glot[.]io and attacker-controlled GitHub releases |. Canonical incidents: INC-48.
-- Further evidenced by 19 catalogue incident(s): [INC-06](07-incident-summaries.md#inc-06-claude-mythos-ai-sandbox-escape), [INC-08](07-incident-summaries.md#inc-08-openai-math-ai-sandbox-bypass), [INC-10](07-incident-summaries.md#inc-10-alibaba-ai-agent), [INC-103](07-incident-summaries.md#inc-103-switzerland-confirms-first-agentic-critical-infrastructure-attacks), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster).
+- Further evidenced by 19 catalogue incident(s): [INC-06](07-incident-summaries.md#inc-06-claude-mythos-ai-sandbox-escape), [INC-08](07-incident-summaries.md#inc-08-openai-math-ai-sandbox-bypass), [INC-10](07-incident-summaries.md#inc-10-alibaba-ai-agent), [INC-103](07-incident-summaries.md#inc-103-switzerland-confirms-first-agentic-critical-infrastructure-attacks), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-19](07-incident-summaries.md#inc-19-anthropic-cyber-evaluation-breach-cluster).
 
 **What to look for in a typical deployment:**
 
@@ -1240,7 +1240,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 3 catalogue incident(s): [INC-07](07-incident-summaries.md#inc-07-servicenow-sandbox-escape-rce), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-16](07-incident-summaries.md#inc-16-langflow).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 3 catalogue incident(s): [INC-07](07-incident-summaries.md#inc-07-servicenow-sandbox-escape-rce), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-16](07-incident-summaries.md#inc-16-langflow).
 
 **What to look for in a typical deployment:**
 
@@ -1273,7 +1273,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 6 catalogue incident(s): [INC-07](07-incident-summaries.md#inc-07-servicenow-sandbox-escape-rce), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-40](07-incident-summaries.md#inc-40-openai-evaluation-escape-follow-up-disclosures), [INC-46](07-incident-summaries.md#inc-46-novee-trusted-enough-to-run), [INC-53](07-incident-summaries.md#inc-53-gitspawn), [INC-70](07-incident-summaries.md#inc-70-darktrace-conversation-history-poisoning).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 6 catalogue incident(s): [INC-07](07-incident-summaries.md#inc-07-servicenow-sandbox-escape-rce), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-40](07-incident-summaries.md#inc-40-openai-evaluation-escape-follow-up-disclosures), [INC-46](07-incident-summaries.md#inc-46-novee-trusted-enough-to-run), [INC-53](07-incident-summaries.md#inc-53-gitspawn), [INC-70](07-incident-summaries.md#inc-70-darktrace-conversation-history-poisoning).
 
 **What to look for in a typical deployment:**
 
@@ -1293,7 +1293,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 1 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 1 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass).
 
 **What to look for in a typical deployment:**
 
@@ -1311,7 +1311,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G19 — Attacker-Side Autonomous AI:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-23, INC-35, INC-36, INC-40.
-- Further evidenced by 7 catalogue incident(s): [INC-06](07-incident-summaries.md#inc-06-claude-mythos-ai-sandbox-escape), [INC-103](07-incident-summaries.md#inc-103-switzerland-confirms-first-agentic-critical-infrastructure-attacks), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-32](07-incident-summaries.md#inc-32-abc-news), [INC-35](07-incident-summaries.md#inc-35-taiwan-nuclear-safety-agency), [INC-49](07-incident-summaries.md#inc-49-mexico-government-breach).
+- Further evidenced by 7 catalogue incident(s): [INC-06](07-incident-summaries.md#inc-06-claude-mythos-ai-sandbox-escape), [INC-103](07-incident-summaries.md#inc-103-switzerland-confirms-first-agentic-critical-infrastructure-attacks), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-32](07-incident-summaries.md#inc-32-abc-news), [INC-35](07-incident-summaries.md#inc-35-taiwan-nuclear-safety-agency), [INC-49](07-incident-summaries.md#inc-49-mexico-government-breach).
 
 **What to look for in a typical deployment:**
 
@@ -1329,7 +1329,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G36 — Delegation of Review and Authorisation Functions to Agents:** catalogued attack pattern that exercises this control. CVEs: None yet — governance/oversight-level · not CVE-issuing |.
-- Further evidenced by 4 catalogue incident(s): [INC-10](07-incident-summaries.md#inc-10-alibaba-ai-agent), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-32](07-incident-summaries.md#inc-32-abc-news), [INC-42](07-incident-summaries.md#inc-42-rovoblast).
+- Further evidenced by 5 catalogue incident(s): [INC-10](07-incident-summaries.md#inc-10-alibaba-ai-agent), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-32](07-incident-summaries.md#inc-32-abc-news), [INC-42](07-incident-summaries.md#inc-42-rovoblast).
 
 **What to look for in a typical deployment:**
 
@@ -1348,7 +1348,7 @@ catalogue -- no general-knowledge claims.
 
 - **G17 — Evaluation-Harness Integrity:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-19, INC-01, INC-26, INC-27.
 - **G19 — Attacker-Side Autonomous AI:** catalogued attack pattern that exercises this control. CVEs: (no CVE list). Canonical incidents: INC-23, INC-35, INC-36, INC-40.
-- Further evidenced by 7 catalogue incident(s): [INC-103](07-incident-summaries.md#inc-103-switzerland-confirms-first-agentic-critical-infrastructure-attacks), [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-26](07-incident-summaries.md#inc-26-third-party-evaluation-containment-failure), [INC-62](07-incident-summaries.md#inc-62-google-gemini), [INC-63](07-incident-summaries.md#inc-63-openai-agent-breaches-the-medicare-statistics-reporting-portal), [INC-75](07-incident-summaries.md#inc-75-comment-and-control).
+- Further evidenced by 7 catalogue incident(s): [INC-103](07-incident-summaries.md#inc-103-switzerland-confirms-first-agentic-critical-infrastructure-attacks), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-26](07-incident-summaries.md#inc-26-third-party-evaluation-containment-failure), [INC-62](07-incident-summaries.md#inc-62-google-gemini), [INC-63](07-incident-summaries.md#inc-63-openai-agent-breaches-the-medicare-statistics-reporting-portal), [INC-75](07-incident-summaries.md#inc-75-comment-and-control).
 
 **What to look for in a typical deployment:**
 
@@ -1382,7 +1382,7 @@ catalogue -- no general-knowledge claims.
 
 **Real-world examples from the incident catalogue:**
 
-- Not yet directly exercised by a catalogued exploit type, but evidenced by 3 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-73](07-incident-summaries.md#inc-73-anthropic-glm-53-assessment), [INC-90](07-incident-summaries.md#inc-90-workos-artex-agent-escape).
+- Not yet directly exercised by a catalogued exploit type, but evidenced by 3 catalogue incident(s): [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass), [INC-73](07-incident-summaries.md#inc-73-anthropic-glm-53-assessment), [INC-90](07-incident-summaries.md#inc-90-workos-artex-agent-escape).
 
 **What to look for in a typical deployment:**
 
@@ -1400,7 +1400,7 @@ catalogue -- no general-knowledge claims.
 **Real-world examples from the exploit catalog:**
 
 - **G36 — Delegation of Review and Authorisation Functions to Agents:** catalogued attack pattern that exercises this control. CVEs: None yet — governance/oversight-level · not CVE-issuing |.
-- Further evidenced by 1 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents).
+- Further evidenced by 2 catalogue incident(s): [INC-106](07-incident-summaries.md#inc-106-delegation-of-review-and-authorisation-to-agents), [INC-108](07-incident-summaries.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass).
 
 **What to look for in a typical deployment:**
 

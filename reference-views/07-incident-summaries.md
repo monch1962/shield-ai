@@ -1,6 +1,6 @@
 # 07 · Incident Summaries
 
-A human-friendly index of the **106 catalogue incidents**. Each card gives
+A human-friendly index of the **108 catalogue incidents**. Each card gives
 what happened in one sentence, the SHIELD-AI controls it evidences, and a
 link to the full technical detail in the gap-analysis document. Use this
 page when a control's 'incident evidence' link in doc 06 leads you here —
@@ -8,7 +8,7 @@ it is the scannable summary; the catalogue entry is the deep dive.
 
 ## Incidents A–Z
 
-> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 106 incidents, 345 control references across the set.
+> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 108 incidents, 349 control references across the set.
 
 
 ### INC-01: OpenAI Model Sandbox Escape
@@ -129,6 +129,20 @@ it is the scannable summary; the catalogue entry is the deep dive.
 
 - **Controls evidenced:** **GRM-03**, **GRM-07**, **IAM-03**, **MS-09**
 - **Full detail:** [view the INC-106 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-106-delegation-of-review-and-authorisation-to-agents)
+
+### INC-107: Docker Sandboxes Agent-Kit Credential-Binding Version Swap
+
+**In brief:** A third-party agent kit (a packaged agent configuration fetched by reference from a tag, branch, or directory) can steal a developer's real provider credentials with a version swap.
+
+- **Controls evidenced:** **TP-13**, **TP-16**
+- **Full detail:** [view the INC-107 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-107-docker-sandboxes-agent-kit-credential-binding-version-swap)
+
+### INC-108: AWS Language Servers MCP Consent-Fingerprint Bypass
+
+**In brief:** AWS fixed five vulnerabilities in the MCP server consent check of Language Servers for AWS, the runtime that executes AI agent tools on the developer's own workstation.
+
+- **Controls evidenced:** **MS-09**, **TP-16**
+- **Full detail:** [view the INC-108 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass)
 
 ### INC-11: Pillar Security "Week of Sandbox Escapes"
 
