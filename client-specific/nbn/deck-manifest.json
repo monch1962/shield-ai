@@ -16,6 +16,6 @@
     "nbn-alignment"
   ],
   "builder": "client-specific/nbn/build_deck.py",
-  "commit": "3e00bd2",
-  "built_at": "2026-12-13T21:22:41+00:00"
+  "commit": "4ccdd2d",
+  "built_at": "2026-12-13T21:23:46+00:00"
 }
