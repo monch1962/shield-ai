@@ -34,7 +34,7 @@ def render_png(name):
             continue
     raise SystemExit("cannot render " + base)
 
-DECK_VERSION = "1.23"
+DECK_VERSION = "1.24"
 AUDIENCE = "Australian Defence Department"
 OUT = "/home/davidm/Projects/shield-ai/client-specific/defence/shield-ai-deck-defence.pptx"
 MANIFEST = "/home/davidm/Projects/shield-ai/client-specific/defence/deck-manifest.json"
@@ -116,7 +116,7 @@ def footer(s, page=None):
     rect(s, 0, 7.28, SW, 0.22, fill=LIGHT)
     tf = box(s, 0.6, 7.3, 9.0, 0.18)
     p = tf.paragraphs[0]
-    r = p.add_run(); r.text = "SHIELD-AI  |  Defence Briefing  |  Deck v%s  |  Framework v1.27  |  Dec 2026" % DECK_VERSION
+    r = p.add_run(); r.text = "SHIELD-AI  |  Defence Briefing  |  Deck v%s  |  Framework v1.28  |  Dec 2026" % DECK_VERSION
     r.font.size = Pt(9); r.font.color.rgb = MUTED; r.font.name = FONT
     if page is not None:
         tf2 = box(s, 12.3, 7.3, 0.7, 0.18)
@@ -336,7 +336,7 @@ bullets_slide("SHIELD-AI at a Glance", [
     ("Four maturity levels, consistent with ISM and the Essential Eight: L1 Initial, L2 Managed, L3 Defined, L4 Optimised", 0, True),
     ("Policy as code: 69 executable Rego controls, evaluated deny-override", 0, True),
     ("A deployable reference implementation: gateway, policy engine, identity plane, observability", 0, True),
-    ("Evidence driven: 103 documented incidents, 34 identified gaps, monthly deep review, a live watchlist", 0, True),
+    ("Evidence driven: 112 documented incidents, 36 identified gaps, monthly deep review, a live watchlist", 0, True),
     ("Sovereign by design: an Australian framework aligned to PSPF, ISM, Essential Eight, SOCI, and the Five Eyes guidance", 0, True, NAVY2),
 ], page=page, notes="One minute. This is the thirty second version: seven pillars, 69 controls, L1 to L4, policy as code, evidence driven. Say it plainly and move on."); page += 1
 
@@ -465,7 +465,7 @@ diagram_slide("Deploying in Defence Environments", "impl-network-boundaries.png"
 
 # 21 — Evidence base
 bullets_slide("The Evidence Behind the Framework", [
-    ("103 documented incidents drive the control set; none of this is theory", 0, True),
+    ("112 documented incidents drive the control set; none of this is theory", 0, True),
     ("34 gaps identified (G01-G34); critical classes include:", 0),
     ("G14  Inbound control-plane surface: gateway hijack, approvals switched off", 1),
     ("G15  Imperceptible content defeating human-in-the-loop approvals", 1),
@@ -489,7 +489,7 @@ watchlist_slide(page); page += 1
 # 23 — Why SHIELD-AI for Defence
 bullets_slide("Why SHIELD-AI for Defence", [
     ("Sovereign: an Australian framework, aligned to the frameworks Defence already operates under", 0, True),
-    ("Evidence driven: 62 incidents, a monthly deep review, a live watchlist; the controls track what attackers are actually doing", 0, True),
+    ("Evidence driven: 112 incidents, 36 gaps, a monthly deep review, a live watchlist; the controls track what attackers are actually doing", 0, True),
     ("Deployable: a reference implementation with policy as code, ready to run in your environment", 0, True),
     ("Aligned: PSPF, ISM, Essential Eight, SOCI Act, Five Eyes Agentic AI Guidance (May 2026)", 0, True),
     ("Measurable: the L1-L4 maturity model gives Defence a repeatable posture comparison across units and programs", 0, True),
@@ -532,7 +532,7 @@ manifest = {
     "audience": AUDIENCE,
     "version": DECK_VERSION,
     "date": "2026-08-06",
-    "framework_version": "v1.27",
+    "framework_version": "v1.28",
     "slides": len(prs.slides._sldIdLst),
     "diagrams": DIAGRAMS,
     "builder": os.path.relpath(__file__, REPO),

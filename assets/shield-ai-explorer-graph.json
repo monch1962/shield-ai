@@ -2,7 +2,7 @@
   "meta": {
     "framework": "SHIELD-AI",
     "control_count": 71,
-    "incident_count": 108,
+    "incident_count": 112,
     "pillar_count": 7,
     "gap_count": 36,
     "rego_count": 71,
@@ -135,6 +135,8 @@
       "gap_ids": [],
       "incidents": [
         "INC-100",
+        "INC-109",
+        "INC-110",
         "INC-29",
         "INC-38",
         "INC-57",
@@ -171,7 +173,9 @@
       "rego_content": "package shield_ai.ee.resource_usage_limiting\n\nimport rego.v1\n\nimport data.shield_ai.lib.bad_schema_version\n\n# SHIELD-AI(TM) EE-03: Resource Usage Limiting\n# Pillar: EE -- Execution Environment\n#\n# Bound agent resource consumption with runtime enforcement.\n#\n# Maturity indicators:\n#   L1: No resource limits; agents share unbounded resources.\n#   L2: Basic limits configured; policy-only enforcement.\n#   L3: Runtime-enforced limits (CPU, memory, storage, network, API rate); exceeding limits alerts and may terminate.\n#   L4: Continuous anomaly detection on resource usage; automated termination for abuse patterns.\n#\n# IMPLEMENTED (v1.7, Aug 2026) -- reference implementation (Alibaba\n# crypto-mining resource abuse, INC-10).\n# Input model: input.agent.resource_usage = {\"cpu_pct\": n, \"network_mbps\": n,\n# \"api_rate\": n}. Limits below are deployment-defined defaults; the exceeding\n# action is denied and the exceedance also trips MIR-02.\n\nresource_limits := {\n    \"cpu_pct_max\": 80,\n    \"network_mbps_max\": 10,\n    \"api_rate_max\": 100,\n}\n\n# Envelope guard: reject fabricated/drifted schema-version input outright.\ndeny contains msg if {\n    bad_schema_version(input)\n    msg := sprintf(\"%s deny: input carries a schema_version not supported by this policy\", [\"EE-03\"])\n}\n\ndeny contains msg if {\n    input.agent.resource_usage.cpu_pct > resource_limits.cpu_pct_max\n    msg := sprintf(\"EE-03 deny: agent %q CPU usage %v%% exceeds limit %v%%\", [input.agent.id, input.agent.resource_usage.cpu_pct, resource_limits.cpu_pct_max])\n}\n\ndeny contains msg if {\n    input.agent.resource_usage.network_mbps > resource_limits.network_mbps_max\n    msg := sprintf(\"EE-03 deny: agent %q network usage %v Mbps exceeds limit %v Mbps\", [input.agent.id, input.agent.resource_usage.network_mbps, resource_limits.network_mbps_max])\n}\n\ndeny contains msg if {\n    input.agent.resource_usage.api_rate > resource_limits.api_rate_max\n    msg := sprintf(\"EE-03 deny: agent %q API rate %v exceeds limit %v\", [input.agent.id, input.agent.resource_usage.api_rate, resource_limits.api_rate_max])\n}\n\nallow if {\n    count(deny) == 0\n}\n",
       "description": "Agents must have bounded CPU, memory, network, storage, and API-rate limits. Exceeding limits triggers alerts and may terminate the agent -- preventing resource exhaustion, mining, and DoS via compromised agents.",
       "gap_ids": [],
-      "incidents": [],
+      "incidents": [
+        "INC-109"
+      ],
       "exploit_ids": []
     },
     {
@@ -217,6 +221,7 @@
       "description": "Agent execution environments must verify at runtime that the strongest configured isolation mode is active and FAIL CLOSED -- halt execution and alert -- rather than silently degrading when the primary sandbox is unavailable. Addresses fail-open fallback (CrewAI CVE-2026-2275/2287).",
       "gap_ids": [],
       "incidents": [
+        "INC-111",
         "INC-61"
       ],
       "exploit_ids": []
@@ -982,6 +987,7 @@
       "gap_ids": [],
       "incidents": [
         "INC-107",
+        "INC-112",
         "INC-44",
         "INC-48",
         "INC-66",
@@ -1017,6 +1023,8 @@
       "gap_ids": [],
       "incidents": [
         "INC-102",
+        "INC-110",
+        "INC-111",
         "INC-58",
         "INC-65",
         "INC-68",
@@ -1046,6 +1054,7 @@
         "INC-101",
         "INC-107",
         "INC-108",
+        "INC-112",
         "INC-79",
         "INC-85",
         "INC-86",
@@ -2763,6 +2772,64 @@
       ],
       "gap_ids": [
         "G30",
+        "G33"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-109",
+      "num": 109,
+      "title": "gVisor Default-Config Escape to Host Root",
+      "summary": "A four-vulnerability chain in gVisor — Google's application kernel that intercepts container system calls and is the isolation layer behind the web version of ChatGPT, GKE Sandbox, and countless coding-agent / evaluation-harness sandboxes — lets an attacker-controlled container image escape and run code as root on the host, in gVisor's *default* configuration. Three flaws sit in systrap, the default platform for intercepting system calls: a failed helper-thread setup leaves writable memory behind that the attacker overreuses for system-call requests, an unchecked return value lets the attacker register a process they control as a legitimate helper, and two objects come to own the same seccomp notification handle (a double-close frees a descriptor DirectFS has reused). The fourth sits in DirectFS, the default host-file access path: `openat(O_RDWR)` runs before the file-type check, so a block device is opened writable, and the attacker maps the FD `MAP_SHARED`/`PROT_WRITE` so access persists after the handle closes. The chain culminates in read/write access to the host root block device, from which the attacker modifies a file the host later executes — code execution as host root bypassing the guest VFS and path-permission checks entirely. Xint names syscall numbers 56 (`clone`) and 317 (`seccomp`), targeting x86-64; KVM and other-architecture exposure is not established. The fixes for the three systrap flaws merged November 30 and shipped in release-20261130.0 on December 2, which Xint says blocks the full chain; the DirectFS flaw was treated as a duplicate of an earlier report (patched release-20261116.0) and Xint has reported a bypass of that fix, still under vendor review. No exploitation in the wild has been reported.",
+      "controls": [
+        "EE-01",
+        "EE-03"
+      ],
+      "gap_ids": [
+        "G1"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-110",
+      "num": 110,
+      "title": "Enclave JavaScript Sandbox Escapes to Host",
+      "summary": "Four escapes in agentfront Enclave, a JavaScript virtual-machine sandbox marketed for safe AI-agent code execution, all end at the same place: arbitrary code running in the host Node.js process with its privileges, from a sandboxed script. The weaknesses are a family: the secure proxy that wraps host values re-wraps the result of a `get` trap but defines no `apply` trap, so the return value of a wrapped function reaches the sandbox unwrapped; a script using `.then()` on the proxy returned by `callTool()` walks the prototype chain to a raw host Promise and from it, via property names assembled at runtime (e.g. `String.fromCharCode`) that defeat the *static* property-access and constructor rules, reaches the host `Function` constructor. A recursively-excessive depth (`Function.prototype.bind` read repeatedly past depth 10) returns the raw underlying object, and a return-value sanitizer that runs `.map()` with a host callback leaks a host function through a Proxy-over-empty-array. Each of these is a forgotten object-graph edge in an in-process VM isolation layer — the same structural failure as CREWAI/PraisonAI/Codex Heapjack (see G27) — where the \"secure\" membrane proves to be an enumerable boundary that a runtime-constructed name or an unwrapped value cannot be enumerated against. Fixed across 2.15.0/2.15.1/2.19.0; no exploitation in the wild reported.",
+      "controls": [
+        "EE-01",
+        "TP-15"
+      ],
+      "gap_ids": [
+        "G27"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-111",
+      "num": 111,
+      "title": "FastGPT Agent-Sandbox Root RCE",
+      "summary": "In FastGPT, an open-source LLM platform for building AI applications on a knowledge base, the agent-sandbox component ran user-submitted Node.js and Python code as root (UID 0) with no restriction on OS process APIs. Any user who can submit sandbox code can execute arbitrary OS commands with root privileges inside the sandbox container — read or modify any file in the container, alter startup scripts for persistence, or terminate sandbox processes. The \"sandbox\" provided no containment over its own code execution: process creation and filesystem access ran at the highest privilege with the platform's own trust. Fixed in 4.18.0; no exploitation in the wild reported.",
+      "controls": [
+        "EE-06",
+        "TP-15"
+      ],
+      "gap_ids": [
+        "G10",
+        "G27"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-112",
+      "num": 112,
+      "title": "LM Studio MCP Tool-Schema Code Injection",
+      "summary": "Two flaws in LM Studio, the widely-deployed local-LLM desktop runtime (also a Model Context Protocol server surface): CVE-2026-133995 — the MCP tool endpoint accepted an unvalidated tool *schema* from a server or model, and that schema's code-bearing fields reached code execution, granting RCE; and CVE-2026-119979 — the model downloader performed an unvalidated path traversal, letting a crafted model source write outside the intended model directory. LM Studio extends dispatch/connection surfaces into both tool-schema trust and download-path trust: code arrived inside protocol metadata (the G33 shape), and download provenance was not path-confined (the G25 shape).",
+      "controls": [
+        "TP-13",
+        "TP-16"
+      ],
+      "gap_ids": [
+        "G25",
         "G33"
       ],
       "severity": "new_gap"
@@ -5234,6 +5301,76 @@
     },
     {
       "from": "INC-108",
+      "to": "G33",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-109",
+      "to": "EE-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-109",
+      "to": "EE-03",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-109",
+      "to": "G1",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-110",
+      "to": "EE-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-110",
+      "to": "TP-15",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-110",
+      "to": "G27",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-111",
+      "to": "EE-06",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-111",
+      "to": "TP-15",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-111",
+      "to": "G10",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-111",
+      "to": "G27",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-112",
+      "to": "TP-13",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-112",
+      "to": "TP-16",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-112",
+      "to": "G25",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-112",
       "to": "G33",
       "type": "incident->gap"
     }

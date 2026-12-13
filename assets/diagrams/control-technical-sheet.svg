@@ -9,7 +9,7 @@
   </style>
   <text x="440.0" y="24" text-anchor="middle" class="title">SHIELD-AI: Control Technical Verification Field Guide</text>
     <text x="40" y="44" class="cap">Technical verification field guide</text>
-    <text x="40" y="60" class="label" font-weight="bold">71 controls · 319 deny rules · 409 control-incident links</text><text x="40" y="84" class="cap">Control</text>
+    <text x="40" y="60" class="label" font-weight="bold">71 controls · 319 deny rules · 417 control-incident links</text><text x="40" y="84" class="cap">Control</text>
     <text x="170" y="84" class="cap">Objective (what must hold)</text>
     <text x="470" y="84" class="cap">Verify via policy</text>
     <text x="590" y="84" class="cap">Policy file</text>
@@ -18,7 +18,7 @@
             <text x="170" y="126" class="sm">Execution environment boundary enforcement</text>
             <text x="470" y="126" class="sm">2 deny rules</text>
             <text x="590" y="126" class="sm">ee_ee-01</text>
-            <text x="780" y="126" class="sm">16 incidents</text><text x="40" y="146" class="sm" font-weight="bold" fill="#1a3a6b">EE-02</text>
+            <text x="780" y="126" class="sm">18 incidents</text><text x="40" y="146" class="sm" font-weight="bold" fill="#1a3a6b">EE-02</text>
             <text x="170" y="146" class="sm">Infrastructure API access control</text>
             <text x="470" y="146" class="sm">2 deny rules</text>
             <text x="590" y="146" class="sm">ee_ee-02</text>
@@ -26,7 +26,7 @@
             <text x="170" y="166" class="sm">Resource usage limiting</text>
             <text x="470" y="166" class="sm">4 deny rules</text>
             <text x="590" y="166" class="sm">ee_ee-03</text>
-            <text x="780" y="166" class="sm">1 incidents</text><text x="40" y="186" class="sm" font-weight="bold" fill="#1a3a6b">EE-04</text>
+            <text x="780" y="166" class="sm">2 incidents</text><text x="40" y="186" class="sm" font-weight="bold" fill="#1a3a6b">EE-04</text>
             <text x="170" y="186" class="sm">Evaluation sandbox integrity</text>
             <text x="470" y="186" class="sm">4 deny rules</text>
             <text x="590" y="186" class="sm">ee_ee-04</text>
@@ -38,7 +38,7 @@
             <text x="170" y="226" class="sm">Fail-closed sandbox operation</text>
             <text x="470" y="226" class="sm">4 deny rules</text>
             <text x="590" y="226" class="sm">ee_ee-06</text>
-            <text x="780" y="226" class="sm">3 incidents</text><text x="40" y="246" class="sm" font-weight="bold" fill="#1a3a6b">EE-07</text>
+            <text x="780" y="226" class="sm">4 incidents</text><text x="40" y="246" class="sm" font-weight="bold" fill="#1a3a6b">EE-07</text>
             <text x="170" y="246" class="sm">Agent control-plane configuration integrity</text>
             <text x="470" y="246" class="sm">3 deny rules</text>
             <text x="590" y="246" class="sm">ee_ee-07</text>
@@ -83,7 +83,7 @@
             <text x="170" y="478" class="sm">Perception-fidelity enforcement for human-in-the</text>
             <text x="470" y="478" class="sm">3 deny rules</text>
             <text x="590" y="478" class="sm">ms_ms-09</text>
-            <text x="780" y="478" class="sm">15 incidents</text><text x="40" y="498" class="sm" font-weight="bold" fill="#2563eb">MS-10</text>
+            <text x="780" y="478" class="sm">16 incidents</text><text x="40" y="498" class="sm" font-weight="bold" fill="#2563eb">MS-10</text>
             <text x="170" y="498" class="sm">Agent memory-store integrity</text>
             <text x="470" y="498" class="sm">3 deny rules</text>
             <text x="590" y="498" class="sm">ms_ms-10</text>
@@ -246,11 +246,11 @@
             <text x="170" y="1374" class="sm">In-process code-execution sandbox sufficiency</text>
             <text x="470" y="1374" class="sm">8 deny rules</text>
             <text x="590" y="1374" class="sm">tp_tp-15</text>
-            <text x="780" y="1374" class="sm">15 incidents</text><text x="40" y="1394" class="sm" font-weight="bold" fill="#7c3aed">TP-16</text>
+            <text x="780" y="1374" class="sm">17 incidents</text><text x="40" y="1394" class="sm" font-weight="bold" fill="#7c3aed">TP-16</text>
             <text x="170" y="1394" class="sm">Tool-connection and launch-path integrity</text>
             <text x="470" y="1394" class="sm">10 deny rules</text>
             <text x="590" y="1394" class="sm">tp_tp-16</text>
-            <text x="780" y="1394" class="sm">9 incidents</text><rect x="30" y="1420" width="820" height="142" rx="4" fill="#db2777" opacity="0.06"/>
+            <text x="780" y="1394" class="sm">10 incidents</text><rect x="30" y="1420" width="820" height="142" rx="4" fill="#db2777" opacity="0.06"/>
         <text x="40" y="1432" class="cap" fill="#db2777">MIR · Monitoring, Logging &amp; IR</text><text x="40" y="1446" class="sm" font-weight="bold" fill="#db2777">MIR-01</text>
             <text x="170" y="1446" class="sm">Agent activity logging</text>
             <text x="470" y="1446" class="sm">3 deny rules</text>

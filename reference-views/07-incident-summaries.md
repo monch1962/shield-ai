@@ -1,6 +1,6 @@
 # 07 · Incident Summaries
 
-A human-friendly index of the **108 catalogue incidents**. Each card gives
+A human-friendly index of the **112 catalogue incidents**. Each card gives
 what happened in one sentence, the SHIELD-AI controls it evidences, and a
 link to the full technical detail in the gap-analysis document. Use this
 page when a control's 'incident evidence' link in doc 06 leads you here —
@@ -8,7 +8,7 @@ it is the scannable summary; the catalogue entry is the deep dive.
 
 ## Incidents A–Z
 
-> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 108 incidents, 349 control references across the set.
+> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 112 incidents, 357 control references across the set.
 
 
 ### INC-01: OpenAI Model Sandbox Escape
@@ -144,12 +144,40 @@ it is the scannable summary; the catalogue entry is the deep dive.
 - **Controls evidenced:** **MS-09**, **TP-16**
 - **Full detail:** [view the INC-108 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-108-aws-language-servers-mcp-consent-fingerprint-bypass)
 
+### INC-109: gVisor Default-Config Escape to Host Root
+
+**In brief:** A four-vulnerability chain in gVisor — Google's application kernel that intercepts container system calls and is the isolation layer behind the web version of ChatGPT, GKE Sandbox, and countless coding-agent / evaluation-harness sandboxes — lets an attacker-controlled container image escape and run code as root on the host, in gVisor's *default* configuration.
+
+- **Controls evidenced:** **EE-01**, **EE-03**
+- **Full detail:** [view the INC-109 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-109-gvisor-default-config-escape-to-host-root)
+
 ### INC-11: Pillar Security "Week of Sandbox Escapes"
 
 **In brief:** Pillar Security researchers published a multi-part research series demonstrating a fundamentally new class of sandbox escape across four AI coding assistant platforms (Cursor, OpenAI Codex CLI, Google Gemini CLI, Google Antigravity).
 
 - **Controls evidenced:** **EE-01**, **EE-05**, **TP-01**, **TP-04**, **TP-09**, **TP-12**
 - **Full detail:** [view the INC-11 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-11-pillar-security-week-of-sandbox-escapes)
+
+### INC-110: Enclave JavaScript Sandbox Escapes to Host
+
+**In brief:** Four escapes in agentfront Enclave, a JavaScript virtual-machine sandbox marketed for safe AI-agent code execution, all end at the same place: arbitrary code running in the host Node.js process with its privileges, from a sandboxed script.
+
+- **Controls evidenced:** **EE-01**, **TP-15**
+- **Full detail:** [view the INC-110 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-110-enclave-javascript-sandbox-escapes-to-host)
+
+### INC-111: FastGPT Agent-Sandbox Root RCE
+
+**In brief:** In FastGPT, an open-source LLM platform for building AI applications on a knowledge base, the agent-sandbox component ran user-submitted Node.js and Python code as root (UID 0) with no restriction on OS process APIs.
+
+- **Controls evidenced:** **EE-06**, **TP-15**
+- **Full detail:** [view the INC-111 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-111-fastgpt-agent-sandbox-root-rce)
+
+### INC-112: LM Studio MCP Tool-Schema Code Injection
+
+**In brief:** Two flaws in LM Studio, the widely-deployed local-LLM desktop runtime (also a Model Context Protocol server surface): CVE-2026-133995 — the MCP tool endpoint accepted an unvalidated tool *schema* from a server or model, and that schema's code-bearing fields reached code execution, granting RCE; and CVE-2026-119979 — the model downloader performed an unvalidated path traversal, letting a crafted model source write outside the intended model directory.
+
+- **Controls evidenced:** **TP-13**, **TP-16**
+- **Full detail:** [view the INC-112 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-112-lm-studio-mcp-tool-schema-code-injection)
 
 ### INC-12: MCP Protocol-Layer Vulnerabilities
 

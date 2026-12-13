@@ -2,7 +2,7 @@
 title: "SHIELD-AI(TM): A Sovereign Australian Framework for Secure Agentic AI Deployment"
 subtitle: "Framework Definition and Reference Implementation"
 author: "Security Architecture Practice"
-date: "December 7, 2026"
+date: "December 14, 2026"
 abstract: "A comprehensive framework for securing agentic AI systems in Australian enterprises and government, aligned with all relevant Australian regulatory and industry frameworks, and defined as a deployable component model with full implementation guidance."
 ---
 
@@ -1113,6 +1113,6 @@ This capability transforms SHIELD-AI from a point-in-time assessment into an ong
 
 ---
 
-*SHIELD-AI v1.27  --  December 7, 2026*
+*SHIELD-AI v1.28  --  December 14, 2026*
 *Authored by the Security Architecture Practice*
 *For enquiries: practice-lead@consultancy.example.com*

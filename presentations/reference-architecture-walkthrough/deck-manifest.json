@@ -2,15 +2,15 @@
   "deck": "reference-architecture-walkthrough",
   "title": "SHIELD-AI Reference Architecture Walkthrough",
   "audience": "Technical SMEs (security architects, platform engineers, AI engineers)",
-  "version": "1.17",
+  "version": "1.18",
   "date": "2026-08-12",
-  "framework_version": "v1.27",
+  "framework_version": "v1.28",
   "slides": 14,
   "diagrams": [
     "impl-request-flow",
     "impl-network-boundaries"
   ],
   "builder": "presentations/reference-architecture-walkthrough/build_deck.py",
-  "commit": "241c4bc738954cc14a97e2cb5502cdcc04399fe9",
-  "built_at": "2026-12-06T21:17:27.546917Z"
+  "commit": "3e00bd2f7f7963e1865759979cf76efc87e47b5b",
+  "built_at": "2026-12-13T21:22:41.517837Z"
 }

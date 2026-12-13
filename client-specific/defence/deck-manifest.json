@@ -2,9 +2,9 @@
   "deck": "shield-ai-deck-defence",
   "title": "SHIELD-AI",
   "audience": "Australian Defence Department",
-  "version": "1.23",
+  "version": "1.24",
   "date": "2026-08-06",
-  "framework_version": "v1.27",
+  "framework_version": "v1.28",
   "slides": 25,
   "diagrams": [
     "framework-architecture-updated",
@@ -17,6 +17,6 @@
     "defence-alignment"
   ],
   "builder": "client-specific/defence/build_deck.py",
-  "commit": "241c4bc",
-  "built_at": "2026-12-06T21:17:26+00:00"
+  "commit": "3e00bd2",
+  "built_at": "2026-12-13T21:22:40+00:00"
 }
