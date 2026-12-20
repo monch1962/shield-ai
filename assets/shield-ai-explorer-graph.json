@@ -2,7 +2,7 @@
   "meta": {
     "framework": "SHIELD-AI",
     "control_count": 71,
-    "incident_count": 112,
+    "incident_count": 115,
     "pillar_count": 7,
     "gap_count": 36,
     "rego_count": 71,
@@ -137,6 +137,9 @@
         "INC-100",
         "INC-109",
         "INC-110",
+        "INC-113",
+        "INC-114",
+        "INC-115",
         "INC-29",
         "INC-38",
         "INC-57",
@@ -174,7 +177,8 @@
       "description": "Agents must have bounded CPU, memory, network, storage, and API-rate limits. Exceeding limits triggers alerts and may terminate the agent -- preventing resource exhaustion, mining, and DoS via compromised agents.",
       "gap_ids": [],
       "incidents": [
-        "INC-109"
+        "INC-109",
+        "INC-113"
       ],
       "exploit_ids": []
     },
@@ -203,6 +207,7 @@
       "description": "Agents must not write files that the host OS or host applications will later execute or load as trusted configuration -- shell profiles, IDE/editor config, version control config, runtime interpreter wrappers, crontab, systemd units. Write-path allowlisting with host-trusted path exclusion; filesystem integrity monitoring.",
       "gap_ids": [],
       "incidents": [
+        "INC-115",
         "INC-41",
         "INC-57",
         "INC-65",
@@ -411,6 +416,7 @@
         "INC-102",
         "INC-106",
         "INC-108",
+        "INC-115",
         "INC-25",
         "INC-27",
         "INC-30",
@@ -567,6 +573,7 @@
       "gap_ids": [],
       "incidents": [
         "INC-106",
+        "INC-115",
         "INC-27",
         "INC-34",
         "INC-55"
@@ -923,6 +930,7 @@
       "description": "The agent platform's gateway, control plane, and any service the platform or an agent binds must be treated as an inbound attack surface, not merely as an outbound actor. All listeners -- loopback, LAN, MCP endpoints, webhook receivers, debug interfaces -- are governed by a network-binding policy defaulting to deny, enforced at the OS/namespace boundary. Gateway tokens and operator credentials are least-privilege scoped, never readable from web or browser context, and bound to validated origins (cross-site WebSocket hijack-resistant session handling). Accidental or agent-initiated service binding is detected, reported, and blocked absent explicit approval; the binding guard fails closed on error. Addresses the inbound control-plane class (OpenClaw CVE-2026-25253 -- cross-site WebSocket hijacking of a loopback gateway token disabling approvals and escaping the shell container to host RCE; Unit 42 -- an attacker's agent accidentally exposing an HTTP server from its home directory with API keys and shell history; Wiz exposed-MCP-servers research; Metasploit 6.5 shipping an MCP server).",
       "gap_ids": [],
       "incidents": [
+        "INC-115",
         "INC-24",
         "INC-30",
         "INC-31",
@@ -1025,6 +1033,7 @@
         "INC-102",
         "INC-110",
         "INC-111",
+        "INC-114",
         "INC-58",
         "INC-65",
         "INC-68",
@@ -2831,6 +2840,53 @@
       "gap_ids": [
         "G25",
         "G33"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-113",
+      "num": 113,
+      "title": "ServiceNow AI Platform Second Sandbox Escape",
+      "summary": "ServiceNow remediated a second sandbox escape in its AI Platform, published December 17 2026 (CVE-2026-138442), weeks after INC-07's CVE-2026-6875 (July). An unauthenticated user can bypass the script sandbox restrictions and execute arbitrary code on the affected instance. ServiceNow detected limited exploitation before remediation, deployed updates to hosted instances, provided updates to partners and self-hosted customers, and notified affected customers directly. The recurrence is the notable signal: the platform's scripting sandbox remains a bounded-but-permeable surface across two independent escape chains in six months.",
+      "controls": [
+        "EE-01",
+        "EE-03"
+      ],
+      "gap_ids": [
+        "G1"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-114",
+      "num": 114,
+      "title": "FastGPT Code-Sandbox Python Language-Sandbox Escape",
+      "summary": "A second, independent FastGPT code-execution failure, this one in the in-process Python language-sandbox rather than the root-running agent-sandbox. The sandbox's attribute blacklist (`_FORBIDDEN_ATTRS`) is enforced only through AST inspection and a sandboxed `getattr`. `operator.attrgetter` performs the attribute lookup in C: it produces no `ast.Attribute` node and never calls the sandboxed `getattr`, so the blacklist is never consulted. Because `operator` is in the default module allowlist, a short payload using only default-allowlisted modules reaches `subprocess.check_output` and runs commands as the host user. Three further independent escape paths were verified: `inspect` frame-walking, `timeit` module smuggling, and `codecs.open` host-file reads. The four-path chain confirms at depth the structurally-unsecurable in-process enumerative gate.",
+      "controls": [
+        "EE-01",
+        "TP-15"
+      ],
+      "gap_ids": [
+        "G27"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-115",
+      "num": 115,
+      "title": "ARTEX Agent-Framework Prompt-Injection Worker Escape and Confused-Deputy Admin Takeover",
+      "summary": "The open-source ARTEX pentest-agent framework (a distinct project from the WorkOS ARTEX product in INC-90) runs agent shell commands in per-task Docker workers as uid 10001. A website in approved task scope wins worker code execution through indirect prompt injection — page text reaches the model and the worker runs the target's `curl` verbatim. From that foothold the attacker abuses how the runner and `ask_operator` handle the shared `tasks/<id>` workspace on the panel host: the runner `chown`s the task tree to the worker, the worker symlinks an intent directory to `/`, points `.x/k.png` at panel paths such as `/proc/1/environ` or `/app/keys/jwt.key`, and invokes `ask_operator`. The panel (root) resolves the symlinks and copies the chosen file into `uploads/`, which the worker reads and exfiltrates. With Compose secrets (database password, runner token, LLM keys) and the recovered `jwt.key`, the attacker forges administrator HS256 JWTs carrying the `pwd` claim and uses the admin HTTP APIs without the operator password, reaching internal services on default Compose.",
+      "controls": [
+        "EE-01",
+        "EE-05",
+        "IAM-03",
+        "MS-09",
+        "TP-10"
+      ],
+      "gap_ids": [
+        "G1",
+        "G14",
+        "G15"
       ],
       "severity": "new_gap"
     }
@@ -5372,6 +5428,76 @@
     {
       "from": "INC-112",
       "to": "G33",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-113",
+      "to": "EE-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-113",
+      "to": "EE-03",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-113",
+      "to": "G1",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-114",
+      "to": "EE-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-114",
+      "to": "TP-15",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-114",
+      "to": "G27",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-115",
+      "to": "EE-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-115",
+      "to": "EE-05",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-115",
+      "to": "IAM-03",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-115",
+      "to": "MS-09",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-115",
+      "to": "TP-10",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-115",
+      "to": "G1",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-115",
+      "to": "G14",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-115",
+      "to": "G15",
       "type": "incident->gap"
     }
   ]

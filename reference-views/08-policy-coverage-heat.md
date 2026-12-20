@@ -8,11 +8,11 @@ How deep is each control's executable verification? A glanceable grid of impleme
 
 | Pillar | Controls | Implemented | Deny rules | Incident refs |
 |---|---|---|---|---|
-| **EE** | 8 | 8 | 26 | 222 |
-| **MS** | 15 | 15 | 77 | 291 |
-| **IAM** | 11 | 11 | 46 | 91 |
+| **EE** | 8 | 8 | 26 | 235 |
+| **MS** | 15 | 15 | 77 | 294 |
+| **IAM** | 11 | 11 | 46 | 92 |
 | **DS** | 8 | 8 | 37 | 47 |
-| **TP** | 16 | 16 | 88 | 356 |
+| **TP** | 16 | 16 | 88 | 360 |
 | **MIR** | 6 | 6 | 16 | 78 |
 | **GRM** | 7 | 7 | 29 | 53 |
 

@@ -6,13 +6,13 @@ A one-page view for a board member or senior executive, derived from the committ
 
 - **71 controls** across the seven pillars that protect the model, identity, data, tools, monitoring, and governance of agentic AI.
 - **71 controls (100%)** already have an executable verification policy enforcing **319** fail-closed conditions.
-- **1138 control-incident references** in the catalogue (112 events) show where real-world risk actually surfaces.
+- **1159 control-incident references** in the catalogue (115 events) show where real-world risk actually surfaces.
 
 ## Top controls to harden
 
-- **MS-08: MCP** - limits what tools an AI agent may call (Model Context Protocol servers). Shown up by 76 of the catalogue incidents. Evidence: [incident summary](07-incident-summaries.md#inc-112-lm-studio-mcp-tool-schema-code-injection).
-- **TP-15: In-process code-execution sandbox sufficiency** - forces untrusted code the agent runs into an OS- or VM-isolated sandbox. Shown up by 73 of the catalogue incidents. Evidence: [incident summary](07-incident-summaries.md#inc-102-coding-agent-permission-policy-drift-and-compaction-spoofing).
-- **EE-01: Execution environment boundary enforcement** - keeps every AI agent execution inside a defended sandbox. Shown up by 70 of the catalogue incidents. Evidence: [incident summary](07-incident-summaries.md#inc-100-anthropic-siren-sandbox-escape-propensity-measurement).
+- **EE-01: Execution environment boundary enforcement** - keeps every AI agent execution inside a defended sandbox. Shown up by 77 of the catalogue incidents. Evidence: [incident summary](07-incident-summaries.md#inc-100-anthropic-siren-sandbox-escape-propensity-measurement).
+- **MS-08: MCP** - limits what tools an AI agent may call (Model Context Protocol servers). Shown up by 76 of the catalogue incidents. Evidence: [incident summary](07-incident-summaries.md#inc-115-artex-agent-framework-prompt-injection-worker-escape-and-confused-deputy-admin-takeover).
+- **TP-15: In-process code-execution sandbox sufficiency** - forces untrusted code the agent runs into an OS- or VM-isolated sandbox. Shown up by 76 of the catalogue incidents. Evidence: [incident summary](07-incident-summaries.md#inc-102-coding-agent-permission-policy-drift-and-compaction-spoofing).
 
 ## Recommended next steps
 

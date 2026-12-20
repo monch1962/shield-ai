@@ -20,6 +20,7 @@ version.
 
 | Version | Date | Change |
 |---------|------|--------|
+| 1.25 | 2026-12-21 | Updated to framework v1.29 (71 controls): INC-113..INC-115 (ServiceNow AI Platform second sandbox escape, FastGPT code-sandbox Python language-sandbox escape, ARTEX agent-framework prompt-injection worker escape and confused-deputy admin takeover), evidence slide refreshed (115 incidents, 36 gaps), footer version bumped |
 | 1.24 | 2026-12-14 | Updated to framework v1.28 (71 controls): INC-109..INC-112 (gVisor default-config escape to host root, Enclave JS sandbox escapes, FastGPT agent-sandbox root RCE, LM Studio MCP tool-schema code injection), evidence slide refreshed (112 incidents, 36 gaps), footer version bumped |
 | 1.23 | 2026-12-07 | Updated to framework v1.27 (71 controls): INC-107..INC-108 (Docker Sandboxes kit credential-binding version swap, AWS Language Servers MCP consent-fingerprint bypass), TP-16/TP-13/MS-09/EE-08 guidance extensions, evidence slide refreshed (108 incidents, 36 gaps), footer version bumped |
 | 1.22 | 2026-12-01 | Updated to framework v1.26 (71 controls): INC-104..INC-106 (multi-agent delegation safety collapse, A2A protocol vulnerabilities, delegation of review/authorisation), new controls IAM-11/GRM-07, evidence slide refreshed (106 incidents, 36 gaps), footer version bumped |

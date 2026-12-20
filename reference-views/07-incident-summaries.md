@@ -1,6 +1,6 @@
 # 07 · Incident Summaries
 
-A human-friendly index of the **112 catalogue incidents**. Each card gives
+A human-friendly index of the **115 catalogue incidents**. Each card gives
 what happened in one sentence, the SHIELD-AI controls it evidences, and a
 link to the full technical detail in the gap-analysis document. Use this
 page when a control's 'incident evidence' link in doc 06 leads you here —
@@ -8,7 +8,7 @@ it is the scannable summary; the catalogue entry is the deep dive.
 
 ## Incidents A–Z
 
-> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 112 incidents, 357 control references across the set.
+> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 115 incidents, 366 control references across the set.
 
 
 ### INC-01: OpenAI Model Sandbox Escape
@@ -178,6 +178,27 @@ it is the scannable summary; the catalogue entry is the deep dive.
 
 - **Controls evidenced:** **TP-13**, **TP-16**
 - **Full detail:** [view the INC-112 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-112-lm-studio-mcp-tool-schema-code-injection)
+
+### INC-113: ServiceNow AI Platform Second Sandbox Escape
+
+**In brief:** ServiceNow remediated a second sandbox escape in its AI Platform, published December 17 2026 (CVE-2026-138442), weeks after INC-07's CVE-2026-6875 (July).
+
+- **Controls evidenced:** **EE-01**, **EE-03**
+- **Full detail:** [view the INC-113 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-113-servicenow-ai-platform-second-sandbox-escape)
+
+### INC-114: FastGPT Code-Sandbox Python Language-Sandbox Escape
+
+**In brief:** A second, independent FastGPT code-execution failure, this one in the in-process Python language-sandbox rather than the root-running agent-sandbox.
+
+- **Controls evidenced:** **EE-01**, **TP-15**
+- **Full detail:** [view the INC-114 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-114-fastgpt-code-sandbox-python-language-sandbox-escape)
+
+### INC-115: ARTEX Agent-Framework Prompt-Injection Worker Escape and Confused-Deputy Admin Takeover
+
+**In brief:** The open-source ARTEX pentest-agent framework (a distinct project from the WorkOS ARTEX product in INC-90) runs agent shell commands in per-task Docker workers as uid 10001.
+
+- **Controls evidenced:** **EE-01**, **EE-05**, **IAM-03**, **MS-09**, **TP-10**
+- **Full detail:** [view the INC-115 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-115-artex-agent-framework-prompt-injection-worker-escape-and-confused-deputy-admin-takeover)
 
 ### INC-12: MCP Protocol-Layer Vulnerabilities
 

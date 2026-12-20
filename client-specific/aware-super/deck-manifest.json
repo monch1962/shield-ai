@@ -4,7 +4,7 @@
   "audience": "Aware Super",
   "version": "1.21",
   "date": "2026-08-06",
-  "framework_version": "v1.28",
+  "framework_version": "v1.29",
   "slides": 25,
   "diagrams": [
     "framework-architecture-updated",
@@ -16,6 +16,6 @@
     "aware-super-alignment"
   ],
   "builder": "client-specific/aware-super/build_deck.py",
-  "commit": "4ccdd2d",
-  "built_at": "2026-12-13T21:23:46+00:00"
+  "commit": "e65f5b3",
+  "built_at": "2026-12-20T21:20:05+00:00"
 }
