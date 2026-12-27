@@ -84,11 +84,21 @@ def main():
         failures.append("feed-misfit sunrise did not fire")
 
     # --- 2. evolution-dna: past review_due ---------------------------------
+    # Anchor derived from the file, not a hardcoded date: review_due advances
+    # every re-attestation cycle, so a literal anchor silently stops matching
+    # (mutation becomes a no-op and the test reports a false 'did not fire').
     can = "framework/evolution-canaries.md"
     tmp = copy_restore(can)
-    d = open(can).read()
-    d = re.sub(r"\| 2026-12-09 \| open \|", "| 2026-11-01 | open |", d, count=1)
-    open(can, "w").write(d)
+    lines = open(can).read().splitlines()
+    hdr = next(i for i, ln in enumerate(lines)
+               if ln.strip().startswith("| Canary ID |"))
+    cols = {c.strip(): i for i, c in enumerate(lines[hdr].strip("|").split("|"))}
+    row_idx = next(i for i in range(hdr + 2, len(lines))
+                   if lines[i].strip().startswith("| C-") and lines[i].strip().endswith("|"))
+    cells = [c.strip() for c in lines[row_idx].strip("|").split("|")]
+    cells[cols["review_due"]] = "2020-01-01"  # well-formed and long past
+    lines[row_idx] = "| " + " | ".join(cells) + " |"
+    open(can, "w").write("\n".join(lines) + "\n")
     rc = run_gate("check_evolution_dna.py")
     restore(tmp, can)
     fired += (rc != 0)
@@ -97,11 +107,22 @@ def main():
         failures.append("evolution-dna past-review_due did not fire")
 
     # --- 3. evolution-dna: false coverage ----------------------------------
+    # Same structural anchor: mark the first canary 'covered' with a bogus
+    # control (MS-99, no policy file) and a bogus gap (G99, no entry).
     can = "framework/evolution-canaries.md"
     tmp = copy_restore(can)
-    d = open(can).read()
-    d = d.replace("| 2026-12-09 | open |", "| 2026-12-09 | covered | MS-99 | G99 |", 1)
-    open(can, "w").write(d)
+    lines = open(can).read().splitlines()
+    hdr = next(i for i, ln in enumerate(lines)
+               if ln.strip().startswith("| Canary ID |"))
+    cols = {c.strip(): i for i, c in enumerate(lines[hdr].strip("|").split("|"))}
+    row_idx = next(i for i in range(hdr + 2, len(lines))
+                   if lines[i].strip().startswith("| C-") and lines[i].strip().endswith("|"))
+    cells = [c.strip() for c in lines[row_idx].strip("|").split("|")]
+    cells[cols["Status"]] = "covered"
+    cells[cols["Covering control"]] = "MS-99"
+    cells[cols["Gap"]] = "G99"
+    lines[row_idx] = "| " + " | ".join(cells) + " |"
+    open(can, "w").write("\n".join(lines) + "\n")
     rc = run_gate("check_evolution_dna.py")
     restore(tmp, can)
     fired += (rc != 0)
