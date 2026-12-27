@@ -11,6 +11,6 @@
     "impl-network-boundaries"
   ],
   "builder": "presentations/reference-architecture-walkthrough/build_deck.py",
-  "commit": "16922491dbcdd23c0d199a116b5b88ade386c209",
-  "built_at": "2026-12-27T21:16:41.901140Z"
+  "commit": "ad3ad13c8133fd282658b7508c299724e1344323",
+  "built_at": "2026-12-27T21:17:43.900957Z"
 }
