@@ -1,9 +1,9 @@
 {
   "catalog": {
-    "uuid": "aee73d2a-c046-4d7d-8ab9-a2ea4ed171e3",
+    "uuid": "6f035d73-5bda-4c08-8ba8-e663c16861f5",
     "metadata": {
       "title": "SHIELD-AI (Sovereign Australian Framework for Secure Agentic AI Deployment)",
-      "version": "1.29"
+      "version": "1.30"
     },
     "groups": [
       {

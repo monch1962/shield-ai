@@ -36,7 +36,7 @@ def render_png(name):
             continue
     raise SystemExit("cannot render " + base)
 
-DECK_VERSION = "1.18"
+DECK_VERSION = "1.19"
 AUDIENCE = "Major Australian Retailer"
 OUT = "/home/davidm/Projects/shield-ai/client-specific/retailer/shield-ai-deck-retailer.pptx"
 MANIFEST = "/home/davidm/Projects/shield-ai/client-specific/retailer/deck-manifest.json"
@@ -118,7 +118,7 @@ def footer(s, page=None):
     rect(s, 0, 7.28, SW, 0.22, fill=LIGHT)
     tf = box(s, 0.6, 7.3, 9.0, 0.18)
     p = tf.paragraphs[0]
-    r = p.add_run(); r.text = "SHIELD-AI  |  Major Australian Retailer Briefing  |  Deck v%s  |  Framework v1.29  |  Dec 2026" % DECK_VERSION
+    r = p.add_run(); r.text = "SHIELD-AI  |  Major Australian Retailer Briefing  |  Deck v%s  |  Framework v1.30  |  Dec 2026" % DECK_VERSION
     r.font.size = Pt(9); r.font.color.rgb = MUTED; r.font.name = FONT
     if page is not None:
         tf2 = box(s, 12.3, 7.3, 0.7, 0.18)
@@ -350,7 +350,7 @@ bullets_slide("SHIELD-AI at a Glance", [
     ("Four maturity levels, consistent with ISM and the Essential Eight: L1 Initial, L2 Managed, L3 Defined, L4 Optimised", 0, True),
     ("Policy as code: 69 executable Rego controls, evaluated deny-override", 0, True),
     ("A deployable reference implementation: gateway, policy engine, identity plane, observability", 0, True),
-    ("Evidence driven: 112 documented incidents, 36 identified gaps, monthly deep review, a live watchlist", 0, True),
+    ("Evidence driven: 118 documented incidents, 36 identified gaps, monthly deep review, a live watchlist", 0, True),
     ("Aligned to what a retailer must answer to: the Privacy Act, PCI DSS, the Cyber Security Act 2024, and the AU Guardrails", 0, True, NAVY2),
 ], page=page, notes="One minute. The thirty second version: seven pillars, 69 controls, L1 to L4, policy as code, evidence driven. Say it plainly and move on."); page += 1
 
@@ -489,7 +489,7 @@ watchlist_slide(page); page += 1
 # 23 — Why SHIELD-AI
 bullets_slide("Why SHIELD-AI for This Business", [
     ("Aligned: mapped to the Privacy Act, PCI DSS, the Cyber Security Act 2024, SOCI, ISM/E8, and the AU Guardrails the retailer already operates under", 0, True),
-    ("Evidence driven: 112 incidents, 36 gaps, a monthly deep review, a live watchlist; the controls track what attackers are actually doing", 0, True),
+    ("Evidence driven: 118 incidents, 36 gaps, a monthly deep review, a live watchlist; the controls track what attackers are actually doing", 0, True),
     ("Deployable: a reference implementation with policy as code, ready to run beside existing platforms", 0, True),
     ("Built for regulated customer data: the NDB 30-day clock and PCI DSS scope are design inputs, not afterthoughts", 0, True),
     ("Measurable: the L1-L4 maturity model gives the board a repeatable posture picture, quarter to quarter", 0, True),
@@ -532,7 +532,7 @@ manifest = {
     "audience": AUDIENCE,
     "version": DECK_VERSION,
     "date": "2026-08-20",
-    "framework_version": "v1.29",
+    "framework_version": "v1.30",
     "slides": len(prs.slides._sldIdLst),
     "diagrams": DIAGRAMS,
     "builder": os.path.relpath(__file__, REPO),

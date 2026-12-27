@@ -2,9 +2,9 @@
   "deck": "shield-ai-deck-aware-super",
   "title": "SHIELD-AI",
   "audience": "Aware Super",
-  "version": "1.21",
+  "version": "1.22",
   "date": "2026-08-06",
-  "framework_version": "v1.29",
+  "framework_version": "v1.30",
   "slides": 25,
   "diagrams": [
     "framework-architecture-updated",
@@ -16,6 +16,6 @@
     "aware-super-alignment"
   ],
   "builder": "client-specific/aware-super/build_deck.py",
-  "commit": "9156c86",
-  "built_at": "2026-12-20T21:22:02+00:00"
+  "commit": "1692249",
+  "built_at": "2026-12-27T21:16:41+00:00"
 }

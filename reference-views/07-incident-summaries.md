@@ -1,6 +1,6 @@
 # 07 · Incident Summaries
 
-A human-friendly index of the **115 catalogue incidents**. Each card gives
+A human-friendly index of the **118 catalogue incidents**. Each card gives
 what happened in one sentence, the SHIELD-AI controls it evidences, and a
 link to the full technical detail in the gap-analysis document. Use this
 page when a control's 'incident evidence' link in doc 06 leads you here —
@@ -8,7 +8,7 @@ it is the scannable summary; the catalogue entry is the deep dive.
 
 ## Incidents A–Z
 
-> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 115 incidents, 366 control references across the set.
+> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 118 incidents, 373 control references across the set.
 
 
 ### INC-01: OpenAI Model Sandbox Escape
@@ -199,6 +199,27 @@ it is the scannable summary; the catalogue entry is the deep dive.
 
 - **Controls evidenced:** **EE-01**, **EE-05**, **IAM-03**, **MS-09**, **TP-10**
 - **Full detail:** [view the INC-115 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-115-artex-agent-framework-prompt-injection-worker-escape-and-confused-deputy-admin-takeover)
+
+### INC-116: FastMCP and Logfire Client-Side Code Execution from Server Schema and Template
+
+**In brief:** Two MCP *client*-side execution surfaces, both fed by server-supplied data.
+
+- **Controls evidenced:** **TP-16**
+- **Full detail:** [view the INC-116 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-116-fastmcp-and-logfire-client-side-code-execution-from-server-schema-and-template)
+
+### INC-117: December 2026 MCP-Server Default-Binding Unauthenticated RCE and Path-Confinement Wave
+
+**In brief:** mcp-python-interpreter binds its streamable-HTTP and SSE transports to 0.0.0.0:8000 by default with DNS-rebinding protection disabled and exposes `run_python_code`, which passes caller-supplied Python to `eval()`/`exec()` in the server process with full builtins; any unauthenticated network client completes the MCP handshake and runs arbitrary code with server privileges (the project's own Dockerfile defaults to the vulnerable HTTP transport). cli-mcp-server's file tools read outside `ALLOWED_DIR` (path confinement bypass). nanobot's DNS rebinding yielded session tokens that led to shell.
+
+- **Controls evidenced:** **EE-01**, **EE-07**, **MS-08**, **TP-16**
+- **Full detail:** [view the INC-117 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-117-december-2026-mcp-server-default-binding-unauthenticated-rce-and-path-confinement-wave)
+
+### INC-118: OpenAI gpt-oss Unauthenticated Code-Interpreter and Unconstrained Root Docker Execution
+
+**In brief:** In gpt-oss, the loopback-default `POST /v1/responses` has no authentication and no Host check, so it is DNS-rebindable; any caller can opt into `{"type": "code_interpreter"}`, and `python_server.py` exposes an unauthenticated `python(code)` endpoint.
+
+- **Controls evidenced:** **EE-01**, **EE-07**
+- **Full detail:** [view the INC-118 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-118-openai-gpt-oss-unauthenticated-code-interpreter-and-unconstrained-root-docker-execution)
 
 ### INC-12: MCP Protocol-Layer Vulnerabilities
 

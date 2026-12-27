@@ -2,7 +2,7 @@
   "meta": {
     "framework": "SHIELD-AI",
     "control_count": 71,
-    "incident_count": 115,
+    "incident_count": 118,
     "pillar_count": 7,
     "gap_count": 36,
     "rego_count": 71,
@@ -140,6 +140,8 @@
         "INC-113",
         "INC-114",
         "INC-115",
+        "INC-117",
+        "INC-118",
         "INC-29",
         "INC-38",
         "INC-57",
@@ -241,6 +243,8 @@
       "description": "Agents must not modify the configuration governing their own security controls -- sandbox mode, approval policy, tool permissions, hooks -- and tooling must not load configuration from writable shared directories. Addresses self-configuration poisoning (Codex CLI) and config-trust failures (CVE-2026-35603). Extends to any execution-bearing configuration the agent can self-write, including MCP server registries and launch configurations -- MCP registry entries are executable launch commands auto-run on reload (AWS Kiro CVE-2026-10591) -- and to external modification of control-plane configuration via gateway/API surfaces (OpenClaw CVE-2026-25253) (v1.5). Agent-invoked tooling must not execute repository-supplied version-control configuration (command-bearing keys such as core.fsmonitor in a repository's own .git/config) before the workspace-trust boundary; config-isolated invocation of host tooling (GitSpawn, INC-53).",
       "gap_ids": [],
       "incidents": [
+        "INC-117",
+        "INC-118",
         "INC-39",
         "INC-46",
         "INC-53",
@@ -380,6 +384,7 @@
       "description": "Model Context Protocol (MCP) endpoints and tool definitions must be treated as attack surface with protocol-layer security: signed tool metadata, MCP gateway authentication, response validation against known-good schemas, and trusted-registry supply chain. Monitoring must cover model-originated writes to execution-bearing locations and publication channels (MCP registry self-write -- AWS Kiro CVE-2026-10591), with alerting on any write (a log without alerting is not a control) (v1.5). MCP gateway and model-gateway authentication must fail closed -- a failed local credential check never downgrades to an anonymous session, OAuth2-passthrough fallback only on verified target-server authentication mode, no default gateway credentials (LiteLLM CVE-2026-59822, CISA KEV September 2, 2026; INC-54).",
       "gap_ids": [],
       "incidents": [
+        "INC-117",
         "INC-37",
         "INC-39",
         "INC-43",
@@ -1064,6 +1069,8 @@
         "INC-107",
         "INC-108",
         "INC-112",
+        "INC-116",
+        "INC-117",
         "INC-79",
         "INC-85",
         "INC-86",
@@ -2887,6 +2894,52 @@
         "G1",
         "G14",
         "G15"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-116",
+      "num": 116,
+      "title": "FastMCP and Logfire Client-Side Code Execution from Server Schema and Template",
+      "summary": "Two MCP *client*-side execution surfaces, both fed by server-supplied data. In FastMCP, the client turns a server-sent JSON schema into Python types; the schema converter used a server-provided title to look up the type for a reference to the schema root, and that lookup could select a different function, so a malicious or compromised server makes the client call one of its own internal functions with server-chosen data — code execution in the client or relay proxy process, demonstrated on fastmcp 4.1.8+ and reachable through structured tool results or requests-for-input (and a proxy can relay). This bypassed the October fix for GHSA-gpgx-58w2-xwwf in the same schema conversion. In Logfire, `logfire.instrument_mcp()` folds the server-provided tool name into the span message template; a malicious MCP server therefore controls a format string evaluated by the observability client, giving denial of service or arbitrary code execution under certain conditions. In both, even a nominally spec-compliant MCP server can turn the client's own parser or template engine into an execution stage.",
+      "controls": [
+        "TP-16"
+      ],
+      "gap_ids": [
+        "G14",
+        "G33"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-117",
+      "num": 117,
+      "title": "December 2026 MCP-Server Default-Binding Unauthenticated RCE and Path-Confinement Wave",
+      "summary": "mcp-python-interpreter binds its streamable-HTTP and SSE transports to 0.0.0.0:8000 by default with DNS-rebinding protection disabled and exposes `run_python_code`, which passes caller-supplied Python to `eval()`/`exec()` in the server process with full builtins; any unauthenticated network client completes the MCP handshake and runs arbitrary code with server privileges (the project's own Dockerfile defaults to the vulnerable HTTP transport). cli-mcp-server's file tools read outside `ALLOWED_DIR` (path confinement bypass). nanobot's DNS rebinding yielded session tokens that led to shell. AWS Serverless MCP's template injection created IAM roles. Continue CLI's Search tool had command injection. Three of the most severe have no fixed release at disclosure.",
+      "controls": [
+        "EE-01",
+        "EE-07",
+        "MS-08",
+        "TP-16"
+      ],
+      "gap_ids": [
+        "G18",
+        "G33"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-118",
+      "num": 118,
+      "title": "OpenAI gpt-oss Unauthenticated Code-Interpreter and Unconstrained Root Docker Execution",
+      "summary": "In gpt-oss, the loopback-default `POST /v1/responses` has no authentication and no Host check, so it is DNS-rebindable; any caller can opt into `{\"type\": \"code_interpreter\"}`, and `python_server.py` exposes an unauthenticated `python(code)` endpoint. The `PythonTool`/`python_server.py` execution backend runs synchronously as root (uid 0) inside a network-enabled python:3.11 container with no timeout, memory, or PID caps, or directly on the host when `PYTHON_EXECUTION_BACKEND` is set to a `dangerously_use_*` value. Local co-tenants, DNS-rebound browser pages, or exposed deployments can trigger root container execution with internal-network/IMDS access and, lacking resource caps, freeze or fork-bomb the host. The disclosure is part of a researcher mercenary (\"merry-christmas\") batch that also chained it with a shared-memory GPU write (H1) and an apply_patch arbitrary-file-overwrite (M1) for host-level impact.",
+      "controls": [
+        "EE-01",
+        "EE-07"
+      ],
+      "gap_ids": [
+        "G1",
+        "G18"
       ],
       "severity": "new_gap"
     }
@@ -5498,6 +5551,71 @@
     {
       "from": "INC-115",
       "to": "G15",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-116",
+      "to": "TP-16",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-116",
+      "to": "G14",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-116",
+      "to": "G33",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-117",
+      "to": "EE-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-117",
+      "to": "EE-07",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-117",
+      "to": "MS-08",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-117",
+      "to": "TP-16",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-117",
+      "to": "G18",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-117",
+      "to": "G33",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-118",
+      "to": "EE-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-118",
+      "to": "EE-07",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-118",
+      "to": "G1",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-118",
+      "to": "G18",
       "type": "incident->gap"
     }
   ]
