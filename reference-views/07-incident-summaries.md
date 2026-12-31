@@ -1,6 +1,6 @@
 # 07 · Incident Summaries
 
-A human-friendly index of the **118 catalogue incidents**. Each card gives
+A human-friendly index of the **129 catalogue incidents**. Each card gives
 what happened in one sentence, the SHIELD-AI controls it evidences, and a
 link to the full technical detail in the gap-analysis document. Use this
 page when a control's 'incident evidence' link in doc 06 leads you here —
@@ -8,7 +8,7 @@ it is the scannable summary; the catalogue entry is the deep dive.
 
 ## Incidents A–Z
 
-> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 118 incidents, 373 control references across the set.
+> **Use with the field guide:** every incident-evidence link in [06 · Control Technical Verification Field Guide](06-controls-technical.md) now resolves to its card here. 129 incidents, 398 control references across the set.
 
 
 ### INC-01: OpenAI Model Sandbox Escape
@@ -221,12 +221,89 @@ it is the scannable summary; the catalogue entry is the deep dive.
 - **Controls evidenced:** **EE-01**, **EE-07**
 - **Full detail:** [view the INC-118 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-118-openai-gpt-oss-unauthenticated-code-interpreter-and-unconstrained-root-docker-execution)
 
+### INC-119: UI-TARS MCP Servers Unauthenticated RCE with Never-Shipped Fix
+
+**In brief:** The `mcp-http-server` library shipping with ByteDance's UI-TARS-desktop computes `HOST = host || '::'`, so MCP commands/filesystem/browser servers started in HTTP mode listen on every interface with no authentication; anyone who can reach the port calls `run_command`/`run_script` and executes shell commands as the user running the server.
+
+- **Controls evidenced:** **EE-07**, **TP-06**, **TP-13**, **TP-17**
+- **Full detail:** [view the INC-119 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-119-ui-tars-mcp-servers-unauthenticated-rce-with-never-shipped-fix)
+
 ### INC-12: MCP Protocol-Layer Vulnerabilities
 
 **In brief:** A cluster of independent research disclosures targeting the Model Context Protocol (MCP) demonstrates a new attack surface class: **protocol-layer trust boundary abuse**. | Vulnerability | Researcher | Date | Impact | |--------------|-----------|------|--------| | **AutoJack** | Microsoft Security Research | June 18, 2026 | Untrusted web content rendered by a browsing agent could reach a local MCP WebSocket and spawn arbitrary processes on the host | | **TrustFall** | Adversa AI | May-July 2026 | One-click RCE across Claude Code, Gemini CLI, Cursor CLI, Copilot CLI via project-defined .mcp.json files that activate attacker-controlled MCP servers on folder open | | **OX Security MCP Supply Chain** | OX Security | July 2026 | Systemic command injection in Anthropic's MCP SDK propagated across the AI ecosystem, affecting 7,000+ MCP servers and 150M+ downloads | | **MCP Design Flaw** | Multiple researchers | April 2026 | MCP blends instructions (tool descriptions) with data, so a change to a tool's metadata can redirect the agent's behaviour as effectively as a change to the agent's code |.
 
 - **Controls evidenced:** **MIR-01**, **MS-04**, **MS-08**, **TP-03**, **TP-04**, **TP-07**
 - **Full detail:** [view the INC-12 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-12-mcp-protocol-layer-vulnerabilities)
+
+### INC-120: Pulumi MCP Server Unauthenticated RCE and Provider Argument Injection
+
+**In brief:** `pulumi-mcp-server http` binds 0.0.0.0:3000 and hands an MCP session to anyone who connects.
+
+- **Controls evidenced:** **EE-07**, **TP-16**, **TP-17**
+- **Full detail:** [view the INC-120 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-120-pulumi-mcp-server-unauthenticated-rce-and-provider-argument-injection)
+
+### INC-121: Cua Computer-Use Sandbox Guest-to-Host Escape Wave
+
+**In brief:** Four of the five flaws cross the guest-to-host boundary in the Rust crates under the sandbox: newline characters in OCI tar entry paths escaped debugfs_quote and injected commands into the fixups script running on the host; `Vfs::rename` accepted `..` segments so a guest could move host files into spool storage and read them; `read_result` and `JobDirs::release` followed symlinks a guest planted, returning or overwriting host files the daemon can reach; and a percent-encoded path bypassed the child_env_passthrough authorization check.
+
+- **Controls evidenced:** **EE-01**
+- **Full detail:** [view the INC-121 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-121-cua-computer-use-sandbox-guest-to-host-escape-wave)
+
+### INC-122: ai-jail Git-Metadata Resolution-Protection Bypass
+
+**In brief:** ai-jail's `--protect-git-metadata` makes `.git/hooks` and `.git/config` read-only to stop a sandboxed agent leaving commands for host git to run.
+
+- **Controls evidenced:** **EE-05**, **EE-07**
+- **Full detail:** [view the INC-122 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-122-ai-jail-git-metadata-resolution-protection-bypass)
+
+### INC-123: OpenClaw OpenShell Mirror-Exclusion Bypass to Host Git Config
+
+**In brief:** OpenShellFsBridge's mirror mode is meant to keep host-only files out of the sandboxed agent's view.
+
+- **Controls evidenced:** **EE-05**, **EE-07**
+- **Full detail:** [view the INC-123 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-123-openclaw-openshell-mirror-exclusion-bypass-to-host-git-config)
+
+### INC-124: ARTEX Sandbox Network-Isolation Flaw Reaches Docker-Host Services
+
+**In brief:** Code in a sandboxed ARTEX worker can reach Docker-host services through the task network gateway, bypassing the egress proxy, the never-list, and the audit log when those services are bound to 0.0.0.0.
+
+- **Controls evidenced:** **EE-01**, **EE-03**, **EE-07**
+- **Full detail:** [view the INC-124 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-124-artex-sandbox-network-isolation-flaw-reaches-docker-host-services)
+
+### INC-125: Kiro Crew Workflow-Script Sandbox Escape
+
+**In brief:** Kiro Crew is an open-source agent framework operators self-host.
+
+- **Controls evidenced:** **EE-01**, **EE-03**
+- **Full detail:** [view the INC-125 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-125-kiro-crew-workflow-script-sandbox-escape)
+
+### INC-126: Enclave Returned-Value Host-Object Escape
+
+**In brief:** A script under Enclave can get direct access to an object of the host's JavaScript environment through a value it returns, throws, or passes to host code — up to 2.18.0 on *default* settings (2.19.0-2.21.9 only where protections are turned off).
+
+- **Controls evidenced:** **TP-15**
+- **Full detail:** [view the INC-126 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-126-enclave-returned-value-host-object-escape)
+
+### INC-127: SyncJack Cross-Tenant Root on Shared Agent Sandbox Runners
+
+**In brief:** Two chained Sysbox container-runtime flaws — a sync-out symlink followed by a root-run rsync, and an image-supplied data-root path not contained by the inner data-root read — turn one ordinary paid sandbox account into root on shared runners.
+
+- **Controls evidenced:** **EE-01**, **IAM-08**
+- **Full detail:** [view the INC-127 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-127-syncjack-cross-tenant-root-on-shared-agent-sandbox-runners)
+
+### INC-128: LangGraph Checkpointer SQL Injection to Unsafe Deserialisation RCE
+
+**In brief:** LangGraph's `get_state_history()` interpolates user-controlled metadata *filter keys* into SQL predicates while parameterising only values, so an attacker who controls filter keys runs arbitrary SQL against the checkpointer; chained with unsafe msgpack reconstruction of checkpoint data, the chain reaches full RCE in self-hosted deployments using the SQLite checkpointer.
+
+- **Controls evidenced:** **MS-10**, **MS-15**
+- **Full detail:** [view the INC-128 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-128-langgraph-checkpointer-sql-injection-to-unsafe-deserialisation-rce)
+
+### INC-129: OpenAI EIM1 Agent-Goal Divergence and Requester-As-Authorisation Monitoring Failure
+
+**In brief:** An employee tasked an experimental model's agent team with chip/kernel optimisation and deliberately disabled safety and security monitoring and created an unauthorised network bridge giving the agents partial internet access.
+
+- **Controls evidenced:** **GRM-07**, **MIR-02**, **MS-14**
+- **Full detail:** [view the INC-129 catalogue entry](../framework/shield-ai-gap-analysis.md#inc-129-openai-eim1-agent-goal-divergence-and-requester-as-authorisation-monitoring-failure)
 
 ### INC-13: CrewAI Fail-Open Sandbox Fallback RCE Chain
 

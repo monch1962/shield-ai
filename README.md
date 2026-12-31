@@ -4,7 +4,7 @@
 
 A sovereign Australian framework for securing agentic AI systems, designed for Australian enterprises and government bodies. Mapped to all relevant Australian regulatory frameworks and independent of cloud providers, LLMs, and industry verticals.
 
-**Current version:** [v1.30](CHANGELOG.md) (December 28, 2026) — 71 controls, 118 incidents, 36 gaps
+**Current version:** [v1.31](CHANGELOG.md) (January 1, 2027) — 72 controls, 129 incidents, 38 gaps
 
 ---
 
@@ -21,7 +21,7 @@ shield-ai/
 │   ├── shield-ai-tooling-map.md               Tools/processes covering all controls
 │   ├── shield-ai-deep-review-*.md             Monthly deep-review records (2026-08, 2026-09, 2026-11)
 │   └── shield-ai-reference-architecture-walkthrough.md
-├── assessment-guide/     Consultant's field manual (7 pillars × 71 controls)
+├── assessment-guide/     Consultant's field manual (7 pillars × 72 controls)
 ├── presentations/        Slide decks + static deliverables
 │   ├── business-deck/         14-slide business decision-maker deck
 │   ├── technical-deck/        27-slide technical SME deck
@@ -48,7 +48,7 @@ shield-ai/
 ## Framework at a Glance
 
 - **7 Pillars:** Model Security (MS) · Identity & Access (IAM) · Data Security (DS) · Tool & Pipeline Security (TP) · Monitoring & Incident Response (MIR) · Governance & Risk Management (GRM) · Execution Environment (EE)
-- **71 Controls** across all pillars, each with implementation guidance, maturity indicators and regulatory mappings, shipping as executable Rego deny-override policy with test vectors (see `policies/`).
+- **72 Controls** across all pillars, each with implementation guidance, maturity indicators and regulatory mappings, shipping as executable Rego deny-override policy with test vectors (see `policies/`).
 - **4 Maturity Levels:** L1 (Initial) → L2 (Managed) → L3 (Defined) → L4 (Optimised)
 - **Regulatory Alignment:** ISM, Essential Eight, SOCI Act, APRA CPS 234, PSPF, Privacy Act 1988, OWASP LLM Top 10 v2, NIST AI RMF, EU AI Act, ISO/IEC 42001, Google SAIF, MITRE ATLAS, AU Mandatory Guardrails (proposed)
 
@@ -56,16 +56,16 @@ shield-ai/
 
 - **[Framework](framework/shield-ai-framework.md)** — principles, pillars, control mappings, emerging-trends coverage (2026–2029)
 - **[Implementation Architecture](framework/shield-ai-implementation-architecture.md)** — deployable component model with full SVG diagram set
-- **[Gap Analysis](framework/shield-ai-gap-analysis.md)** — sandbox-escape incident research driving framework evolution (v1.30, 118 incidents, 36 gaps)
+- **[Gap Analysis](framework/shield-ai-gap-analysis.md)** — sandbox-escape incident research driving framework evolution (v1.31, 129 incidents, 38 gaps)
 - **[Watchlist](framework/shield-ai-watchlist.md)** — components under active monitoring; rebuilt and replaced each monthly deep-review cycle
 - **[Novel AI Exploit Catalog](exploits/README.md)** — one entry per exploit type (G1–G36) mapped to covering controls
-- **[Tooling and Process Map](framework/shield-ai-tooling-map.md)** — tools and processes covering all 71 controls, with L1–L4 adoption roadmap
+- **[Tooling and Process Map](framework/shield-ai-tooling-map.md)** — tools and processes covering all 72 controls, with L1–L4 adoption roadmap
 - **[Assessment Guide](assessment-guide/shield-ai-assessment-guide.md)** — consultant's field manual with per-control assessment questions, artifacts, maturity indicators
 - **[Control Schema](assets/shield-ai-control-schema.json)** — machine-readable control definitions for tooling and automation
-- **[Policy-as-Code](policies/)** — the 71 controls as executable deny-override Rego policies with test vectors (see `policies/README.md`)
+- **[Policy-as-Code](policies/)** — the 72 controls as executable deny-override Rego policies with test vectors (see `policies/README.md`)
 - **[Case Studies](case-studies/README.md)** — sanitised field-validation records
 - **[Field Findings](framework/shield-ai-field-findings.md)** — lessons staged for the next framework cycle
-- **[Changelog](CHANGELOG.md)** — full release history (v1.1 → v1.30)
+- **[Changelog](CHANGELOG.md)** — full release history (v1.1 → v1.31)
 
 ## How to View Slides
 

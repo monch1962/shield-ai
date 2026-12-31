@@ -4,13 +4,13 @@
   "audience": "Technical SMEs (security architects, platform engineers, AI engineers)",
   "version": "1.19",
   "date": "2026-08-12",
-  "framework_version": "v1.30",
+  "framework_version": "v1.31",
   "slides": 14,
   "diagrams": [
     "impl-request-flow",
     "impl-network-boundaries"
   ],
   "builder": "presentations/reference-architecture-walkthrough/build_deck.py",
-  "commit": "ad3ad13c8133fd282658b7508c299724e1344323",
-  "built_at": "2026-12-27T21:17:43.900957Z"
+  "commit": "c3188b682ec793c0c5553ad9d4eb844c1f686add",
+  "built_at": "2026-12-31T23:19:04.500709Z"
 }

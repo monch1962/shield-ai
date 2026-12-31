@@ -4,7 +4,7 @@
   "audience": "NBN Co",
   "version": "1.20",
   "date": "2026-08-13",
-  "framework_version": "v1.30",
+  "framework_version": "v1.31",
   "slides": 25,
   "diagrams": [
     "framework-architecture-updated",
@@ -16,6 +16,6 @@
     "nbn-alignment"
   ],
   "builder": "client-specific/nbn/build_deck.py",
-  "commit": "ad3ad13",
-  "built_at": "2026-12-27T21:17:43+00:00"
+  "commit": "c3188b6",
+  "built_at": "2026-12-31T23:19:04+00:00"
 }

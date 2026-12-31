@@ -6,10 +6,10 @@ control **contributes to / overlaps**. It is **not** a satisfaction or equivalen
 ISM control covers far more than agentic AI. The overlay is maintained by hand in
 `data/ism_crosswalk.json` and regenerated into this view at each cycle.
 
-- Controls mapped: **69** of 71
+- Controls mapped: **69** of 72
 - Controls with at least one ISM reference: **67**
 - Controls with no single direct ISM anchor: **2** (they are agentic-AI-specific)
-- Distinct ISM controls cited: **101**
+- Distinct ISM controls cited: **100**
 
 > This map is human-reviewed at the quarterly ISM release cadence and must be read as
 > non-certifying in any client or assessment artifact.
@@ -102,7 +102,7 @@ ISM control covers far more than agentic AI. The overlay is maintained by hand i
 | --- | --- | --- |
 | **MIR-01** | Agent activity logging | `ism-1405`, `ism-1983`, `ism-principle-det-01` |
 | **MIR-02** | Behavioural anomaly detection baseline per-agent behaviour established over training period; alerts on deviation  --  unusual tool, unusual data access pattern, unusual frequency; | `ism-2114`, `ism-principle-det-02`, `ism-principle-det-04` |
-| **MIR-03** | Prompt audit log | `ism-1405`, `ism-1989`, `ism-2123` |
+| **MIR-03** | Prompt audit log | `ism-1405`, `ism-2123` |
 | **MIR-04** | Incident response playbooks AI-specific IR procedures distinct from general IR: prompt injection containment, model rollback, tool access revocation, session invalidation; | `ism-0043`, `ism-0576`, `ism-principle-res-01` |
 | **MIR-05** | Mandatory reporting integration | `ism-0123`, `ism-principle-res-02`, `ism-principle-res-05` |
 | **MIR-06** | Forensic readiness | `ism-0138`, `ism-1790` |

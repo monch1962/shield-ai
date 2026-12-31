@@ -1958,6 +1958,29 @@ reg("TP-16", "Tool-Connection and Launch-Path Integrity", "TP",
     ],
     {"OWASP": "LLM08 (Excessive Agency)", "NIST AI RMF": "PROTECT (PR.DS)", "EU AI Act": "Art. 14 (Human Oversight)", "ISM": "Guidelines for System Hardening, Application Control"},
     ["mcp-connection", "launch-path", "oauth", "authorization-endpoint", "opencode", "launch-integrity"])
+reg("TP-17", "Fix-Delivery and Distribution-Channel Integrity", "TP",
+    "The organisation must verify, at install, update, and periodic re-assessment time, that the distribution channel actually delivers the fixed build of every agent dependency -- not merely that a newer version number exists. A registry artifact whose content corresponds to the fixed source must be attestable (registry-declared build/source hash or equivalent) rather than assumed from a version string, because identical version numbers can ship both fixed and vulnerable builds (UI-TARS @agent-infra/mcp-http-server 1.2.4 shipped the vulnerable host-||-'::' bind on npm while the fixed source also reported 1.2.4, CVE-2026-81735 CVSS 10.0 in the wild, KEV-listed; INC-119). Known-vulnerable, execution-bearing agent dependencies (MCP servers, tool servers, interpreters, sandbox runtimes) with no attestable fix in their distribution channel must fail closed into removal or full sandboxing, never continue on a deprecated, archived, or maintainer-silent basis (Pulumi MCP server silent 0.3.0 fix with every npm version deprecated yet installable, CVE-2026-82515/82516; INC-120). Deprecation, archival, and maintainer-silence states are risk signals that escalate to removal-or-sandbox review, and a scanning cycle that looks for a fixed version while the channel supplies the vulnerable build must alert rather than pass. Addresses G37 (fix-delivery and distribution-channel integrity) from the December 2026-2027 no-fix wave (UI-TARS, Pulumi, cli-mcp-server, mcp-python-interpreter).",
+    "Verify the channel delivers the fixed build of agent dependencies (source-registry correspondence); fail closed on vulnerable dependencies with no attestable fix.",
+    [
+        "Agent dependencies inventoried with registry provenance; version-based scanning only; no channel-fix verification.",
+        "Known-vulnerability scans correlated with fix availability in the exact consumed channel; per-dependency 'fix shipped to registry' state tracked.",
+        "Vulnerable execution-bearing dependencies with no attestable channel fix are removed or fully sandboxed; deprecated/archived/maintainer-silent dependencies flagged for removal-or-sandbox review; version-identical content changes alert.",
+        "Continuous channel-health verification (registry-source correspondence, publisher responsiveness, archival/deprecation monitoring) wired into MIR-01/GRM-03 risk registers; red-teamed with a crafted fix-never-shipped dependency.",
+    ],
+    [
+        "Is the registry artifact's content verified against the fixed source, not just its version number?",
+        "Do known-vulnerable execution-bearing dependencies have an attestable fix in the channel the deployment actually consumes from?",
+        "Are deprecated, archived, or maintainer-silent dependencies escalated to removal-or-sandbox review rather than left running?",
+        "Does a version-identical artifact with changed content alert?",
+    ],
+    [
+        "Agent-dependency inventory with source and registry hashes",
+        "Per-dependency channel-fix attestation records",
+        "Deprecated/archived/maintainer-silent dependency review queue",
+        "Channel-health and fix-delivery verification results",
+    ],
+    {"OWASP": "LLM08 (Excessive Agency)", "NIST AI RMF": "PROTECT (PR.DS)", "EU AI Act": "Art. 14 (Human Oversight)", "ISM": "Guidelines for System Management, Software Development"},
+    ["fix-delivery", "distribution-channel", "no-fix", "deprecation", "ui-tars", "registry-integrity"])
 
 # ============================================
 # PILLAR 7: EXECUTION ENVIRONMENT (v1.2, extended v1.4)

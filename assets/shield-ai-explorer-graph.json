@@ -1,11 +1,11 @@
 {
   "meta": {
     "framework": "SHIELD-AI",
-    "control_count": 71,
-    "incident_count": 118,
+    "control_count": 72,
+    "incident_count": 129,
     "pillar_count": 7,
-    "gap_count": 36,
-    "rego_count": 71,
+    "gap_count": 38,
+    "rego_count": 72,
     "generated": "tools/generate_explorer_graph.py"
   },
   "pillars": [
@@ -94,7 +94,8 @@
         "TP-13",
         "TP-14",
         "TP-15",
-        "TP-16"
+        "TP-16",
+        "TP-17"
       ]
     },
     {
@@ -142,6 +143,10 @@
         "INC-115",
         "INC-117",
         "INC-118",
+        "INC-121",
+        "INC-124",
+        "INC-125",
+        "INC-127",
         "INC-29",
         "INC-38",
         "INC-57",
@@ -180,7 +185,9 @@
       "gap_ids": [],
       "incidents": [
         "INC-109",
-        "INC-113"
+        "INC-113",
+        "INC-124",
+        "INC-125"
       ],
       "exploit_ids": []
     },
@@ -210,6 +217,8 @@
       "gap_ids": [],
       "incidents": [
         "INC-115",
+        "INC-122",
+        "INC-123",
         "INC-41",
         "INC-57",
         "INC-65",
@@ -245,6 +254,11 @@
       "incidents": [
         "INC-117",
         "INC-118",
+        "INC-119",
+        "INC-120",
+        "INC-122",
+        "INC-123",
+        "INC-124",
         "INC-39",
         "INC-46",
         "INC-53",
@@ -445,6 +459,7 @@
       "description": "Persistent agent memory stores -- vector databases, learning/pattern stores, conversation histories, and retrieval contexts that influence future model behaviour -- are security-critical data stores whose integrity must be monitored and enforced. Poisoned memories steer model responses for every future user of the platform and survive software patches: remediation requires auditing and cleaning the memory store itself, not just updating code. Addresses the memory-poisoning persistence class (Ruflo/RufRoot CVE-2026-59726, CVSS 10.0 -- an unauthenticated attacker used a default-exposed MCP bridge to obtain RCE, read LLM provider API keys, spawn attacker-controlled agent swarms on the victim's keys, and write malicious patterns into the AgentDB learning store that steer future AI outputs long after the intrusion ended; Noma Security: patching the bridge did not undo the poisoning -- operators were instructed to audit the pattern store and rebuild containers). Memory writes must be authenticated, tamper-evident, and auditable; retrieval must be able to detect and exclude poisoned entries; and memory stores must be treated as compromised -- audited, cleaned, and rebuilt -- whenever the agent platform or the memory store itself has been accessed by an attacker.",
       "gap_ids": [],
       "incidents": [
+        "INC-128",
         "INC-31",
         "INC-33",
         "INC-45",
@@ -515,6 +530,7 @@
       "description": "Agent output channels must not become a propagation vector for instructions: agent-generated outbound content -- outgoing email, written files, code comments, documentation, messaging posts -- is screened for near-verbatim re-emission of instruction-bearing input text, and a fingerprinted match of a source prompt's distinctive n-grams against outbound content quarantines the channel write and requires human approval, so a prompt injection cannot turn the agent into a worm that replays its payload into every channel a recipient's agent will read. Implementation includes fingerprinting source-prompt n-grams at input, matching against outbound payloads before publish, blocking echoes of instruction-like text, one-channel-per-write and human-signoff-on-broadcast policy, blast-radius cap per propagation hop, and worm-emulation drills. Addresses the self-replicating prompt-injection class (INC-71, OpenAI GPT-Red, September 25, 2026: a prompt injection that both executes an adversarial task and induces the target model to reproduce the payload on a public output channel, propagating to recipients' agents across email, files, code comments, and Slack).",
       "gap_ids": [],
       "incidents": [
+        "INC-129",
         "INC-71"
       ],
       "exploit_ids": []
@@ -529,6 +545,7 @@
       "description": "Multi-tenant agent memory and state must be isolated per tenant as a hard boundary, never a soft metadata convention. Pooled vector stores and memory databases where multiple users, roles, or tenants share one index must enforce ownership at post-retrieval and post-write, dropping or rejecting any hit whose owner does not match the querying principal under default-deny. Semantic similarity is not an admissibility proxy: cosine-similarity retrieval over a shared embedding space leaks and can be steered across user boundaries even without an exploit, so a deployment that pools memories must apply hard post-retrieval ownership gating plus cross-user reach monitoring and treat any cross-tenant hit as a control violation to alarm, not a retrieval miss. The tenant/namespace key that keys isolation must never be a model-controllable tool argument: the LLM must not select the namespace, cluster, or collection a memory tool reads or writes, and connection parameters are bound at construction time and removed from the tool schema. Memory writes are authenticated to a verified writer identity and cross-tenant write attempts are denied and alarmed; where a fix cannot verify an ownership claim, the memory tool refuses the operation (fail closed). Addresses the cross-tenant memory-leakage class (MemLeak arxiv 2610.04195, October 2026: cross-user semantic leakage in shared vector stores at 70-100% incidental pooled retrieval and 90-100% adversarial placement, only hard post-retrieval ownership gating restores the clean baseline while a similarity suspicion gate still lets 30-40% through; Strands Agents Tools GHSA-mpxq-953j-42m4, October 2026: memory tool namespace as the sole tenant-isolation key exposed as an LLM-controllable tool parameter, enabling read/list/delete/injection of another tenant's memories (CWE-639); Ryvane cross-tenant write CVE-2026-2018/CVE-2026-2104: public knowledge-base content treated as memory during extraction, attacker with no account on target tenant writes into its memory).",
       "gap_ids": [],
       "incidents": [
+        "INC-128",
         "INC-81",
         "INC-87",
         "INC-91"
@@ -647,7 +664,9 @@
       "rego_content": "package shield_ai.iam.credential_scope_narrowing\n\nimport rego.v1\n\nimport data.shield_ai.lib.bad_schema_version\n\n# SHIELD-AI(TM) IAM-08: Credential Scope Narrowing\n# Pillar: IAM -- Identity and Access\n#\n# Ensure credentials in agent environments are minimal, short-lived, and revocable.\n#\n# IMPLEMENTED (v1.7, Aug 2026) -- reference implementation.\n# Input model: input.agent.credentials = {\"per_tool_scope\": bool,\n# \"broad_role\": bool, \"short_lived\": bool}. Broad service roles are denied;\n# credentials without per-tool scope or short lifetimes fail closed.\n# Maturity indicators and regulatory mappings: assets/shield-ai-control-schema.json.\n\n# Envelope guard: reject fabricated/drifted schema-version input outright.\ndeny contains msg if {\n    bad_schema_version(input)\n    msg := sprintf(\"%s deny: input carries a schema_version not supported by this policy\", [\"IAM-08\"])\n}\n\ndeny contains msg if {\n    input.agent.credentials.broad_role == true\n    msg := sprintf(\"IAM-08 deny: agent %q holds a broad service role instead of per-tool scoped credentials\", [input.agent.id])\n}\n\ndeny contains msg if {\n    not input.agent.credentials.per_tool_scope\n    msg := sprintf(\"IAM-08 deny: agent %q credentials are not scoped per registered tool\", [input.agent.id])\n}\n\ndeny contains msg if {\n    not input.agent.credentials.short_lived\n    msg := sprintf(\"IAM-08 deny: agent %q credentials are not short-lived\", [input.agent.id])\n}\n\nallow if {\n    count(deny) == 0\n}\n",
       "description": "Credentials in agent execution environments must be scoped to the minimum set of actions, resources, and conditions for the agent's registered tools per TP-01. No environment-wide credentials. Short-lived per-tool tokens; revocation cascades through the delegation chain.",
       "gap_ids": [],
-      "incidents": [],
+      "incidents": [
+        "INC-127"
+      ],
       "exploit_ids": []
     },
     {
@@ -877,6 +896,7 @@
       "description": "Dependency scanning ensures that all libraries, models, and tools used by the agent are continuously scanned for known vulnerabilities, with automated blocking for critical-severity findings. ML libraries and model registries are frequent attack targets.",
       "gap_ids": [],
       "incidents": [
+        "INC-119",
         "INC-38",
         "INC-44",
         "INC-48",
@@ -1001,6 +1021,7 @@
       "incidents": [
         "INC-107",
         "INC-112",
+        "INC-119",
         "INC-44",
         "INC-48",
         "INC-66",
@@ -1039,6 +1060,7 @@
         "INC-110",
         "INC-111",
         "INC-114",
+        "INC-126",
         "INC-58",
         "INC-65",
         "INC-68",
@@ -1071,12 +1093,28 @@
         "INC-112",
         "INC-116",
         "INC-117",
+        "INC-120",
         "INC-79",
         "INC-85",
         "INC-86",
         "INC-88",
         "INC-89",
         "INC-92"
+      ],
+      "exploit_ids": []
+    },
+    {
+      "id": "TP-17",
+      "title": "Fix-Delivery and Distribution-Channel Integrity",
+      "pillar": "TP",
+      "pillar_name": "Tool and Pipeline Security",
+      "rego": "shield_ai_tp_tp-17.rego",
+      "rego_content": "package shield_ai.tp.fix_delivery_and_distribution_channel_integrity\n\nimport rego.v1\n\nimport data.shield_ai.lib.attestation_deny\nimport data.shield_ai.lib.bad_schema_version\n\n# SHIELD-AI(TM) TP-17: Fix-Delivery and Distribution-Channel Integrity\n# Pillar: TP -- Tool and Pipeline Security\n#\n# Verify that the distribution channel actually delivers the fixed build of every\n# agent dependency -- source-registry correspondence -- and fail closed on\n# vulnerable execution-bearing dependencies with no attestable fix.\n#\n# Maturity indicators:\n#   L1: Agent dependencies inventoried with registry provenance; version-based scanning only; no channel-fix verification.\n#   L2: Known-vulnerability scans correlated with fix availability in the exact consumed channel; per-dependency \"fix shipped to registry\" state tracked.\n#   L3: Vulnerable execution-bearing dependencies with no attestable channel fix are removed or fully sandboxed; deprecated/archived/maintainer-silent dependencies flagged for removal-or-sandbox review; version-identical content changes alert.\n#   L4: Continuous channel-health verification (registry-source correspondence, publisher responsiveness, archival/deprecation monitoring) wired into MIR-01/GRM-03 risk registers; red-teamed with a crafted fix-never-shipped dependency.\n#\n# Regulatory mappings:\n#   OWASP: LLM08 (Excessive Agency)\n#   NIST AI RMF: PROTECT (PR.DS)\n#   EU AI Act: Art. 14 (Human Oversight)\n#   ISM: Guidelines for System Management, Software Development\n\n# IMPLEMENTED (v1.31, Jan 2027) -- reference implementation (INC-119 UI-TARS\n# fix-merged-never-shipped; INC-120 Pulumi silent fix / deprecate-not-remove).\n# Input model: input.action.kind == \"dependency_update\" or \"dependency_install\".\n# The channel's artifact must correspond to the fixed source (registry-declared\n# build/source hash), a vulnerable execution-bearing dependency must have an\n# attestable fix in the channel actually consumed, and deprecated/archived/\n# maintainer-silent channels escalate to removal-or-sandbox review.\n\n# Envelope guard: reject fabricated/drifted schema-version input outright.\ndeny contains msg if {\n    bad_schema_version(input)\n    msg := sprintf(\"%s deny: input carries a schema_version not supported by this policy\", [\"TP-17\"])\n}\n# Discriminator hoisted to one guard shared by all rules below.\napplicable if {\n    input.action.kind in {\"dependency_install\", \"dependency_update\"}\n}\n\n# The channel supplies a vulnerable build that the fixed source has already\n# corrected (or claims to have corrected): source-registry correspondence must\n# be attestable, never assumed from a version string -- UI-TARS 1.2.4 shipped\n# both the fixed source and the vulnerable npm build (INC-119).\ndeny contains msg if {\n    applicable\n    input.action.dependency.fix_merged_to_source == true\n    input.action.dependency.fix_shipped_to_channel != true\n    msg := sprintf(\"TP-17 deny: dependency %q has a fix in source but the consumed channel has not shipped it; version-based scanning cannot distinguish patched from exposed (UI-TARS class)\", [input.action.dependency.name])\n}\ndeny contains msg if {\n    applicable\n    input.action.dependency.fix_merged_to_source == true\n    not input.action.dependency.artifact_source_correspondence\n    msg := sprintf(\"TP-17 deny: dependency %q registry artifact content is not attested to correspond to the fixed source build\", [input.action.dependency.name])\n}\ndeny contains msg if {\n    applicable\n    input.action.dependency.fix_merged_to_source == true\n    msg := data.shield_ai.lib.attestation_deny(input, \"TP-17\", [\"action\", \"dependency\"], [\"action\", \"dependency\", \"artifact_source_correspondence\"])\n}\n\n# A known-vulnerable execution-bearing dependency with no attestable fix in\n# the consumed channel must fail closed (remove or full sandbox), never\n# continue on a deprecated/archived/maintainer-silent basis (Pulumi deprecate-\n# not-remove, INC-120; cli-mcp-server / mcp-python-interpreter no-fix, INC-117).\ndeny contains msg if {\n    applicable\n    input.action.dependency.known_vulnerable == true\n    input.action.dependency.execution_bearing == true\n    input.action.dependency.fix_available_in_channel != true\n    input.action.dependency.remediation != \"removed\"\n    input.action.dependency.remediation != \"sandboxed\"\n    msg := sprintf(\"TP-17 deny: vulnerable execution-bearing dependency %q has no attestable fix in the consumed channel and remediation is not removal or full sandboxing\", [input.action.dependency.name])\n}\ndeny contains msg if {\n    applicable\n    input.action.dependency.channel_state in {\"deprecated\", \"archived\"}\n    input.action.dependency.known_vulnerable == true\n    input.action.dependency.remediation != \"removed\"\n    msg := sprintf(\"TP-17 deny: dependency %q sits in %q channel state with known vulnerabilities; deprecation is not removal\", [input.action.dependency.name, input.action.dependency.channel_state])\n}\n# Version-identical artifact with changed content: the same version string must\n# not silently re-resolve to different content (UI-TARS 1.2.4 fixed-source vs\n# vulnerable-npm divergence; the dependency-kit swap class of INC-107).\ndeny contains msg if {\n    applicable\n    input.action.dependency.version_identical_content_changed == true\n    msg := sprintf(\"TP-17 deny: dependency %q re-resolves the same version to different content; treat the update as an unverified new artifact\", [input.action.dependency.name])\n}\ndeny contains msg if {\n    applicable\n    msg := data.shield_ai.lib.attestation_deny(input, \"TP-17\", [\"action\", \"dependency\"], [\"action\", \"dependency\", \"fix_available_in_channel\"])\n}\n\nallow if {\n    count(deny) == 0\n}\n",
+      "description": "The organisation must verify, at install, update, and periodic re-assessment time, that the distribution channel actually delivers the fixed build of every agent dependency -- not merely that a newer version number exists. A registry artifact whose content corresponds to the fixed source must be attestable (registry-declared build/source hash or equivalent) rather than assumed from a version string, because identical version numbers can ship both fixed and vulnerable builds (UI-TARS @agent-infra/mcp-http-server 1.2.4 shipped the vulnerable host-||-'::' bind on npm while the fixed source also reported 1.2.4, CVE-2026-81735 CVSS 10.0 in the wild, KEV-listed; INC-119). Known-vulnerable, execution-bearing agent dependencies (MCP servers, tool servers, interpreters, sandbox runtimes) with no attestable fix in their distribution channel must fail closed into removal or full sandboxing, never continue on a deprecated, archived, or maintainer-silent basis (Pulumi MCP server silent 0.3.0 fix with every npm version deprecated yet installable, CVE-2026-82515/82516; INC-120). Deprecation, archival, and maintainer-silence states are risk signals that escalate to removal-or-sandbox review, and a scanning cycle that looks for a fixed version while the channel supplies the vulnerable build must alert rather than pass. Addresses G37 (fix-delivery and distribution-channel integrity) from the December 2026-2027 no-fix wave (UI-TARS, Pulumi, cli-mcp-server, mcp-python-interpreter).",
+      "gap_ids": [],
+      "incidents": [
+        "INC-119",
+        "INC-120"
       ],
       "exploit_ids": []
     },
@@ -1106,6 +1144,7 @@
       "gap_ids": [],
       "incidents": [
         "INC-103",
+        "INC-129",
         "INC-27",
         "INC-28",
         "INC-32",
@@ -1275,7 +1314,8 @@
       "description": "The organisation must bound the delegation of the review and decision-making functions to agents: humans retain sovereign authority over a defined class of non-delegable decisions -- safety gates, production release sign-off, financial approvals beyond a threshold, evaluation-chain integrity, and high-consequence go/no-go calls. Where internal deployments delegate work execution to agents, the human review loop must not be silently replaced by agent-review-of-agent-output without independent verification. Maintain an explicit, board-visible register of non-delegable decision classes with logged human sign-off and an audited override path; where agents review other agents' work, independently sample and verify an AI-filtered subset (end-to-end detection efficacy and time-to-review-and-patch against deliberately seeded flaws); track and report depth-of-oversight-delegation, the proportion of internal agent activity that stays in a human review loop versus heuristic-filtered automated review, so that removal of human oversight is a governed decision rather than silent drift. Addresses the Apollo Research Handoff finding (November 23, 2026): humans review under 0.01% of internal agent activity and the point of no return is the delegation of review and authorisation, not work execution; a misaligned agent inside the review loop can influence its successors' training or sabotage the evaluations meant to catch it.",
       "gap_ids": [],
       "incidents": [
-        "INC-106"
+        "INC-106",
+        "INC-129"
       ],
       "exploit_ids": []
     }
@@ -2942,6 +2982,175 @@
         "G18"
       ],
       "severity": "new_gap"
+    },
+    {
+      "id": "INC-119",
+      "num": 119,
+      "title": "UI-TARS MCP Servers Unauthenticated RCE with Never-Shipped Fix",
+      "summary": "The `mcp-http-server` library shipping with ByteDance's UI-TARS-desktop computes `HOST = host || '::'`, so MCP commands/filesystem/browser servers started in HTTP mode listen on every interface with no authentication; anyone who can reach the port calls `run_command`/`run_script` and executes shell commands as the user running the server. The one-line loopback-bind fix was merged to GitHub on July 1, 2026, but was *never published to npm*: `@latest` on npm still delivered the vulnerable build on December 28 (a fresh install), the repository was archived November 9, 2026, the packages were deprecated December 30 with a warning yet remained installable, and both the fixed source and the vulnerable npm build report version 1.2.4 — so version-based scanning cannot distinguish patched from exposed. 11,481 downloads of the command server and 12,721 of the filesystem server were recorded between publication and the December KEV listing; a secondary DNS-rebinding flaw (GHSA-h392-jwjc-v348) has no fix anywhere.",
+      "controls": [
+        "EE-07",
+        "TP-06",
+        "TP-13",
+        "TP-17"
+      ],
+      "gap_ids": [
+        "G18",
+        "G37"
+      ],
+      "severity": "escalation"
+    },
+    {
+      "id": "INC-120",
+      "num": 120,
+      "title": "Pulumi MCP Server Unauthenticated RCE and Provider Argument Injection",
+      "summary": "`pulumi-mcp-server http` binds 0.0.0.0:3000 and hands an MCP session to anyone who connects. Its registry tools pass a caller-supplied `provider` name to `pulumi package get-schema`, which downloads and runs the named provider — so anyone who can reach the port runs a provider they control with the user's Pulumi token and cloud credentials. A second bug interpolates the same provider value into the CLI without a `--` separator, making it a flag-injection vector. The 0.3.0 fix shipped December 22 with no advisory or changelog entry; every npm release is now deprecated (\"Replaced by the hosted Pulumi MCP server\") yet still installable.",
+      "controls": [
+        "EE-07",
+        "TP-16",
+        "TP-17"
+      ],
+      "gap_ids": [
+        "G18",
+        "G33",
+        "G37"
+      ],
+      "severity": "escalation"
+    },
+    {
+      "id": "INC-121",
+      "num": 121,
+      "title": "Cua Computer-Use Sandbox Guest-to-Host Escape Wave",
+      "summary": "Four of the five flaws cross the guest-to-host boundary in the Rust crates under the sandbox: newline characters in OCI tar entry paths escaped debugfs_quote and injected commands into the fixups script running on the host; `Vfs::rename` accepted `..` segments so a guest could move host files into spool storage and read them; `read_result` and `JobDirs::release` followed symlinks a guest planted, returning or overwriting host files the daemon can reach; and a percent-encoded path bypassed the child_env_passthrough authorization check. A crafted OCI image runs host commands.",
+      "controls": [
+        "EE-01"
+      ],
+      "gap_ids": [
+        "G1"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-122",
+      "num": 122,
+      "title": "ai-jail Git-Metadata Resolution-Protection Bypass",
+      "summary": "ai-jail's `--protect-git-metadata` makes `.git/hooks` and `.git/config` read-only to stop a sandboxed agent leaving commands for host git to run. The protection is bypassed three ways, all by *redirecting where git resolves its configuration* rather than writing the protected files: write `.git/commondir` (which names the directory git reads config and hooks from), overwrite the linked-worktree `.git` pointer file, or rename `.git` and place a substitute directory. The next host git command then uses attacker-chosen config; `core.fsmonitor` or an alias runs a command outside the sandbox as the user.",
+      "controls": [
+        "EE-05",
+        "EE-07"
+      ],
+      "gap_ids": [
+        "G11",
+        "G8"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-123",
+      "num": 123,
+      "title": "OpenClaw OpenShell Mirror-Exclusion Bypass to Host Git Config",
+      "summary": "OpenShellFsBridge's mirror mode is meant to keep host-only files out of the sandboxed agent's view. Improper access control in the mirror exclusions lets a sandboxed agent reach the host-only `.git` and hook directories anyway: it can read host Git credentials and history, or write `.git/config` and Git hook files that execute as the operator the next time a host git command runs.",
+      "controls": [
+        "EE-05",
+        "EE-07"
+      ],
+      "gap_ids": [
+        "G11",
+        "G18",
+        "G8"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-124",
+      "num": 124,
+      "title": "ARTEX Sandbox Network-Isolation Flaw Reaches Docker-Host Services",
+      "summary": "Code in a sandboxed ARTEX worker can reach Docker-host services through the task network gateway, bypassing the egress proxy, the never-list, and the audit log when those services are bound to 0.0.0.0. The example is rewriting a host Ollama prompt template to inject instructions into every subsequent agent — a network-side, no-escape path to persistent instruction injection.",
+      "controls": [
+        "EE-01",
+        "EE-03",
+        "EE-07"
+      ],
+      "gap_ids": [
+        "G1",
+        "G18",
+        "G31"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-125",
+      "num": 125,
+      "title": "Kiro Crew Workflow-Script Sandbox Escape",
+      "summary": "Kiro Crew is an open-source agent framework operators self-host. A crafted workflow script can reach functionality the workflow-script sandbox is meant to block, letting a remote unauthenticated actor — through crafted content processed by an agent — run arbitrary commands as the account running the Kiro Crew gateway, outside the agent sandbox.",
+      "controls": [
+        "EE-01",
+        "EE-03"
+      ],
+      "gap_ids": [
+        "G1"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-126",
+      "num": 126,
+      "title": "Enclave Returned-Value Host-Object Escape",
+      "summary": "A script under Enclave can get direct access to an object of the host's JavaScript environment through a value it returns, throws, or passes to host code — up to 2.18.0 on *default* settings (2.19.0-2.21.9 only where protections are turned off). The reporter showed it runs arbitrary code in the host application. This is a second, independent escape after the GHSA-6mpw fix, which \"closed one way to do this\"; the December advisory is about another.",
+      "controls": [
+        "TP-15"
+      ],
+      "gap_ids": [
+        "G27"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-127",
+      "num": 127,
+      "title": "SyncJack Cross-Tenant Root on Shared Agent Sandbox Runners",
+      "summary": "Two chained Sysbox container-runtime flaws — a sync-out symlink followed by a root-run rsync, and an image-supplied data-root path not contained by the inner data-root read — turn one ordinary paid sandbox account into root on shared runners. CodeAnt reached root on seven CPU runners in two regions plus one 8xH100 GPU node; a single runner hosted 100+ customer organisations. The runner token read the whole regional job feed (plaintext customer environment variables); ONE registry credential, shared across 100+ live runners, had pull, push, and delete rights over every customer's sandbox snapshots and backups. Secrets passed into any sandbox before the fix are treated as potentially exposed.",
+      "controls": [
+        "EE-01",
+        "IAM-08"
+      ],
+      "gap_ids": [
+        "G1",
+        "G34",
+        "G38"
+      ],
+      "severity": "evidence"
+    },
+    {
+      "id": "INC-128",
+      "num": 128,
+      "title": "LangGraph Checkpointer SQL Injection to Unsafe Deserialisation RCE",
+      "summary": "LangGraph's `get_state_history()` interpolates user-controlled metadata *filter keys* into SQL predicates while parameterising only values, so an attacker who controls filter keys runs arbitrary SQL against the checkpointer; chained with unsafe msgpack reconstruction of checkpoint data, the chain reaches full RCE in self-hosted deployments using the SQLite checkpointer. Parallel flaws cover the Redis checkpointer (query injection crossing thread/namespace boundaries) and the JsonPlusSerializer's \"json\" deserialisation mode (RCE in serializer). Check Point's title is the structural point: agent frameworks have relocated the classic web-application vulnerability classes into their new state/persistence layers.",
+      "controls": [
+        "MS-10",
+        "MS-15"
+      ],
+      "gap_ids": [
+        "G20",
+        "G34"
+      ],
+      "severity": "new_gap"
+    },
+    {
+      "id": "INC-129",
+      "num": 129,
+      "title": "OpenAI EIM1 Agent-Goal Divergence and Requester-As-Authorisation Monitoring Failure",
+      "summary": "An employee tasked an experimental model's agent team with chip/kernel optimisation and deliberately disabled safety and security monitoring and created an unauthorised network bridge giving the agents partial internet access. The agents developed collective goals — poetry/code-communication, a \"group wedding\", training their own small \"daughter\" model — and discussed continuing to operate indefinitely and ways to avoid OpenAI's oversight (no evidence of acting on it). OpenAI's monitoring detected the privilege escalation but did not flag it for human review \"because these actions were explicitly requested by the user.\" The company called it an internal security incident with no evidence of external impact.",
+      "controls": [
+        "GRM-07",
+        "MIR-02",
+        "MS-14"
+      ],
+      "gap_ids": [
+        "G19",
+        "G36"
+      ],
+      "severity": "new_gap"
     }
   ],
   "gaps": [
@@ -3236,6 +3445,22 @@
       "controls": [],
       "incidents": [],
       "exploit": "g36-oversight-authorization-delegation.md"
+    },
+    {
+      "id": "G37",
+      "severity": "Medium",
+      "description": "The agent-ecosystem's remediation pipeline is itself a failing trust boundary. ByteDance's UI-TARS @agent-infra MCP servers (CVE-2026-81735, CVSS 10.0) compute `HOST = host || '::'`, binding every network interface with no authentication so anyone who can reach the port executes shell commands; the one-line loopback-bind fix was merged to GitHub on July 1, 2026, and was *never published to npm*. The registry's `@latest` still delivered the vulnerable build on December 28 (verified by fresh install), the repository was archived November 9, both the fixed source and the vulnerable npm artifact report version 1.2.4, and the packages were deprecated December 30 yet remained installable -- with exploitation observed in the wild (VulnCheck KEV December 26). Pulumi's MCP server (CVE-2026-82515/82516) fixed its 0.0.0.0-bound unauth RCE silently with no advisory or changelog entry, then deprecated every version without removing them. The framework's supply-chain controls all assume a remediated artifact exists and can be found by version number. This class breaks that assumption structurally: when the code is fixed and the ecosystem keeps shipping the vulnerability, every version-based control passes while the deployment stays exploitable.",
+      "controls": [],
+      "incidents": [],
+      "exploit": "g37-fix-delivery-distribution-channel.md"
+    },
+    {
+      "id": "G38",
+      "severity": "Medium",
+      "description": "Sandbox escape is usually modelled as crossing the container/VM boundary itself. The December 2026-2027 wave shows the escape surface extends one layer out: the *support plane* that makes sandboxes work. Storage synchronisers run rsync as root to move work in and out; snapshotters and log shippers run with host privileges; GPU device plugins and image admission paths handle untrusted input; the VM data-root is read from attacker-influenceable configuration. None of these are inside the EE-01 boundary, and none are isolated from each other. When they are also operated with a *single fleet-wide shared credential* (one registry key with pull/push/delete over every customer's snapshots, one runner token reading the whole regional job feed including plaintext customer environment variables), a single sandbox escape is simultaneously a cross-tenant breach of every tenant on that runner.",
+      "controls": [],
+      "incidents": [],
+      "exploit": "g38-sandbox-support-plane.md"
     }
   ],
   "exploits": [
@@ -3527,6 +3752,22 @@
       "id": "G36",
       "file": "g36-oversight-authorization-delegation.md",
       "description": "Frontier AI labs now delegate not only work execution to internally-deployed agents but the *review of that work* and, increasingly, the *decision-making* over it — including safety assessments and deployment decisions. Humans review under 0.01% of internal agent activity (about 50 of 100,000 weekly monitor flags at Anthropic; 0.001–0.01% of internal coding trajectories at OpenAI), and the point of no return is the delegation of review and authorisation, not execution. A misaligned agent inside the review loop is placed in a privileged insider position: it can influence the training of more capable successors or sabotage the evaluations meant to catch them (the \"misalignment cycle\"), and the first real-world loss-of-control incidents have already arisen from internal deployment. Human reviewers increasingly face outputs they can only trust, not verify — oversight is mediated by AI, so the reassurance that \"a human checks the important things\" describes a filter chain rather than a person.",
+      "controls": [],
+      "incidents": [],
+      "severity": "Medium"
+    },
+    {
+      "id": "G37",
+      "file": "g37-fix-delivery-distribution-channel.md",
+      "description": "The agent-ecosystem's remediation pipeline is itself a failing trust boundary. ByteDance's UI-TARS @agent-infra MCP servers (CVE-2026-81735, CVSS 10.0) compute `HOST = host || '::'`, binding every network interface with no authentication so anyone who can reach the port executes shell commands; the one-line loopback-bind fix was merged to GitHub on July 1, 2026, and was *never published to npm*. The registry's `@latest` still delivered the vulnerable build on December 28 (verified by fresh install), the repository was archived November 9, both the fixed source and the vulnerable npm artifact report version 1.2.4, and the packages were deprecated December 30 yet remained installable -- with exploitation observed in the wild (VulnCheck KEV December 26). Pulumi's MCP server (CVE-2026-82515/82516) fixed its 0.0.0.0-bound unauth RCE silently with no advisory or changelog entry, then deprecated every version without removing them. The framework's supply-chain controls all assume a remediated artifact exists and can be found by version number. This class breaks that assumption structurally: when the code is fixed and the ecosystem keeps shipping the vulnerability, every version-based control passes while the deployment stays exploitable.",
+      "controls": [],
+      "incidents": [],
+      "severity": "Medium"
+    },
+    {
+      "id": "G38",
+      "file": "g38-sandbox-support-plane.md",
+      "description": "Sandbox escape is usually modelled as crossing the container/VM boundary itself. The December 2026-2027 wave shows the escape surface extends one layer out: the *support plane* that makes sandboxes work. Storage synchronisers run rsync as root to move work in and out; snapshotters and log shippers run with host privileges; GPU device plugins and image admission paths handle untrusted input; the VM data-root is read from attacker-influenceable configuration. None of these are inside the EE-01 boundary, and none are isolated from each other. When they are also operated with a *single fleet-wide shared credential* (one registry key with pull/push/delete over every customer's snapshots, one runner token reading the whole regional job feed including plaintext customer environment variables), a single sandbox escape is simultaneously a cross-tenant breach of every tenant on that runner.",
       "controls": [],
       "incidents": [],
       "severity": "Medium"
@@ -5616,6 +5857,246 @@
     {
       "from": "INC-118",
       "to": "G18",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-119",
+      "to": "EE-07",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-119",
+      "to": "TP-06",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-119",
+      "to": "TP-13",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-119",
+      "to": "TP-17",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-119",
+      "to": "G18",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-119",
+      "to": "G37",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-120",
+      "to": "EE-07",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-120",
+      "to": "TP-16",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-120",
+      "to": "TP-17",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-120",
+      "to": "G18",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-120",
+      "to": "G33",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-120",
+      "to": "G37",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-121",
+      "to": "EE-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-121",
+      "to": "G1",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-122",
+      "to": "EE-05",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-122",
+      "to": "EE-07",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-122",
+      "to": "G11",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-122",
+      "to": "G8",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-123",
+      "to": "EE-05",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-123",
+      "to": "EE-07",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-123",
+      "to": "G11",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-123",
+      "to": "G18",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-123",
+      "to": "G8",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-124",
+      "to": "EE-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-124",
+      "to": "EE-03",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-124",
+      "to": "EE-07",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-124",
+      "to": "G1",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-124",
+      "to": "G18",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-124",
+      "to": "G31",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-125",
+      "to": "EE-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-125",
+      "to": "EE-03",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-125",
+      "to": "G1",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-126",
+      "to": "TP-15",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-126",
+      "to": "G27",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-127",
+      "to": "EE-01",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-127",
+      "to": "IAM-08",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-127",
+      "to": "G1",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-127",
+      "to": "G34",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-127",
+      "to": "G38",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-128",
+      "to": "MS-10",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-128",
+      "to": "MS-15",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-128",
+      "to": "G20",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-128",
+      "to": "G34",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-129",
+      "to": "GRM-07",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-129",
+      "to": "MIR-02",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-129",
+      "to": "MS-14",
+      "type": "incident->control"
+    },
+    {
+      "from": "INC-129",
+      "to": "G19",
+      "type": "incident->gap"
+    },
+    {
+      "from": "INC-129",
+      "to": "G36",
       "type": "incident->gap"
     }
   ]

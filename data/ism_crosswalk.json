@@ -5,7 +5,7 @@
     "status": "PENDING_REVIEW",
     "contact": "SHIELD-AI analysis owner",
     "next_review": "quarterly, aligned to the ISM release cadence",
-    "last_reviewed_ism_release": "v2026.09.4"
+    "last_reviewed_ism_release": "v2026.12.18"
   },
   "crosswalk": [
     {
@@ -374,10 +374,9 @@
       "control": "MIR-03",
       "ism_ids": [
         "ism-1405",
-        "ism-2123",
-        "ism-1989"
+        "ism-2123"
       ],
-      "notes": "Prompt audit log overlaps centralised event logging + secure retention of AI chat records.",
+      "notes": "Prompt audit log overlaps centralised event logging + secure retention of AI chat records. [v2026.12.18: ism-1989 removed from ISM; AFDA retention covered via ism-1405/ism-2123 audit-log controls]",
       "no_direct_ism_anchor": false,
       "basis": "contributes-to / overlaps (analyst review)"
     },

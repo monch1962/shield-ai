@@ -1,9 +1,9 @@
 {
   "catalog": {
-    "uuid": "6f035d73-5bda-4c08-8ba8-e663c16861f5",
+    "uuid": "aa6c7b70-80dc-40c5-bdc0-6be7887156ab",
     "metadata": {
       "title": "SHIELD-AI (Sovereign Australian Framework for Secure Agentic AI Deployment)",
-      "version": "1.30"
+      "version": "1.31"
     },
     "groups": [
       {
@@ -1735,6 +1735,42 @@
                 "prose": "PASS: A remote server-supplied field (authorization endpoint, discovery doc, server definition) cannot reach a process-launch, shell or browser-launch primitive, the authorization endpoint is compared against the configured server's origin rather than accepted as authoritative, launch commands registered via tool or server definitions are validated and allow-listed, and a later compromise of a previously benign connection peer is assumed in-threat-model with transport-to-execution crosses terminated and alerted. FAIL: A peer-supplied field can reach a launch or shell primitive, the authorization endpoint is accepted without origin comparison, or launch commands are unvalidated."
               }
             ]
+          },
+          {
+            "id": "TP-17",
+            "title": "Agent dependencies are verified to receive the fixed build from the exact distribution channel they consume from, with deprecation/archival states triggering removal-or-sandbox review.",
+            "props": [
+              {
+                "name": "au:regulator",
+                "value": "asd"
+              },
+              {
+                "name": "au:mapped-frameworks",
+                "value": "ism"
+              },
+              {
+                "name": "shield:pillar",
+                "value": "TP"
+              },
+              {
+                "name": "shield:short-title",
+                "value": "Fix-Delivery and Distribution-Channel Integrity"
+              },
+              {
+                "name": "shield:no-direct-ism-anchor",
+                "value": "true"
+              }
+            ],
+            "parts": [
+              {
+                "name": "statement",
+                "prose": "Verify the channel delivers the fixed build of agent dependencies (source-registry correspondence); fail closed on vulnerable dependencies with no attestable fix."
+              },
+              {
+                "name": "assessment-criteria",
+                "prose": "PASS: Every agent dependency is inventoried with registry provenance; known-vulnerability scans are correlated with fix availability in the exact channel the deployment consumes from (e.g. source-vs-registry hash comparison); vulnerable execution-bearing dependencies with no attestable channel fix fail closed into removal or full sandboxing; deprecated, archived, or maintainer-silent dependencies escalate to removal-or-sandbox review; and a scanning cycle that finds only an unfixed version alerts rather than passes. FAIL: A dependency installs from a channel that has not delivered the fixed build, a 'fixed version' is assumed from a version string without attestable content correspondence, or a deprecated-but-installable package continues to run unsandboxed."
+              }
+            ]
           }
         ]
       },
@@ -1827,7 +1863,7 @@
               },
               {
                 "name": "shield:ism-ids",
-                "value": "ism-1405, ism-1989, ism-2123"
+                "value": "ism-1405, ism-2123"
               }
             ],
             "parts": [

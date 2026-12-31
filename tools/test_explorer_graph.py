@@ -53,11 +53,16 @@ def test_graph_is_valid_json_and_has_meta():
 
 def test_count_matches_repo():
     g = _load_graph()
+    # Derive the expected count from control_metadata (single source), not a
+    # hardcoded literal: a version bump that adds a control used to silently
+    # drift this assertion to a stale number and block make check.
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    from control_metadata import count_controls
     assert g["meta"]["control_count"] == len(g["controls"])
     assert g["meta"]["incident_count"] == len(g["incidents"])
     assert g["meta"]["pillar_count"] == len(g["pillars"])
     assert g["meta"]["gap_count"] == len(g["gaps"])
-    assert g["meta"]["control_count"] == 71        # current framework (v1.26)
+    assert g["meta"]["control_count"] == count_controls()
     assert g["meta"]["incident_count"] >= 106       # INC-01..INC-106+
 
 

@@ -6,9 +6,9 @@ to a Rego policy in `policies/` (`shield_ai_{pillar}_{control}.rego`) that is
 evaluated by the OPA test suite — so a control is only considered verified when
 its policy holds.
 
-This view is derived from the policy files themselves: **71** implemented
-policies (**71/71** marked IMPLEMENTED), 
-**319** deny rules across the suite.
+This view is derived from the policy files themselves: **72** implemented
+policies (**72/72** marked IMPLEMENTED), 
+**327** deny rules across the suite.
 
 ![Control outcome diagram](../assets/diagrams/control-outcomes-diagram.svg)
 
@@ -103,6 +103,7 @@ policies (**71/71** marked IMPLEMENTED),
 | **TP-14** | Verify that skill/plugin payload integrity and instruction-channel isolation holds under agent action | `shield_ai_tp_tp-14.rego` | 12 (✓) | L4 | OWASP: LLM08 (Excessive Agency); NIST AI RMF: PROTECT (PR.DS); EU AI Act: Art. 14 (Human Oversight) |
 | **TP-15** | Verify that in-process code-execution sandbox sufficiency holds under agent action | `shield_ai_tp_tp-15.rego` | 8 (✓) | L4 | OWASP: LLM08 (Excessive Agency); NIST AI RMF: PROTECT (PR.DS); EU AI Act: Art. 14 (Human Oversight) |
 | **TP-16** | Verify that tool-connection and launch-path integrity holds under agent action | `shield_ai_tp_tp-16.rego` | 10 (✓) | L4 | OWASP: LLM08 (Excessive Agency); NIST AI RMF: PROTECT (PR.DS); EU AI Act: Art. 14 (Human Oversight) |
+| **TP-17** | Verify that fix-delivery and distribution-channel integrity for agent dependencies holds under agent action | `shield_ai_tp_tp-17.rego` | 8 (✓) | L4 | OWASP: LLM08 (Excessive Agency); NIST AI RMF: PROTECT (PR.DS); EU AI Act: Art. 14 (Human Oversight) |
 
 ## MIR — Monitoring, Logging & IR
 

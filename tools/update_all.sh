@@ -53,15 +53,18 @@ echo "using python: $PY"
 step "1/10  Control schema JSON + Rego stubs"
 "$PY" tools/generate_control_schema.py --rego || FAILED+=("schema-rego")
 "$PY" - <<'EOF' || FAILED+=("schema-count")
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.join(os.getcwd(), "tools"))
+from control_metadata import count_controls
 schema_doc = json.load(open("assets/shield-ai-control-schema.json", encoding="utf-8"))
 schema = schema_doc.get("controls", schema_doc)
 # shield_ai_lib.rego is an auxiliary shared registry, not a control policy,
-# so it is excluded from the control count (71 controls -> 72 .rego files).
+# so it is excluded from the control count (N controls -> N+1 .rego files).
 rego = len([f for f in os.listdir("policies")
             if f.endswith(".rego") and f != "shield_ai_lib.rego"])
-print(f"  schema={len(schema)} rego={rego} (expect 71)")
-if len(schema) != 71 or rego != 71:
+expect = count_controls()
+print(f"  schema={len(schema)} rego={rego} (expect {expect})")
+if len(schema) != expect or rego != expect:
     raise SystemExit(1)
 EOF
 

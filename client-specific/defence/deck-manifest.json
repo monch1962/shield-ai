@@ -4,7 +4,7 @@
   "audience": "Australian Defence Department",
   "version": "1.25",
   "date": "2026-08-06",
-  "framework_version": "v1.30",
+  "framework_version": "v1.31",
   "slides": 25,
   "diagrams": [
     "framework-architecture-updated",
@@ -17,6 +17,6 @@
     "defence-alignment"
   ],
   "builder": "client-specific/defence/build_deck.py",
-  "commit": "ad3ad13",
-  "built_at": "2026-12-27T21:17:42+00:00"
+  "commit": "c3188b6",
+  "built_at": "2026-12-31T23:19:03+00:00"
 }

@@ -1,6 +1,6 @@
 # 01 · Pillar → Control Atlas
 
-A simplified inventory of the **seven pillars** and their **71 controls**. Use this to see
+A simplified inventory of the **seven pillars** and their **72 controls**. Use this to see
 the full control surface at a glance: every control belongs to exactly one pillar, and the
 pillars are ordered by the logical dependencies they introduce (execution environment is
 the foundation).
@@ -91,6 +91,7 @@ the foundation).
 | TP-14 | Skill/plugin payload integrity and instruction-channel isolation |
 | TP-15 | In-process code-execution sandbox sufficiency |
 | TP-16 | Tool-connection and launch-path integrity |
+| TP-17 | Fix-delivery and distribution-channel integrity for agent dependencies |
 
 ### MIR — Monitoring, Logging & IR
 

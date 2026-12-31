@@ -381,7 +381,7 @@ manifest = {
     "audience": AUDIENCE,
     "version": DECK_VERSION,
     "date": "2026-08-12",
-    "framework_version": "v1.30",
+    "framework_version": "v1.31",
     "slides": len(prs.slides._sldIdLst),
     "diagrams": DIAGRAMS,
     "builder": "presentations/reference-architecture-walkthrough/build_deck.py",

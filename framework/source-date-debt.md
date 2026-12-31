@@ -28,4 +28,6 @@ that pool to 100% while keeping every date verifiable — no date was invented.
 
 | INC | first_seen (CHANGELOG) | why no parseable `Month D, YYYY` | action |
 |-----|------------------------|-----------------------------------|--------|
+| INC-127 | January 1, 2027 | source blockquote cites a disclosure window "December 20-27 2026 (CodeAnt AI)" with a date RANGE, not a single `Month D, YYYY` day | re-word the blockquote to a single publication day once the primary source exposes one |
+| INC-129 | January 1, 2027 | source blockquote cites "December 17-19, 2026" — a date RANGE, not a single `Month D, YYYY` day | re-word the blockquote to a single publication day once the primary source exposes one |
 | INC-104 | December 1, 2026 | source blockquote states only "November 2026" for arXiv 2611.17520, with no day published | add the arXiv submission day to the blockquote once the primary source exposes it |

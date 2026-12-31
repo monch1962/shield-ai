@@ -605,7 +605,7 @@
     "props": [
       {
         "name": "shield:ism-ids",
-        "value": "ism-1405, ism-1989, ism-2123"
+        "value": "ism-1405, ism-2123"
       }
     ]
   },
@@ -1154,6 +1154,20 @@
       {
         "name": "shield:ism-ids",
         "value": "ism-0138, ism-2027, ism-2157"
+      }
+    ]
+  },
+  {
+    "id": "TP-17",
+    "title": "Fix-Delivery and Distribution-Channel Integrity",
+    "props": [
+      {
+        "name": "au:regulator",
+        "value": "asd"
+      },
+      {
+        "name": "au:mapped-frameworks",
+        "value": "ism"
       }
     ]
   }

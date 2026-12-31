@@ -69,6 +69,7 @@ control_maps := {
 	"TP-14": {"ism"},
 	"TP-15": {"ism"},
 	"TP-16": {"ism"},
+	"TP-17": {"ism"},
 }
 
 maps contains tag if {

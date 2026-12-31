@@ -2,13 +2,13 @@
 title: "SHIELD-AI(TM): Watchlist Report"
 subtitle: "Components Under Active Monitoring"
 author: "Security Architecture Practice"
-date: "December 28, 2026"
+date: "January 1, 2027"
 abstract: "A detailed assessment of the components on the SHIELD-AI watchlist. This is the canonical, always-current watchlist: it is rebuilt and REPLACED by the monthly deep review cycle, which re-scores each component, promotes or demotes items against the decision gates, and updates the edition date. Between deep reviews the weekly cycle keeps count, version, and incident references mechanically current so the document never drifts from the framework it tracks. For each component this report covers current state, why it is being watched, realistic attack scenarios, implications for SHIELD-AI controls, and the decision gates that would promote it from the watchlist to a formal control."
 ---
 
 # SHIELD-AI Watchlist Report
 
-**Edition:** December 28, 2026 (weekly refresh — framework v1.30, 71 controls, 118 incidents, 36 gaps; rebuilt by the December monthly deep review).
+**Edition:** January 1, 2027 (monthly deep review — framework v1.31, 72 controls, 129 incidents, 38 gaps).
 
 ## 1. Purpose and Method
 
